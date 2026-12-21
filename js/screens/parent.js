@@ -17,6 +17,8 @@
     <div class="stat"><b>${s.packsDone} / ${s.packsTotal}</b><span>packs won</span></div>
     <div class="stat"><b>${s.days}</b><span>practice days</span></div>
     <div class="stat"><b>${s.wordsSeen}</b><span>words quizzed</span></div>
+    <div class="stat"><b>🔥 ${s.streak}</b><span>day streak (best ${s.bestStreak})</span></div>
+    <div class="stat"><b>${s.dueNow}</b><span>words due for review</span></div>
   </div>
   ${s.lastDay ? `<p class="sub">Last practice: ${esc(s.lastDay)}</p>` : '<p class="sub">No practice yet. Start with Level 1!</p>'}
 
