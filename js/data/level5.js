@@ -56,7 +56,40 @@
    ['Dann geht Anna müde ins Bett.','Then Anna goes to bed tired.']],
    qs:[['Wo wohnt Anna?','In Berlin','In Wien','In Paris'],
        ['Was isst Anna am Morgen?','Brot mit Käse','Pizza','Eis'],
-       ['Was macht Anna nach der Schule?','Sie spielt Basketball.','Sie schläft.','Sie geht schwimmen.']]}}
+       ['Was macht Anna nach der Schule?','Sie spielt Basketball.','Sie schläft.','Sie geht schwimmen.']]}},
+ {id:'travel',title:'Reisen',sub:'Trains, planes and suitcases',emoji:'✈️',
+  w:[
+   ['der Flughafen','airport','🛫','FLOOK-hah-fen','"g" before "h" sounds like "k".'],
+   ['das Flugzeug','airplane','✈️','FLOOK-tsoyk','"z" = "ts"; "eu" = "oy".'],
+   ['der Zug','train','🚆','tsook','"z" = "ts"; "g" at the end sounds like "k".'],
+   ['der Bahnhof','train station','🚉','BAHN-hohf','Long "a" and long "o".'],
+   ['der Koffer','suitcase','🧳','KOF-fer','Short "o" as in "dot".'],
+   ['die Fahrkarte','ticket','🎫','FAR-kar-teh','Long "a" in "Fahr".'],
+   ['die Ferien','holidays','🏖️','FAY-ree-en','"F" = "f"; "e" = long "ay".']].map(W),
+  dialogs:[
+   D('Going away ✈️',[['🧒','Wohin fährst du?','Where are you going?']],'Ich fahre nach Berlin.','I am going to Berlin.',['Ich bin müde.','Gute Nacht!']),
+   D('Packing 🧳',[['🧑‍🏫','Hast du deinen Koffer?','Do you have your suitcase?']],'Ja, hier ist mein Koffer.','Yes, here is my suitcase.',['Es regnet.','Ich heiße Max.'])]},
+ {id:'card',title:'Eine Karte schreiben',sub:'Words for a card or letter',emoji:'💌',
+  w:[
+   ['Liebe Oma,','Dear Grandma,','💌','LEE-beh OH-mah','"ie" = long "ee".'],
+   ['Wie geht es dir?','How are you?','❓','vee gayt es deer','"geht" = "gayt".'],
+   ['Ich vermisse dich.','I miss you.','🥺','ikh fair-MIS-seh dikh','"v" = "f" in "ver-".'],
+   ['Ich habe dich lieb.','I love you. (dear)','❤️','ikh HAH-beh dikh leep','"b" at the end sounds like "p".'],
+   ['Viele Grüße','Best wishes','👋','FEE-leh GRÜÜ-seh','"v" = "f"; "ü" with kiss lips 😗'],
+   ['Dein Max','Yours, Max','✍️','dine maks','"ei" = "eye". Put your own name here!']].map(W),
+  dialogs:[
+   D('A letter 💌',[['🧒','Wie geht es dir?','How are you?']],'Mir geht es gut, danke!','I am fine, thanks!',['Ich bin sieben.','Gute Nacht!'])]},
+ {id:'phone',title:'Am Telefon',sub:'Phone calls',emoji:'📞',
+  w:[
+   ['Hallo, hier ist Max.','Hello, this is Max.','📞','HAH-lo heer ist maks','"ie" = long "ee".'],
+   ['Wer ist da?','Who is it?','❓','vair ist dah','"W" = "v".'],
+   ['Kann ich bitte Tom sprechen?','Can I speak to Tom, please?','🗣️','kahn ikh BIT-teh tom SHPRE-khen','"sp" = "shp"; "ch" = the hissing cat 🐱.'],
+   ['Einen Moment, bitte.','One moment, please.','⏳','EYE-nen mo-MENT BIT-teh','Stress the end of "Moment".'],
+   ['Ich rufe später an.','I will call later.','🔁','ikh ROO-feh SHPAY-ter ahn','"sp" = "shp"; "ä" = long "ay".'],
+   ['Auf Wiederhören!','Goodbye! (on the phone)','👋','owf VEE-der-hö-ren','"ö" = "eh" with kiss lips 😗']].map(W),
+  dialogs:[
+   D('Calling a friend 📞',[['🧒','Hallo, hier ist Tom.','Hello, this is Tom.']],'Hallo, Tom! Hier ist Max.','Hi Tom! This is Max.',['Auf Wiedersehen!','Ich habe Hunger.']),
+   D('Asking for someone 🗣️',[['🧒','Kann ich Max sprechen?','Can I speak to Max?']],'Einen Moment, bitte.','One moment, please.',['Es regnet.','Ich bin sieben.'])]}
 ]}
   );
 })(window.KL);
