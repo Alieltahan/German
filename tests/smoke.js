@@ -351,6 +351,19 @@ const { chromium } = require('playwright');
   if (!/^0\|/.test(stopState) || !/Read all/.test(stopState)) errors.push('read-aloud stop did not reset: ' + stopState);
   console.log('read-aloud highlight ok', firstNow, stopState);
 
+  /* word album: unseen at first, a practised word is collected and shown in the detail panel */
+  await page.evaluate(() => { window.localStorage.clear(); });
+  await page.reload();
+  await page.click('#album');
+  const a0 = await page.evaluate(() => ({ cards: document.querySelectorAll('.card-w').length, unseen: document.querySelectorAll('.card-w.unseen').length, sub: document.querySelector('.sub').textContent }));
+  if (a0.cards < 100 || a0.unseen !== a0.cards) errors.push('album should start all unseen: ' + JSON.stringify(a0));
+  const firstDe = await page.evaluate(() => KL.data.levels[0].packs.find((p) => !p.story).w[0].de);
+  await page.evaluate((de) => { KL.core.store.recordWord(de, true); KL.nav.go('album', de); }, firstDe);
+  const a1 = await page.evaluate(() => ({ unseen: document.querySelectorAll('.card-w.unseen').length, nw: document.querySelectorAll('.card-w.new').length, detail: document.getElementById('detail').textContent.trim() }));
+  if (a1.nw !== 1 || a1.unseen !== a0.cards - 1 || !a1.detail.includes(firstDe)) errors.push('album after one word: ' + JSON.stringify(a1));
+  await page.click('#b');
+  console.log('album ok', JSON.stringify({ cards: a0.cards, after: a1.nw }));
+
   await browser.close();
   if (errors.length || report.bad.length) { console.error(errors, report.bad); process.exit(1); }
 })();
