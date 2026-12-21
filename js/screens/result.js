@@ -18,8 +18,15 @@
       <button class="btn ghost" id="mn">Menu</button>
     </div></div>`;
     document.getElementById('again').onclick = () => KL.nav.go(...again);
-    document.getElementById('lrn').onclick = () => KL.nav.go('learn', L, p, 0);
-    document.getElementById('mn').onclick = () => KL.nav.go('levelMenu', L);
+    if (p.review) {
+      /* practice rounds: no pack to learn, go back to the parents' page instead */
+      document.getElementById('lrn').remove();
+      document.getElementById('mn').textContent = 'Parents';
+      document.getElementById('mn').onclick = () => KL.nav.go('parent');
+    } else {
+      document.getElementById('lrn').onclick = () => KL.nav.go('learn', L, p, 0);
+      document.getElementById('mn').onclick = () => KL.nav.go('levelMenu', L);
+    }
     KL.ui.updateTotal();
   };
 })(window.KL);
