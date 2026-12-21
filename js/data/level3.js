@@ -56,7 +56,45 @@
    ['Danke schön!','Thank you very much!','🙂','DAHN-keh shön','"ö" = "eh" with kiss lips 😗']].map(W),
   dialogs:[
    D('At the ice cream shop 🍦',[['🧑‍🍳','Was möchtest du?','What would you like?']],'Ich möchte ein Eis, bitte.','I would like an ice cream, please.',['Ich bin müde.','Auf Wiedersehen!']),
-   D('Paying 💶',[['🧑‍🍳','Das macht zwei Euro.','That is two euros.']],'Hier, bitte.','Here you go.',['Wie heißt du?','Guten Morgen!'])]}
+   D('Paying 💶',[['🧑‍🍳','Das macht zwei Euro.','That is two euros.']],'Hier, bitte.','Here you go.',['Wie heißt du?','Guten Morgen!'])]},
+ {id:'month',title:'Die Monate',sub:'January to December',emoji:'🗓️',
+  w:[
+   ['Januar','January','❄️','YAH-noo-ar','"J" sounds like English "y".'],
+   ['Februar','February','💝','FAY-broo-ar','Long "e" like "ay".'],
+   ['März','March','🌱','mairts','"ä" = "ay"; "z" = "ts".'],
+   ['April','April','🌦️','ah-PRIL','Stress the end.'],
+   ['Mai','May','🌸','my','"ai" = "eye": it sounds like "my".'],
+   ['Juni','June','☀️','YOO-nee','"J" = "y"; "u" = "oo".'],
+   ['Juli','July','🏖️','YOO-lee','"J" = "y"; "u" = "oo".'],
+   ['August','August','🌻','ow-GOOST','Stress the end; "au" = "ow".'],
+   ['September','September','🍂','zep-TEM-ber','"S" at the start = "z".'],
+   ['Oktober','October','🎃','ok-TOH-ber','Stress the middle.'],
+   ['November','November','🌫️','no-VEM-ber','"v" here sounds like English "v".'],
+   ['Dezember','December','🎄','day-TSEM-ber','"z" = "ts".']].map(W),
+  dialogs:[
+   D('Birthday talk 🎂',[['🧒','Wann hast du Geburtstag?','When is your birthday?']],'Im Juli.','In July.',['Ich bin sieben.','Es regnet.'])]},
+ {id:'season',title:'Jahreszeiten & Zeit',sub:'Seasons, today, tomorrow',emoji:'🍂',
+  w:[
+   ['der Frühling','spring','🌷','FRÜÜ-ling','"ü" = "ee" with kiss lips 😗'],
+   ['der Sommer','summer','☀️','ZOM-mer','"S" at the start = "z".'],
+   ['der Herbst','autumn','🍂','hairpst','"b" before "s" sounds like "p".'],
+   ['der Winter','winter','❄️','VIN-ter','"w" = "v".'],
+   ['heute','today','📍','HOY-teh','"eu" = "oy".'],
+   ['morgen','tomorrow','➡️','MOR-gen','Hard "g" like in "go".'],
+   ['gestern','yesterday','⬅️','GES-tern','Hard "g" like in "go".']].map(W),
+  dialogs:[
+   D('Favorite season 🌞',[['🧒','Welche Jahreszeit magst du?','Which season do you like?']],'Ich mag den Sommer.','I like summer.',['Ich bin müde.','Gute Nacht!'])]},
+ {id:'hobby',title:'Hobbys',sub:'What I like to do',emoji:'🎨',
+  w:[
+   ['Ich schwimme gern.','I like swimming.','🏊','ikh SHVIM-meh gairn','"schw" = "shv".'],
+   ['Ich male gern.','I like painting.','🎨','ikh MAH-leh gairn','Long "a" in "male".'],
+   ['Ich lese gern.','I like reading.','📚','ikh LAY-zeh gairn','"s" between vowels = "z".'],
+   ['Ich tanze gern.','I like dancing.','💃','ikh TAHN-tseh gairn','"z" = "ts".'],
+   ['Ich singe gern.','I like singing.','🎤','ikh ZING-eh gairn','"s" at the start = "z".'],
+   ['Ich fahre gern Fahrrad.','I like riding my bike.','🚲','ikh FAH-reh gairn FAR-raht','"fahren" is used for riding or driving.'],
+   ['Ich spiele gern Fußball.','I like playing soccer.','⚽','ikh SHPEE-leh gairn FOOS-bahl','"ß" = "ss".']].map(W),
+  dialogs:[
+   D('Free time 🎨',[['🧒','Was machst du gern?','What do you like to do?']],'Ich schwimme gern.','I like swimming.',['Ich bin sieben.','Gute Nacht!'])]}
 ]}
   );
 })(window.KL);
