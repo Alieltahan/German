@@ -63,7 +63,7 @@
 
   /* basketball court with a ball that flies to the hoop (right answer) or misses (wrong answer) */
   const courtHtml = () => '<div class="court" id="court" aria-hidden="true"><div class="board"></div>' +
-    '<div class="net"></div><div class="hoop"></div><div class="ball" id="ball">🏀</div></div>';
+    '<div class="net"></div><div class="hoop"></div><div class="ball" id="ball">' + (KL.ui.ballEmoji ? KL.ui.ballEmoji() : '🏀') + '</div></div>';
 
   function shoot(ok) {
     const ball = document.getElementById('ball');

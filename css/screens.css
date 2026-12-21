@@ -15,7 +15,7 @@
 .fc .en{font-size:20px;color:#5a6483}
 .fc .ph{font-size:20px;font-weight:700;color:#b94a00;background:#fff1e3;padding:2px 16px;border-radius:12px}
 .fc .tip{font-size:16px;color:#3b4565;max-width:380px;margin-top:4px}
-.court{position:relative;height:200px;border-radius:22px;background:linear-gradient(#f9d9a8,#e9a95d);overflow:hidden;margin-bottom:12px;box-shadow:inset 0 -10px 0 #c98337}
+.court{position:relative;height:200px;border-radius:22px;background:linear-gradient(var(--court-a,#f9d9a8),var(--court-b,#e9a95d));overflow:hidden;margin-bottom:12px;box-shadow:inset 0 -10px 0 var(--court-c,#c98337)}
 .court:before{content:"";position:absolute;left:-10%;right:-10%;bottom:-70px;height:120px;border:4px solid rgba(255,255,255,.7);border-radius:50%}
 .board{position:absolute;right:6px;top:8px;width:74px;height:62px;background:#fff;border:3px solid var(--navy);border-radius:6px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
 .board:after{content:"";position:absolute;left:21px;right:21px;bottom:2px;height:22px;border:3px solid var(--red);border-radius:2px}
