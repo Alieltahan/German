@@ -400,7 +400,7 @@ const { chromium } = require('playwright');
 
   /* badges and trophy room */
   const bd = await page.evaluate(() => { KL.nav.go('trophies'); return { all: KL.core.badges.list().length, earned: KL.core.badges.list().filter((b) => b.earned).map((b) => b.id), cards: document.querySelectorAll('.bdg').length }; });
-  if (bd.cards !== bd.all || bd.all !== 14 || bd.earned.indexOf('st1') < 0 && bd.earned.length > 0) errors.push('badges wrong: ' + JSON.stringify(bd));
+  if (bd.cards !== bd.all || bd.all !== 19 || bd.earned.indexOf('st1') < 0 && bd.earned.length > 0) errors.push('badges wrong: ' + JSON.stringify(bd));
   console.log('badges ok', JSON.stringify(bd));
 
   /* sound lab: every sound has a how-to and words; the slow-voice switch is stored and changes the rate */
@@ -461,6 +461,40 @@ const { chromium } = require('playwright');
   const sleft = await page.evaluate(() => document.querySelectorAll('#lines .line.now').length);
   if (sleft !== 0) errors.push('song: stop did not clear highlight');
   console.log('songs ok', JSON.stringify(sg));
+
+  /* boss round: locked until the level is done, then ten questions; answering all right gives 3 stars and the badge */
+  await page.evaluate(() => { window.localStorage.clear(); });
+  await page.reload();
+  const bossLocked = await page.evaluate(() => { KL.nav.go('levelMenu', KL.data.levels[0]); return document.getElementById('boss').classList.contains('locked'); });
+  if (!bossLocked) errors.push('boss should be locked on a fresh start');
+  await page.evaluate(() => { window.__said = []; KL.core.speech.say = (t) => window.__said.push(t); KL.core.store.toggleUnlockAll(); KL.nav.go('levelMenu', KL.data.levels[0]); });
+  await page.click('#boss');
+  for (let i = 0; i < 10; i++) {
+    await page.waitForFunction((n) => document.querySelector('.scorebar span').textContent.includes('Boss ' + n + ' /'), i + 1, { timeout: 5000 });
+    await page.waitForTimeout(400); /* hear questions speak after 300 ms */
+    const right = await page.evaluate(() => {
+      const L = KL.data.levels[0];
+      const packs = L.packs.filter((p) => !p.story);
+      const words = packs.flatMap((p) => p.w);
+      const dialogs = packs.flatMap((p) => p.dialogs || []);
+      const opts = [...document.querySelectorAll('.opt')].map((b) => b.textContent.trim());
+      const en = document.querySelector('.q .en');
+      if (en) return words.find((w) => w.en === en.textContent).de;
+      const shown = document.querySelector('.q .ask').textContent;
+      const d = dialogs.find((x) => x.lines[x.lines.length - 1][1] === shown && opts.includes(x.ans));
+      if (d) return d.ans;
+      const said = window.__said[window.__said.length - 1];
+      return words.find((w) => w.de === said && opts.includes(w.en)).en;
+    });
+    await page.click(`.opt:text-is("${right.replace(/"/g, '\\"')}")`);
+    await page.waitForTimeout(100);
+  }
+  await page.waitForSelector('.res', { timeout: 6000 });
+  const bossStars = await page.evaluate(() => KL.core.store.stars('boss1'));
+  const bossBadge = await page.evaluate(() => KL.core.badges.list().find((b) => b.id === 'boss1').earned);
+  const bossBtn = await page.evaluate(() => document.getElementById('mn').textContent);
+  if (bossStars !== 3 || !bossBadge || !/Level 1/.test(bossBtn)) errors.push('boss: stars ' + bossStars + ' badge ' + bossBadge + ' button ' + bossBtn);
+  console.log('boss round ok', bossStars, bossBadge, bossBtn);
 
   /* word album: unseen at first, a practised word is collected and shown in the detail panel */
   await page.evaluate(() => { window.localStorage.clear(); });
