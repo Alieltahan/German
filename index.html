@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korb-Liga: Basketball Deutsch (Sample)</title>
+<meta name="claude:search" content="A kid-friendly German learning game with a basketball theme, in 5 levels from greetings to short stories. Pick a level on the map, learn words and phrases with a speaker button and a pronunciation guide, play a quiz where each right answer sinks a basketball shot, finish short conversations, and read small stories. Bright orange and navy look; progress is saved as stars. Also known as a German flashcard and quiz game for children.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14213d;--orange:#ff7a1a;--orange2:#ffb066;--cream:#fff6e8;--green:#2bb673;--red:#e5484d;--card:#ffffff;--ink:#1c2541}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Baloo 2',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:560px;margin:0 auto;padding:14px 16px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.logo{font-weight:800;font-size:22px;color:var(--navy);display:flex;align-items:center;gap:8px;background:none;padding:0}
+.badge{background:var(--navy);color:#fff;border-radius:999px;padding:4px 14px;font-weight:700;font-size:17px}
+h1{font-size:28px;line-height:1.1;margin:6px 0 4px;color:var(--navy)}
+.sub{margin:0 0 14px;color:#4a5578;font-size:16px}
+.back{background:none;color:var(--navy);font-weight:700;font-size:16px;padding:6px 0}
+button:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+
+.level{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:12px;box-shadow:0 3px 0 #e6d9c3}
+.level .ic{font-size:34px;width:56px;height:56px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--orange2)}
+.level b{display:block;font-size:19px;color:var(--navy)}
+.level .d{font-size:15px;color:#5a6483;display:block}
+.level.locked{opacity:.6;cursor:not-allowed;background:#f1e9da;box-shadow:none}
+.level.locked .ic{background:#ddd}
+.level.open{border:3px solid var(--orange)}
+.tag{margin-left:auto;font-size:13px;font-weight:700;background:#e9f9f1;color:#117a4a;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.tag.lock{background:#ece6d9;color:#7a6f58}
+
+.pack{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:12px;box-shadow:0 3px 0 #e6d9c3}
+.pack .ic{font-size:36px;flex:none}
+.pack b{font-size:20px;color:var(--navy);display:block}
+.pack small{font-size:15px;color:#5a6483}
+.stars{margin-left:auto;font-size:20px;letter-spacing:1px;white-space:nowrap}
+.dim{opacity:.25}
+
+.btn{background:var(--orange);color:#fff;font-weight:800;font-size:20px;padding:12px 24px;border-radius:16px;box-shadow:0 4px 0 #c9560a;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #c9560a}
+.btn.alt{background:var(--navy);box-shadow:0 4px 0 #090f1d}
+.btn.ghost{background:#fff;color:var(--navy);box-shadow:0 4px 0 #e0d3bb}
+.btn.small{font-size:15px;padding:8px 14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.col{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+
+.fc{background:var(--card);border-radius:24px;padding:22px 18px;text-align:center;box-shadow:0 4px 0 #e6d9c3;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.fc .em{font-size:80px;line-height:1}
+.fc .de{font-size:clamp(28px,8vw,44px);font-weight:800;color:var(--navy);line-height:1.1;overflow-wrap:anywhere}
+.fc .en{font-size:20px;color:#5a6483}
+.fc .ph{font-size:20px;font-weight:700;color:#b94a00;background:#fff1e3;padding:2px 16px;border-radius:12px}
+.fc .tip{font-size:16px;color:#3b4565;max-width:380px;margin-top:4px}
+.speak{background:var(--navy);color:#fff;border-radius:50%;width:68px;height:68px;font-size:30px;box-shadow:0 4px 0 #090f1d;margin:6px 0;flex:none}
+.speak:active{transform:translateY(3px);box-shadow:none}
+.prog{height:10px;background:#efe3cc;border-radius:99px;overflow:hidden;margin:8px 0 14px}
+.prog i{display:block;height:100%;background:var(--orange);border-radius:99px;transition:width .3s}
+
+.court{position:relative;height:200px;border-radius:22px;background:linear-gradient(#f9d9a8,#e9a95d);overflow:hidden;margin-bottom:12px;box-shadow:inset 0 -10px 0 #c98337}
+.court:before{content:"";position:absolute;left:-10%;right:-10%;bottom:-70px;height:120px;border:4px solid rgba(255,255,255,.7);border-radius:50%}
+.board{position:absolute;right:42px;top:14px;width:12px;height:70px;background:#fff;border:3px solid var(--navy);border-radius:4px}
+.hoop{position:absolute;right:6px;top:76px;width:64px;height:8px;background:var(--red);border-radius:6px}
+.net{position:absolute;right:11px;top:84px;width:54px;height:34px;background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(255,255,255,.9) 6px 8px);clip-path:polygon(0 0,100% 0,80% 100%,20% 100%);opacity:.9}
+.ball{position:absolute;left:22px;bottom:14px;font-size:44px;line-height:1;will-change:transform}
+.scorebar{display:flex;justify-content:space-between;font-weight:800;font-size:18px;color:var(--navy);margin-bottom:8px}
+.q{background:var(--card);border-radius:20px;padding:16px;text-align:center;box-shadow:0 3px 0 #e6d9c3;margin-bottom:12px}
+.q .em{font-size:60px;line-height:1.1}
+.q .en{font-size:19px;color:#5a6483}
+.q .ask{font-weight:800;font-size:20px;color:var(--navy)}
+.opts{display:grid;gap:10px}
+.opt{background:#fff;color:var(--navy);font-weight:800;font-size:clamp(19px,5.2vw,25px);overflow-wrap:anywhere;padding:14px;border-radius:16px;box-shadow:0 4px 0 #e0d3bb;border:3px solid transparent}
+.opt.good{background:#e3f8ec;border-color:var(--green);box-shadow:0 4px 0 #1f8c58}
+.opt.bad{background:#fde8e9;border-color:var(--red);box-shadow:0 4px 0 #b6343a}
+.fb{min-height:34px;text-align:center;font-weight:800;font-size:21px;margin-top:10px}
+.res{text-align:center;background:var(--card);border-radius:24px;padding:26px 18px;box-shadow:0 4px 0 #e6d9c3}
+.res .big{font-size:56px;letter-spacing:6px}
+.note{background:#fff3cd;border-radius:12px;padding:8px 12px;font-size:14px;margin:0 0 12px;color:#6b5a14}
+.hidden{display:none}
+
+/* chat */
+.chat{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.bub{display:flex;align-items:flex-end;gap:8px;max-width:92%}
+.bub .av{font-size:30px}
+.bub .t{background:#fff;border-radius:16px 16px 16px 4px;padding:10px 14px;box-shadow:0 3px 0 #e6d9c3;font-weight:800;font-size:21px;color:var(--navy)}
+.bub .t small{display:block;font-weight:500;font-size:14px;color:#5a6483}
+.bub.me{align-self:flex-end;flex-direction:row-reverse}
+.bub.me .t{background:#e3f8ec;border-radius:16px 16px 4px 16px}
+.ctx{text-align:center;font-size:15px;color:#5a6483;margin-bottom:8px}
+
+/* story */
+.line{display:flex;gap:10px;align-items:center;background:#fff;border-radius:16px;padding:10px 12px;margin-bottom:8px;box-shadow:0 3px 0 #e6d9c3}
+.line .speak{width:46px;height:46px;font-size:20px;margin:0}
+.line .tx{font-weight:800;font-size:19px;color:var(--navy);flex:1}
+.line .tx small{display:block;font-weight:500;font-size:14px;color:#5a6483}
+.eng small{display:none!important}
+.eng.on small{display:block!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <button class="logo" id="logo" aria-label="Back to the map">🏀 Korb-Liga</button>
+    <div class="badge" id="starTotal" aria-label="Total stars">⭐ 0</div>
+  </header>
+  <div id="note" class="note hidden">No German voice was found on this device, so the speaker button may sound English. Try Chrome or Safari on a phone or computer with German voices installed.</div>
+  <main id="app"></main>
+</div>
+
+<script>
+/* Korb-Liga: Basketball Deutsch */
+const $app=document.getElementById('app');
+$app.innerHTML='<h1>Willkommen, Spieler! 👋</h1><p class="sub">Coming soon.</p>';
+</script>
+</body>
+</html>
