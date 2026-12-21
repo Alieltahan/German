@@ -57,8 +57,8 @@
     if (!ball || !court || !ball.animate) return;
     const cr = court.getBoundingClientRect();
     const br = ball.getBoundingClientRect();
-    const dx = (cr.right - cr.left) - 70 - (br.left - cr.left) - 20;
-    const dy = -(br.top - cr.top) + 68;
+    const dx = (cr.right - cr.left) - 64 - (br.left - cr.left);
+    const dy = -(br.top - cr.top) + 56;
     const frames = ok ? [
       { transform: 'translate(0,0)' },
       { transform: `translate(${dx * 0.55}px,${dy - 60}px)`, offset: 0.5 },

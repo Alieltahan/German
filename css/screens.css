@@ -17,9 +17,10 @@
 .fc .tip{font-size:16px;color:#3b4565;max-width:380px;margin-top:4px}
 .court{position:relative;height:200px;border-radius:22px;background:linear-gradient(#f9d9a8,#e9a95d);overflow:hidden;margin-bottom:12px;box-shadow:inset 0 -10px 0 #c98337}
 .court:before{content:"";position:absolute;left:-10%;right:-10%;bottom:-70px;height:120px;border:4px solid rgba(255,255,255,.7);border-radius:50%}
-.board{position:absolute;right:42px;top:14px;width:12px;height:70px;background:#fff;border:3px solid var(--navy);border-radius:4px}
-.hoop{position:absolute;right:6px;top:76px;width:64px;height:8px;background:var(--red);border-radius:6px}
-.net{position:absolute;right:11px;top:84px;width:54px;height:34px;background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(255,255,255,.9) 6px 8px);clip-path:polygon(0 0,100% 0,80% 100%,20% 100%);opacity:.9}
+.board{position:absolute;right:6px;top:8px;width:74px;height:62px;background:#fff;border:3px solid var(--navy);border-radius:6px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.board:after{content:"";position:absolute;left:21px;right:21px;bottom:2px;height:22px;border:3px solid var(--red);border-radius:2px}
+.hoop{position:absolute;right:14px;top:64px;width:58px;height:7px;background:var(--red);border-radius:6px}
+.net{position:absolute;right:17px;top:70px;width:52px;height:32px;background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(255,255,255,.95) 6px 8px);clip-path:polygon(0 0,100% 0,80% 100%,20% 100%);opacity:.95}
 .ball{position:absolute;left:22px;bottom:14px;font-size:44px;line-height:1;will-change:transform}
 .res{text-align:center;background:var(--card);border-radius:24px;padding:26px 18px;box-shadow:0 4px 0 #e6d9c3}
 .res .big{font-size:56px;letter-spacing:6px}
@@ -37,3 +38,4 @@
 .line .tx small{display:block;font-weight:500;font-size:14px;color:#5a6483}
 .eng small{display:none!important}
 .eng.on small{display:block!important}
+.line.now{outline:3px solid var(--orange);background:#fff1e3}
