@@ -65,7 +65,40 @@
    ['Ich spiele gern Basketball.','I like playing basketball.','⛹️','ikh SHPEE-leh gairn BAHS-ket-bal','"gern" means "gladly".']].map(W),
   dialogs:[
    D('What do you have? 🎒',[['🧒','Hast du einen Ball?','Do you have a ball?']],'Ja, ich habe einen Ball.','Yes, I have a ball.',['Gute Nacht!','Ich heiße Max.']),
-   D('Sport talk ⛹️',[['🧒','Spielst du gern Basketball?','Do you like playing basketball?']],'Ja, ich spiele gern Basketball!','Yes, I like playing basketball!',['Ich bin müde.','Guten Morgen!'])]}
+   D('Sport talk ⛹️',[['🧒','Spielst du gern Basketball?','Do you like playing basketball?']],'Ja, ich spiele gern Basketball!','Yes, I like playing basketball!',['Ich bin müde.','Guten Morgen!'])]},
+ {id:'fruit',title:'Obst & Gemüse',sub:'Fruit and vegetables',emoji:'🥕',
+  w:[
+   ['die Orange','orange','🍊','o-RAHN-zheh','Say the middle like French: "rahn", then "zheh".'],
+   ['die Erdbeere','strawberry','🍓','AIRT-bay-reh','"d" before "b" sounds like "t": "airt-bay-reh".'],
+   ['die Traube','grape','🍇','TROW-beh','"au" = "ow" as in "cow".'],
+   ['die Karotte','carrot','🥕','kah-ROT-teh','Stress the middle: "ka-ROT-teh".'],
+   ['die Tomate','tomato','🍅','toh-MAH-teh','Long "a" in the middle.'],
+   ['die Kartoffel','potato','🥔','kar-TOF-fel','Stress the middle: "kar-TOF-fel".'],
+   ['die Gurke','cucumber','🥒','GOOR-keh','"u" = "oo" as in "book".']].map(W),
+  dialogs:[
+   D('Snack time 🍎',[['🧑‍🏫','Magst du Obst?','Do you like fruit?']],'Ja, ich mag Äpfel.','Yes, I like apples.',['Ich bin sieben.','Gute Nacht!']),
+   D('At the market 🧺',[['🧑‍🍳','Was möchtest du?','What would you like?']],'Ich möchte eine Tomate, bitte.','I would like a tomato, please.',['Es regnet.','Auf Wiedersehen!'])]},
+ {id:'rooms',title:'Im Haus',sub:'Rooms at home',emoji:'🛋️',
+  w:[
+   ['die Küche','kitchen','🍳','KÜ-kheh','"ü" with kiss lips 😗; "ch" = the hissing cat 🐱.'],
+   ['das Wohnzimmer','living room','🛋️','VOHN-tsim-mer','"w" = "v"; "z" = "ts".'],
+   ['das Schlafzimmer','bedroom','🛏️','SHLAHF-tsim-mer','"schl" = "shl".'],
+   ['das Badezimmer','bathroom','🛁','BAH-deh-tsim-mer','Long "a" in "Bade".'],
+   ['der Garten','garden','🌳','GAR-ten','Hard "g" like in "go".'],
+   ['das Zimmer','room','🚪','TSIM-mer','"z" = "ts".']].map(W),
+  dialogs:[
+   D('Where is Mama? 👩',[['🧒','Wo ist Mama?','Where is Mama?']],'Mama ist in der Küche.','Mama is in the kitchen.',['Ich bin müde.','Gute Nacht!']),
+   D('Playing outside ⛹️',[['🧒','Wo spielst du?','Where do you play?']],'Ich spiele im Garten.','I play in the garden.',['Es ist kalt.','Ich heiße Max.'])]},
+ {id:'toys',title:'Spielzeug',sub:'Toys and fun things',emoji:'🧸',
+  w:[
+   ['das Auto','car','🚗','OW-toh','"Au" = "ow" as in "cow".'],
+   ['das Fahrrad','bicycle','🚲','FAR-raht','Long "a"; "d" at the end sounds like "t".'],
+   ['der Roboter','robot','🤖','ROH-bo-ter','Stress the first part: "ROH-bo-ter".'],
+   ['der Teddy','teddy bear','🧸','TED-dee','Sounds like English "teddy".'],
+   ['das Spiel','game','🎲','shpeel','"sp" at the start = "shp"; "ie" = "ee".'],
+   ['der Drache','dragon','🐉','DRAH-kheh','"ch" after "a" = the gargling dragon 🐉.']].map(W),
+  dialogs:[
+   D('Favorite toy 🧸',[['🧒','Was spielst du gern?','What do you like to play?']],'Ich spiele gern mit meinem Roboter.','I like playing with my robot.',['Ich bin sieben.','Gute Nacht!'])]}
 ]}
   );
 })(window.KL);
