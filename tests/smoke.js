@@ -24,6 +24,7 @@ const { chromium } = require('playwright');
           KL.screens.game(L, p);
           KL.screens.practice(L, p);
           KL.screens.listen(L, p);
+          KL.screens.memory(L, p);
           if (p.dialogs) KL.screens.talk(L, p);
           if (p.story) { KL.screens.readStory(L, p); KL.screens.storyQuiz(L, p); }
           if (p.w.length < 3) bad.push(p.id + ': fewer than 3 words');
@@ -350,6 +351,36 @@ const { chromium } = require('playwright');
   const stopState = await page.evaluate(() => document.querySelectorAll('#lines .line.now').length + '|' + document.getElementById('all').textContent);
   if (!/^0\|/.test(stopState) || !/Read all/.test(stopState)) errors.push('read-aloud stop did not reset: ' + stopState);
   console.log('read-aloud highlight ok', firstNow, stopState);
+
+  /* memory game: pair every card by its hidden word, expect the result screen */
+  await page.evaluate(() => {
+    const L = KL.data.levels[0];
+    const p = L.packs.find((x) => !x.story && x.w.length >= 6);
+    window.__mp = p;
+    KL.core.speech.say = () => {};
+    KL.nav.go('memory', L, p);
+  });
+  await page.click('.mem >> nth=0');
+  await page.click('.mem >> nth=1');
+  await page.waitForTimeout(1100);
+  const mem = await page.evaluate(() => document.querySelectorAll('.mem').length);
+  if (mem !== 12) errors.push('memory expects 12 cards, got ' + mem);
+  /* solve by reading each card's text: German cards match the picture card whose English matches */
+  const pairsMap = await page.evaluate(() => [...document.querySelectorAll('.mem')].map((el) => el.querySelector('.back').textContent.trim()));
+  const byDe = await page.evaluate(() => Object.fromEntries(window.__mp.w.map((w) => [w.de, w.emoji + w.en])));
+  const idxOf = (txt) => pairsMap.map((t, k) => (t === txt ? k : -1)).filter((k) => k >= 0);
+  const used = new Set();
+  for (let k = 0; k < pairsMap.length; k++) {
+    if (used.has(k) || !byDe[pairsMap[k]]) continue;
+    const partner = idxOf(byDe[pairsMap[k]]).find((x) => !used.has(x));
+    if (partner === undefined) continue;
+    used.add(k); used.add(partner);
+    await page.click(`.mem >> nth=${k}`);
+    await page.click(`.mem >> nth=${partner}`);
+    await page.waitForTimeout(150);
+  }
+  await page.waitForSelector('.res', { timeout: 5000 });
+  console.log('memory game ok', await page.evaluate(() => document.querySelector('.res .sub').textContent));
 
   /* word album: unseen at first, a practised word is collected and shown in the detail panel */
   await page.evaluate(() => { window.localStorage.clear(); });
