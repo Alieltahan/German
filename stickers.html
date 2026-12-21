@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korb-Liga: Deutsch-Pass (printable sticker chart)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/stickers.css">
+</head>
+<body class="chart-page">
+<div class="wrap">
+  <div class="noprint toolbar">
+    <a class="btn ghost small" href="index.html">← Back to the game</a>
+    <label class="check"><input type="checkbox" id="prefill" checked> Show stars already won in the game</label>
+    <button class="btn small" id="print">🖨️ Print</button>
+  </div>
+
+  <header class="chart-head">
+    <h1>🏀 Mein Deutsch-Pass</h1>
+    <p>Name: <span class="line-blank"></span> &nbsp; Start: <span class="line-blank short"></span></p>
+    <p class="hint">One sticker (or a colored star) for every star he wins. A jersey badge at the end of each level!</p>
+  </header>
+
+  <main id="chart"></main>
+</div>
+
+<script src="js/namespace.js"></script>
+<script src="js/data/schema.js"></script>
+<script src="js/data/level1.js"></script>
+<script src="js/data/level2.js"></script>
+<script src="js/data/level3.js"></script>
+<script src="js/data/level4.js"></script>
+<script src="js/data/level5.js"></script>
+<script src="js/core/utils.js"></script>
+<script src="js/core/storage.js"></script>
+<script src="js/stickers.js"></script>
+</body>
+</html>
