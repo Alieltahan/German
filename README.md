@@ -20,6 +20,8 @@ Each pack has up to four modes:
 - **Gespräch**: finish a short conversation by choosing the right reply
 - **Lesen**: read a short story line by line, then answer three questions
 
+**Daily mission**: every day about 5 words, a few new ones and a few due for review (spaced review with boxes of 1, 3, 7, 14 and 30 days), then a short shooting quiz. A right answer moves a word up a box, a wrong answer sends it back to box 0. Finishing a mission keeps a day streak going.
+
 A level unlocks after the player wins at least one star in every pack of the level before it.
 A "Parents" button on the map opens all levels so a child can move at their own pace.
 
