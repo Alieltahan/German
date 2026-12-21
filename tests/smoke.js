@@ -262,6 +262,42 @@ const { chromium } = require('playwright');
   if (guide.rows !== expectedRows || guide.sections !== 6 || !guide.packsListed) errors.push('guide wrong: ' + JSON.stringify(guide));
   console.log('parent guide ok', JSON.stringify(guide));
 
+  /* grammar lessons: data is sound, a lesson renders, its quiz can be won and awards stars */
+  await page.goto('file://' + path.resolve(__dirname, '..', 'index.html'));
+  await page.evaluate(() => { window.localStorage.clear(); });
+  await page.reload();
+  const gcheck = await page.evaluate(() => {
+    const bad = [];
+    const ids = KL.data.grammar.map((g) => g.id);
+    if (new Set(ids).size !== ids.length) bad.push('duplicate lesson ids');
+    KL.data.grammar.forEach((g) => {
+      if (!KL.data.levels.some((L) => L.n === g.level)) bad.push(g.id + ': unknown level');
+      if (g.quiz.length < 2 || g.examples.length < 2) bad.push(g.id + ': too small');
+      g.quiz.forEach((q) => { if (q.length !== 4 || new Set(q.slice(1)).size !== 3) bad.push(g.id + ': quiz options ' + q[0]); });
+      const L = KL.data.levels.find((x) => x.n === g.level);
+      KL.screens.grammar(L, g); KL.screens.grammarQuiz(L, g);
+    });
+    return { lessons: ids.length, bad };
+  });
+  if (gcheck.bad.length || gcheck.lessons !== 9) errors.push('grammar data: ' + JSON.stringify(gcheck));
+  await page.evaluate(() => { KL.core.store.toggleUnlockAll(); KL.nav.go('home'); });
+  await page.click('.level[data-n="1"]');
+  await page.click('.pack.lesson');
+  await page.click('#quiz');
+  const sein = {
+    'Ich ___ sieben.': 'bin', 'Du ___ müde.': 'bist', 'Er ___ stark.': 'ist'
+  };
+  for (let i = 0; i < 3; i++) {
+    await page.waitForFunction((n) => document.querySelector('.scorebar span').textContent.includes('Frage ' + n), i + 1);
+    const prompt = (await page.textContent('.grammar-q')).trim();
+    await page.click(`.opt:text-is("${sein[prompt]}")`);
+    await page.waitForTimeout(300);
+  }
+  await page.waitForSelector('.res', { timeout: 6000 });
+  const gstars = await page.evaluate(() => KL.core.store.stars('g_sein'));
+  if (gstars !== 3) errors.push('grammar quiz should award 3 stars, got ' + gstars);
+  console.log('grammar ok', JSON.stringify(gcheck), 'stars', gstars);
+
   await browser.close();
   if (errors.length || report.bad.length) { console.error(errors, report.bad); process.exit(1); }
 })();
