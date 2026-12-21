@@ -10,6 +10,7 @@
     stars: (id) => saved[id] || 0,
     award(id, n) {
       if (id.charAt(0) === '_') return; /* practice rounds do not earn pack stars */
+      store.touchDay();
       if (n > store.stars(id)) { saved[id] = n; persist(); }
     },
     totalStars: () => KL.data.allPacks.reduce((s, p) => s + store.stars(p.id), 0),
@@ -21,7 +22,30 @@
       return !!prev && store.levelDone(prev) === prev.packs.length;
     },
     unlockAll: () => !!saved._all,
-    toggleUnlockAll() { saved._all = !saved._all; persist(); }
+    toggleUnlockAll() { saved._all = !saved._all; persist(); },
+
+    /* per word: [timesRight, timesWrong], filled by the quiz */
+    words: () => saved._w || {},
+    recordWord(de, ok) {
+      const all = (saved._w = saved._w || {});
+      const r = all[de] || [0, 0];
+      r[ok ? 0 : 1]++;
+      all[de] = r;
+      store.touchDay();
+      persist();
+    },
+
+    /* one entry per local calendar day with any activity */
+    touchDay() {
+      const d = new Date();
+      const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      const days = (saved._d = saved._d || []);
+      if (days[days.length - 1] !== key) { days.push(key); persist(); }
+    },
+    practiceDays: () => (saved._d || []).length,
+    lastPracticeDay: () => (saved._d || []).slice(-1)[0] || '',
+
+    resetAll() { saved = {}; persist(); }
   };
 
   KL.core.store = store;
