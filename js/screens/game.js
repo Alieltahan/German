@@ -18,7 +18,7 @@
     ${KL.ui.courtHtml()}
     <div class="q">${hear
     ? '<div class="ask">Listen and choose! 👂</div><button class="speak" id="sp" aria-label="Hear the word">🔊</button>'
-    : `<div class="em">${w.emoji}</div><div class="en">${esc(w.en)}</div><div class="ask">Which German?</div>`}</div>
+    : `<div class="em">${KL.ui.picture(w)}</div><div class="en">${esc(w.en)}</div><div class="ask">Which German?</div>`}</div>
     ${KL.ui.optionsHtml(opts.map((o) => o.de))}
     <div class="fb" id="fb" role="status"></div>`;
       document.getElementById('b').onclick = () => (p.review ? KL.nav.go('parent') : KL.nav.go('packMenu', L, p));

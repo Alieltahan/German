@@ -10,7 +10,7 @@
     $app.innerHTML = `${KL.ui.backButton(p.title)}
   <div class="prog"><i style="width:${(i + 1) / p.w.length * 100}%"></i></div>
   <div class="fc">
-    <div class="em">${w.emoji}</div>
+    <div class="em">${KL.ui.picture(w)}</div>
     <div class="de">${esc(w.de)}</div>
     <div class="en">${esc(w.en)}</div>
     <button class="speak" id="sp" aria-label="Hear ${esc(w.de)}">🔊</button>
