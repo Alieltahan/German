@@ -1,0 +1,50 @@
+/* Grammar mini-lessons: a short explanation with examples, then a 3-question shooting quiz. */
+(function (KL) {
+  const { shuffle, esc } = KL.core.utils;
+  const say = KL.core.speech.say;
+
+  KL.screens.grammar = function (L, g) {
+    KL.nav.mount().innerHTML = `${KL.ui.backButton('Level ' + L.n)}
+  <h1>${g.emoji} ${esc(g.title)}</h1>
+  <div class="lesson-intro">${esc(g.intro)}</div>
+  <div id="ex">${g.examples.map((e, i) => `<div class="line"><button class="speak" data-i="${i}" aria-label="Hear example ${i + 1}">🔊</button>
+    <div class="tx">${esc(e[0])}<small style="display:block">${esc(e[1])}</small></div></div>`).join('')}</div>
+  <div class="row"><button class="btn" id="quiz">Quiz: ${g.quiz.length} shots 🏀</button></div>`;
+    document.getElementById('b').onclick = () => KL.nav.go('levelMenu', L);
+    document.querySelectorAll('#ex .speak').forEach((b) => { b.onclick = () => say(g.examples[+b.dataset.i][0]); });
+    document.getElementById('quiz').onclick = () => KL.nav.go('grammarQuiz', L, g);
+  };
+
+  KL.screens.grammarQuiz = function (L, g) {
+    /* a stand-in "pack" so the shared result screen can award stars and navigate back */
+    const pack = { id: 'g_' + g.id, title: g.title, emoji: g.emoji, review: true, grammar: true,
+      doneLabel: 'Lessons', doneTo: ['levelMenu', L] };
+    const items = shuffle(g.quiz);
+    let idx = 0;
+    let score = 0;
+
+    function ask() {
+      const q = items[idx];
+      const opts = shuffle(q.slice(1));
+      KL.nav.mount().innerHTML = `${KL.ui.backButton(g.title)}
+    ${KL.ui.scoreBar(`Frage ${idx + 1} / ${items.length}`, `🏀 ${score}`)}
+    ${KL.ui.courtHtml()}
+    <div class="q"><div class="ask grammar-q">${esc(q[0])}</div></div>
+    ${KL.ui.optionsHtml(opts)}
+    <div class="fb" id="fb" role="status"></div>`;
+      document.getElementById('b').onclick = () => KL.nav.go('grammar', L, g);
+      KL.ui.bindOptions(opts, (o) => o === q[1], (ok) => {
+        if (ok) score++;
+        KL.ui.feedback(ok ? KL.ui.good('Richtig! 🎉') : KL.ui.bad('Not quite. It is <b>' + esc(q[1]) + '</b>'));
+        say(q[0].indexOf('___') >= 0 ? q[0].replace('___', q[1]) : q[1]);
+        KL.ui.shoot(ok);
+        setTimeout(() => {
+          idx++;
+          if (idx < items.length) ask();
+          else KL.nav.go('result', L, pack, score, items.length, ['grammarQuiz', L, g], 'answers right');
+        }, ok ? 1700 : 2400);
+      });
+    }
+    ask();
+  };
+})(window.KL);
