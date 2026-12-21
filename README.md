@@ -1,17 +1,17 @@
 # Korb-Liga: Basketball Deutsch 🏀
 
-A small, free German-learning game for children (made for a 7-year-old), with a basketball theme.
+A small, free German-learning game for children (made for a 7-year-old), with a basketball theme. 45 packs in 5 levels.
 It is plain HTML, CSS and JavaScript. No installs, no server, no account.
 
 ## What is inside
 
 | Level | Stage | Topics |
 |---|---|---|
-| 1 | Straßenplatz (Street Court) | Greetings, how are you, name and age, numbers 11-100, commands, colors, body, feelings |
-| 2 | Schulmannschaft (School Team) | Family, food, school, home, animals, "Ich mag / Ich habe" |
-| 3 | Liga (League) | Weekdays, daily routine, question words, clothes, shopping |
-| 4 | Profi (Pro) | Past tense basics, basketball words, directions, opinions, weather, a short story |
-| 5 | Nationalmannschaft (National Team) | Connecting words, plans, talking about yourself, two short stories |
+| 1 | Straßenplatz (Street Court) | Greetings, how are you, name and age, numbers 1-100, commands, colors, body, feelings, classroom phrases, politeness |
+| 2 | Schulmannschaft (School Team) | Family, food, fruit and vegetables, school, home, rooms, animals, toys, "Ich mag / Ich habe" |
+| 3 | Liga (League) | Weekdays, months, seasons, daily routine, question words, clothes, shopping, hobbies |
+| 4 | Profi (Pro) | Past tense basics, basketball words, directions, opinions, weather, jobs, restaurant, telling time, a short story |
+| 5 | Nationalmannschaft (National Team) | Connecting words, plans, talking about yourself, travel, writing a card, phone calls, two short stories |
 
 Each pack has up to four modes:
 
