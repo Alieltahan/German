@@ -1,0 +1,8 @@
+/* Parents' corner */
+h2{font-size:21px;margin:22px 0 8px;color:var(--navy)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:8px}
+.stat{background:var(--card);border-radius:16px;padding:12px;text-align:center;box-shadow:0 3px 0 #e6d9c3}
+.stat b{display:block;font-size:26px;color:var(--navy)}
+.stat span{font-size:14px;color:#5a6483}
+.lv{margin-bottom:6px}
+.lvtop{display:flex;justify-content:space-between;font-weight:700;font-size:16px;color:var(--navy)}
