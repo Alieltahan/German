@@ -13,11 +13,13 @@
       const opts = shuffle([d.ans, ...d.bad]);
       KL.nav.mount().innerHTML = `${KL.ui.backButton(p.title)}
     ${KL.ui.scoreBar(`Gespräch ${idx + 1} / ${list.length}`, `💬 ${score}`)}
-    <div class="ctx">${KL.core.utils.esc(d.ctx)}</div>
+    <div class="hint-row">${KL.ui.hintButton()}</div>
+    <div class="ctx hint-en">${KL.core.utils.esc(d.ctx)}</div>
     <div class="chat" id="chat">${d.lines.map((l) => KL.ui.bubble(l[0], l[1], l[2], false)).join('')}</div>
     <div class="ask" style="text-align:center;font-weight:800;color:var(--navy);margin-bottom:10px">Your reply? 🧒</div>
     ${KL.ui.optionsHtml(opts)}
     <div class="fb" id="fb" role="status"></div>`;
+      KL.ui.bindHints();
       document.getElementById('b').onclick = () => KL.nav.go('packMenu', L, p);
       setTimeout(() => say(d.lines[d.lines.length - 1][1]), 250);
       KL.ui.bindOptions(opts, (o) => o === d.ans, (ok) => {

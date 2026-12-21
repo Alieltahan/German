@@ -8,16 +8,17 @@
     KL.nav.mount().innerHTML = `${KL.ui.backButton(p.title)}
   <h1>📖 ${esc(s.title)}</h1>
   <p class="sub">Tap 🔊 to hear each line.</p>
-  <div id="lines" class="eng">${s.lines.map((l, i) => `<div class="line"><button class="speak" data-i="${i}" aria-label="Hear line ${i + 1}">🔊</button>
-    <div class="tx">${esc(l[0])}<small>${esc(l[1])}</small></div></div>`).join('')}</div>
+  <div id="lines">${s.lines.map((l, i) => `<div class="line"><button class="speak" data-i="${i}" aria-label="Hear line ${i + 1}">🔊</button>
+    <div class="tx">${esc(l[0])}<small class="hint-en">${esc(l[1])}</small></div></div>`).join('')}</div>
   <div class="row">
-    <button class="btn ghost" id="en">🇬🇧 Show English</button>
+    <span id="hintslot"></span>
     <button class="btn alt" id="all">▶️ Read all</button>
     <button class="btn" id="quiz">Questions →</button>
   </div>`;
     document.getElementById('b').onclick = () => KL.nav.go('packMenu', L, p);
     document.querySelectorAll('#lines .speak').forEach((b) => { b.onclick = () => say(s.lines[+b.dataset.i][0]); });
-    document.getElementById('en').onclick = () => document.getElementById('lines').classList.toggle('on');
+    document.getElementById('hintslot').outerHTML = KL.ui.hintButton();
+    KL.ui.bindHints();
     /* read the whole story, highlighting the line that is being read */
     let stopReading = null;
     const allBtn = document.getElementById('all');

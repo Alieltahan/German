@@ -7,9 +7,11 @@
     KL.nav.mount().innerHTML = `${KL.ui.backButton('Level ' + L.n)}
   <h1>${g.emoji} ${esc(g.title)}</h1>
   <div class="lesson-intro">${esc(g.intro)}</div>
+  <div class="hint-row">${KL.ui.hintButton()}</div>
   <div id="ex">${g.examples.map((e, i) => `<div class="line"><button class="speak" data-i="${i}" aria-label="Hear example ${i + 1}">🔊</button>
-    <div class="tx">${esc(e[0])}<small style="display:block">${esc(e[1])}</small></div></div>`).join('')}</div>
+    <div class="tx">${esc(e[0])}<small class="hint-en">${esc(e[1])}</small></div></div>`).join('')}</div>
   <div class="row"><button class="btn" id="quiz">Quiz: ${g.quiz.length} shots 🏀</button></div>`;
+    KL.ui.bindHints();
     document.getElementById('b').onclick = () => KL.nav.go('levelMenu', L);
     document.querySelectorAll('#ex .speak').forEach((b) => { b.onclick = () => say(g.examples[+b.dataset.i][0]); });
     document.getElementById('quiz').onclick = () => KL.nav.go('grammarQuiz', L, g);
