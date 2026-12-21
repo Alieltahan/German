@@ -250,6 +250,18 @@ const { chromium } = require('playwright');
   if (!/^3 of 3/.test(practiceRes)) errors.push('practice round expected 3 of 3, got: ' + practiceRes);
   console.log('practice round:', practiceRes);
 
+  /* parent guide: pace table built from the data, every section present */
+  await page.goto('file://' + path.resolve(__dirname, '..', 'guide.html'));
+  const guide = await page.evaluate(() => ({
+    rows: document.querySelectorAll('#planTable tbody tr').length,
+    sections: document.querySelectorAll('section').length,
+    packsListed: [...document.querySelectorAll('#planTable tbody tr')].map((r) => r.children[2].textContent).join(' ').length > 0,
+    packs: KL.data.allPacks.length
+  }));
+  const expectedRows = await page.evaluate(() => KL.data.levels.reduce((n, L) => n + Math.ceil(L.packs.length / 2), 0));
+  if (guide.rows !== expectedRows || guide.sections !== 6 || !guide.packsListed) errors.push('guide wrong: ' + JSON.stringify(guide));
+  console.log('parent guide ok', JSON.stringify(guide));
+
   await browser.close();
   if (errors.length || report.bad.length) { console.error(errors, report.bad); process.exit(1); }
 })();
