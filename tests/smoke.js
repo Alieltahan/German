@@ -436,6 +436,19 @@ const { chromium } = require('playwright');
   if (await vis('.bub .hint-en')) errors.push('talk: English should be hidden on the next question');
   console.log('hints ok');
 
+  /* review sheet lists everything; voice check renders */
+  await page.goto('file://' + path.resolve(__dirname, '..', 'review.html'));
+  const rv = await page.evaluate(() => ({ total: window.__reviewTotal, tables: document.querySelectorAll('table.rv').length, fix: document.querySelectorAll('td.fix').length }));
+  const expected = await page.evaluate(() => KL.data.allPacks.reduce((n, p) => n + (p.story ? p.story.lines.length + p.story.qs.length : p.w.length), 0));
+  if (rv.total < expected || rv.tables !== (await page.evaluate(() => KL.data.allPacks.length + KL.data.grammar.length + KL.data.sounds.length)) || rv.fix < 400) errors.push('review sheet looks incomplete: ' + JSON.stringify(rv) + ' expected>=' + expected);
+  console.log('review sheet ok', JSON.stringify(rv));
+  await page.goto('file://' + path.resolve(__dirname, '..', 'index.html'));
+  await page.evaluate(() => KL.nav.go('voice'));
+  const vtxt = await page.textContent('#vstatus');
+  if (!vtxt.trim()) errors.push('voice check shows no status');
+  await page.click('#vplay');
+  console.log('voice check ok:', vtxt.trim().slice(0, 50));
+
   /* word album: unseen at first, a practised word is collected and shown in the detail panel */
   await page.evaluate(() => { window.localStorage.clear(); });
   await page.reload();
