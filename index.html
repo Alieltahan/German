@@ -281,9 +281,11 @@ function packMenu(L,p){
   <h1>${p.emoji} ${esc(p.title)}</h1><p class="sub">${esc(p.sub)}</p>
   <div class="col">
     <button class="btn alt" id="learn">🃏 Lernen: ${p.story?'practice the sentences':'learn the words'}</button>
+    <button class="btn" id="play">🏀 Spiel: take your shots</button>
   </div>`;
   document.getElementById('b').onclick=()=>go(levelMenu,L);
   document.getElementById('learn').onclick=()=>go(learn,L,p,0);
+  document.getElementById('play').onclick=()=>go(game,L,p);
 }
 function learn(L,p,i){
   const w=p.w[i];
@@ -299,14 +301,87 @@ function learn(L,p,i){
   </div>
   <div class="row">
     ${i>0?'<button class="btn ghost" id="pv">← Back</button>':''}
-    <button class="btn" id="nx">${i<p.w.length-1?'Next →':'Done ✔'}</button>
+    <button class="btn" id="nx">${i<p.w.length-1?'Next →':'Let\'s play! 🏀'}</button>
   </div>
   <p class="sub" style="text-align:center;margin-top:14px">Echo Coach: say it 3 times. Loud, soft, then like a robot! 🤖</p>`;
   document.getElementById('b').onclick=()=>go(packMenu,L,p);
   document.getElementById('sp').onclick=()=>say(w.de);
   const pv=document.getElementById('pv'); if(pv) pv.onclick=()=>go(learn,L,p,i-1);
-  document.getElementById('nx').onclick=()=>i<p.w.length-1?go(learn,L,p,i+1):go(packMenu,L,p);
+  document.getElementById('nx').onclick=()=>i<p.w.length-1?go(learn,L,p,i+1):go(game,L,p);
   setTimeout(()=>say(w.de),250);
+}
+
+/* ---------- shared result screen ---------- */
+function result(L,p,score,total,again,label){
+  const n=ratioStars(score,total);
+  award(p.id,n);
+  $app.innerHTML=`<div class="res">
+    <div class="big">${starStr(n)}</div>
+    <h1>${n===3?'MVP! 🏆':n>=1?'Gut gespielt! 👏':'Weiter üben! 💪'}</h1>
+    <p class="sub">${score} of ${total} ${label}.</p>
+    <div class="row">
+      <button class="btn" id="again">Play again</button>
+      <button class="btn alt" id="lrn">Learn</button>
+      <button class="btn ghost" id="mn">Menu</button>
+    </div></div>`;
+  document.getElementById('again').onclick=()=>go(again);
+  document.getElementById('lrn').onclick=()=>go(learn,L,p,0);
+  document.getElementById('mn').onclick=()=>go(levelMenu,L);
+  updateTotal();
+}
+
+/* ---------- quiz with basketball shots ---------- */
+function shoot(ok){
+  const ball=document.getElementById('ball'), court=document.getElementById('court');
+  if(!ball||!court||!ball.animate) return;
+  const cr=court.getBoundingClientRect(), br=ball.getBoundingClientRect();
+  const dx=(cr.right-cr.left)-70-(br.left-cr.left)-20;
+  const dy=-(br.top-cr.top)+68;
+  const frames=ok?[
+    {transform:'translate(0,0)'},
+    {transform:`translate(${dx*.55}px,${dy-60}px)`,offset:.5},
+    {transform:`translate(${dx}px,${dy}px)`,offset:.78},
+    {transform:`translate(${dx}px,${dy+70}px)`,offset:1}]
+  :[
+    {transform:'translate(0,0)'},
+    {transform:`translate(${dx*.5}px,${dy-50}px)`,offset:.45},
+    {transform:`translate(${dx-16}px,${dy-8}px)`,offset:.7},
+    {transform:`translate(${dx*.55}px,0px)`,offset:1}];
+  ball.animate(frames,{duration:1200,easing:'ease-in-out',fill:'forwards'});
+}
+const COURT=`<div class="court" id="court" aria-hidden="true"><div class="board"></div><div class="net"></div><div class="hoop"></div><div class="ball" id="ball">🏀</div></div>`;
+
+function game(L,p){
+  const order=shuffle(p.w).slice(0,6);
+  let idx=0,score=0,locked=false;
+  const total=order.length;
+  function ask(){
+    locked=false;
+    const w=order[idx];
+    const hear=Math.random()<.5;
+    const opts=shuffle([w,...shuffle(p.w.filter(x=>x!==w)).slice(0,2)]);
+    $app.innerHTML=`<button class="back" id="b">← ${esc(p.title)}</button>
+    <div class="scorebar"><span>Shot ${idx+1} / ${total}</span><span>🏀 ${score}</span></div>
+    ${COURT}
+    <div class="q">${hear
+      ?`<div class="ask">Listen and choose! 👂</div><button class="speak" id="sp" aria-label="Hear the word">🔊</button>`
+      :`<div class="em">${w.emoji}</div><div class="en">${esc(w.en)}</div><div class="ask">Which German?</div>`}</div>
+    <div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o.de)}</button>`).join('')}</div>
+    <div class="fb" id="fb" role="status"></div>`;
+    document.getElementById('b').onclick=()=>go(packMenu,L,p);
+    if(hear){document.getElementById('sp').onclick=()=>say(w.de);setTimeout(()=>say(w.de),300)}
+    $app.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{
+      if(locked) return; locked=true;
+      const pick=opts[+btn.dataset.k], ok=pick===w;
+      btn.classList.add(ok?'good':'bad');
+      if(!ok) $app.querySelectorAll('.opt').forEach(b=>{if(opts[+b.dataset.k]===w) b.classList.add('good')});
+      if(ok) score++;
+      document.getElementById('fb').innerHTML=ok?'<span style="color:#1f8c58">Korb! 🎉 Super!</span>':'<span style="color:#b6343a">Fast! It is <b>'+esc(w.de)+'</b></span>';
+      say(w.de); shoot(ok);
+      setTimeout(()=>{idx++; idx<total?ask():result(L,p,score,total,()=>game(L,p),'shots scored')},1700);
+    });
+  }
+  ask();
 }
 
 home(); updateTotal();
