@@ -8,6 +8,9 @@
     const $app = KL.nav.mount();
     $app.innerHTML = `<h1>Willkommen, Spieler! 👋</h1>
   <p class="sub">Five stages from the street court to the national team. Win a star in every pack to unlock the next stage.</p>
+  <button class="mission" id="mission"><span class="ic">📅</span>
+    <span><b>Daily mission</b><span class="d">${store.missionDoneToday() ? 'Done for today ✅' : 'A few new words and a review · ~10 min'}</span></span>
+    <span class="tag">🔥 ${store.streak()}</span></button>
   ${levels.map((L) => {
     const open = store.isOpen(L);
     return `<button class="level ${open ? 'open' : 'locked'}" data-n="${L.n}" ${open ? '' : 'aria-disabled="true"'}>
@@ -19,6 +22,7 @@
     $app.querySelectorAll('.level.open').forEach((b) => {
       b.onclick = () => KL.nav.go('levelMenu', levels[+b.dataset.n - 1]);
     });
+    document.getElementById('mission').onclick = () => KL.nav.go('mission');
     document.getElementById('parents').onclick = () => KL.nav.go('parent');
   };
 })(window.KL);
