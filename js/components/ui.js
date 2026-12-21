@@ -10,6 +10,11 @@
     document.getElementById('starTotal').textContent = '⭐ ' + store.totalStars() + ' / ' + store.maxStars();
   };
 
+  /* a drawn picture when the word has one (assets/img/<file>), otherwise its emoji */
+  const picture = (w) => (w.img
+    ? `<img class="pic" src="assets/img/${esc(w.img)}" alt="" width="96" height="96">`
+    : w.emoji);
+
   const backButton = (label) => `<button class="back" id="b">← ${esc(label)}</button>`;
 
   const scoreBar = (left, right) => `<div class="scorebar"><span>${left}</span><span>${right}</span></div>`;
@@ -69,7 +74,7 @@
   }
 
   KL.ui = Object.assign(KL.ui, {
-    stars, updateTotal, backButton, scoreBar, bubble, optionsHtml, bindOptions,
+    stars, updateTotal, picture, backButton, scoreBar, bubble, optionsHtml, bindOptions,
     feedback, good, bad, courtHtml, shoot
   });
 })(window.KL);

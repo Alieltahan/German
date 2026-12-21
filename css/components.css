@@ -22,3 +22,4 @@
 .opt.good{background:#e3f8ec;border-color:var(--green);box-shadow:0 4px 0 #1f8c58}
 .opt.bad{background:#fde8e9;border-color:var(--red);box-shadow:0 4px 0 #b6343a}
 .fb{min-height:34px;text-align:center;font-weight:800;font-size:21px;margin-top:10px}
+.pic{width:1.2em;height:1.2em;vertical-align:middle;object-fit:contain}
