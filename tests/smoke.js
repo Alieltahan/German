@@ -405,7 +405,7 @@ const { chromium } = require('playwright');
 
   /* sound lab: every sound has a how-to and words; the slow-voice switch is stored and changes the rate */
   const snd = await page.evaluate(() => {
-    const bad = KL.data.sounds.filter((s) => !s.how || s.words.length < 3 || s.words.some((w) => w.length !== 3 || !w[2])).map((s) => s.id);
+    const bad = KL.data.sounds.filter((s) => !s.how || s.words.length < 3 || s.words.some((w) => w.length !== 4 || !w[2] || !w[3])).map((s) => s.id);
     const ids = KL.data.sounds.map((s) => s.id);
     KL.nav.go('sounds');
     return { n: ids.length, uniq: new Set(ids).size, bad, cards: document.querySelectorAll('.sound').length, words: document.querySelectorAll('.sw').length };
@@ -415,6 +415,26 @@ const { chromium } = require('playwright');
   const slowOn = await page.evaluate(() => KL.core.store.slowVoice());
   if (!slowOn) errors.push('slow voice switch did not turn on');
   console.log('sound lab ok', JSON.stringify(snd));
+
+  /* English hints stay hidden on every new screen and question, even after pressing Show English */
+  const vis = (sel) => page.evaluate((q) => { const e = document.querySelector(q); return !!e && getComputedStyle(e).display !== 'none'; }, sel);
+  await page.evaluate(() => { const L = KL.data.levels[0]; const p = L.packs.find((x) => !x.story && x.w.length >= 3); window.__hp = p; KL.nav.go('learn', L, p, 0); });
+  if (await vis('.fc .en')) errors.push('learn: English visible at start');
+  await page.click('#hintbtn');
+  if (!(await vis('.fc .en'))) errors.push('learn: Show English did not show it');
+  await page.click('#nx');
+  if (await vis('.fc .en')) errors.push('learn: English should be hidden again on the next card');
+  await page.evaluate(() => { const L = KL.data.levels[0]; const p = L.packs.find((x) => x.dialogs && x.dialogs.length >= 2); KL.nav.go('talk', L, p); });
+  if (await vis('.bub .hint-en')) errors.push('talk: English visible at start');
+  await page.click('#hintbtn');
+  if (!(await vis('.bub .hint-en'))) errors.push('talk: Show English did not show it');
+  await page.click('#hintbtn');
+  if (await vis('.bub .hint-en')) errors.push('talk: Hide English did not hide it');
+  await page.click('#hintbtn');
+  await page.click('.opt >> nth=0');
+  await page.waitForSelector('.scorebar span:text("2 / ")', { timeout: 5000 });
+  if (await vis('.bub .hint-en')) errors.push('talk: English should be hidden on the next question');
+  console.log('hints ok');
 
   /* word album: unseen at first, a practised word is collected and shown in the detail panel */
   await page.evaluate(() => { window.localStorage.clear(); });
