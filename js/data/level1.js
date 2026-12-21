@@ -50,8 +50,8 @@
    D('Scoreboard 🏀',[['📣','Wie viele Punkte?','How many points?'],['🧒','Zwanzig!','Twenty!']],'Super! Zwanzig Punkte!','Great! Twenty points!',['Gute Nacht!','Ich heiße Max.'])]},
  {id:'cmd',title:'Kommandos',sub:'Coach says…!',emoji:'📣',
   w:[
-   ['Wirf!','Throw!','🏀','virf','W sounds like English V.'],
-   ['Fang!','Catch!','🧤','fahng','"a" is a long, open "ah".'],
+   ['Wirf!','Throw!','🏀','virf','W sounds like English V.','wirf.svg'],
+   ['Fang!','Catch!','🧤','fahng','"a" is a long, open "ah".','fang.svg'],
    ['Lauf!','Run!','🏃','lowf','"au" sounds like "ow" in "cow".'],
    ['Stopp!','Stop!','✋','shtop','At the start of a word, "st" sounds like "sht".'],
    ['Spring!','Jump!','🦘','shpring','"sp" at the start sounds like "shp".']].map(W)},

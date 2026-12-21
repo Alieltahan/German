@@ -36,7 +36,7 @@
    ['das Heft','notebook','📓','heft','Short "e" as in "bed".'],
    ['der Stift','pen / pencil','✏️','shtift','"st" at the start = "sht".'],
    ['die Tasche','bag','🎒','TASH-eh','Soft "sh" in the middle.'],
-   ['das Lineal','ruler','📏','lee-nee-AHL','Stress the end: lee-nee-AHL. Long "a" at the end.']].map(W)},
+   ['das Lineal','ruler','📏','lee-nee-AHL','Stress the end: lee-nee-AHL. Long "a" at the end.','lineal.svg']].map(W)},
  {id:'home',title:'Zuhause',sub:'Things at home',emoji:'🏠',
   w:[
    ['das Haus','house','🏠','hows','"au" = "ow"; rhymes with "mouse".'],

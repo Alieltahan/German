@@ -16,13 +16,13 @@
    D('The result 🏆',[['🧒','Wer hat gewonnen?','Who won?']],'Wir haben gewonnen!','We won!',['Gute Nacht!','Es regnet.'])]},
  {id:'bb',title:'Basketball',sub:'Words from the court',emoji:'🏟️',
   w:[
-   ['die Mannschaft','team','👥','MAHN-shahft','"sch" = "shh".'],
-   ['der Trainer','coach','🧑‍🏫','TRAY-ner','Like English "trainer".'],
+   ['die Mannschaft','team','👥','MAHN-shahft','"sch" = "shh".','mannschaft.svg'],
+   ['der Trainer','coach','🧑‍🏫','TRAY-ner','Like English "trainer".','trainer.svg'],
    ['der Spieler','player','🏃','SHPEE-ler','"sp" at the start = "shp".'],
-   ['die Punkte','points','🎯','POONK-teh','"u" = "oo" as in "book".'],
+   ['die Punkte','points','🎯','POONK-teh','"u" = "oo" as in "book".','anzeigetafel.svg'],
    ['der Sieg','win','🏆','zeek','"S" = "z"; "g" at the end sounds like "k".'],
-   ['die Halle','hall','🏟️','HAL-leh','Short "a" as in "hat".'],
-   ['der Wurf','throw (shot)','🏀','voorf','"W" = "v".']].map(W),
+   ['die Halle','hall','🏟️','HAL-leh','Short "a" as in "hat".','halle.svg'],
+   ['der Wurf','throw (shot)','🏀','voorf','"W" = "v".','wurf.svg']].map(W),
   dialogs:[
    D('Training 🏟️',[['🧑‍🏫','Wer ist dein Trainer?','Who is your coach?']],'Mein Trainer heißt Tom.','My coach is called Tom.',['Ich bin müde.','Auf Wiedersehen!'])]},
  {id:'dir',title:'Wo ist die Halle?',sub:'Directions',emoji:'🧭',

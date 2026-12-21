@@ -32,7 +32,7 @@
    ['Wo?','Where?','📍','voh','Rhymes with "go".'],
    ['Wann?','When?','⏰','vahn','"W" = "v".'],
    ['Warum?','Why?','🤔','vah-ROOM','Stress the end.'],
-   ['Wie?','How?','🛠️','vee','"ie" = "ee".'],
+   ['Wie?','How?','🤷','vee','"ie" = "ee".'],
    ['Wie viele?','How many?','🔢','vee FEE-leh','"v" in "viele" sounds like "f".']].map(W),
   dialogs:[
    D('Where is it? 📍',[['🧒','Wo ist der Ball?','Where is the ball?']],'Der Ball ist im Korb.','The ball is in the basket.',['Ja, danke.','Ich bin müde.']),
@@ -44,7 +44,7 @@
    ['die Schuhe','shoes','👟','SHOO-eh','"sch" = "shh".'],
    ['die Jacke','jacket','🧥','YAK-eh','"J" sounds like "y".'],
    ['die Mütze','cap','🧢','MÜT-tseh','"ü" with kiss lips 😗; "tz" = "ts".'],
-   ['das Trikot','jersey','🎽','tree-KOH','Stress the end: tri-KOH. The first "t" is said normally, but the last "t" is silent (the word comes from French). The "r" is the light throat sound.'],
+   ['das Trikot','jersey','🎽','tree-KOH','Stress the end: tri-KOH. The first "t" is said normally, but the last "t" is silent (the word comes from French). The "r" is the light throat sound.','trikot.svg'],
    ['die Socken','socks','🧦','ZOK-en','"S" at the start = "z".']].map(W)},
  {id:'shop',title:'Im Laden',sub:'Shopping and politeness',emoji:'🛍️',
   w:[
