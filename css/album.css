@@ -1,0 +1,14 @@
+.album-key{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.album-key .st{font-size:12px;font-weight:700;padding:3px 8px;border-radius:12px;background:#fff;border:2px solid #e3d5bd}
+.album-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.card-w{border:3px solid #e3d5bd;border-radius:14px;background:#fff;padding:8px 4px;font:inherit;color:var(--navy);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;min-height:76px}
+.card-w .e{font-size:28px}
+.card-w .g{font-size:12px;font-weight:700;text-align:center;line-height:1.2;overflow-wrap:anywhere}
+.card-w.unseen{background:#f1ebe0;color:#9a8f7c;border-style:dashed}
+.card-w.new{border-color:#9ed6a5}
+.card-w.learning{border-color:#7cb7ee}
+.card-w.strong{border-color:#f0a43a}
+.card-w.master{border-color:#e0a800;background:#fff6cf}
+.album-detail{display:flex;align-items:center;gap:12px;min-height:56px;background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:10px;position:sticky;top:0;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.album-detail .big-e{font-size:36px;line-height:1}
+.album-detail .big-e img{width:48px;height:48px}
