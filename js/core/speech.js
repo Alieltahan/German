@@ -5,18 +5,64 @@
     return vs.find((v) => v.lang && v.lang.toLowerCase().startsWith('de'));
   };
 
+  const clean = (text) => text.replace(/[!?…„“]/g, '');
+
+  function utterance(text) {
+    const u = new SpeechSynthesisUtterance(clean(text));
+    u.lang = 'de-DE';
+    u.rate = 0.8;
+    const v = hasGerman();
+    if (v) u.voice = v;
+    return u;
+  }
+
   function say(text) {
     try {
       const s = window.speechSynthesis;
       if (!s) return;
       s.cancel();
-      const u = new SpeechSynthesisUtterance(text.replace(/[!?…„“]/g, ''));
-      u.lang = 'de-DE';
-      u.rate = 0.8;
-      const v = hasGerman();
-      if (v) u.voice = v;
-      s.speak(u);
+      s.speak(utterance(text));
     } catch (e) { /* speech is optional */ }
+  }
+
+  /* Read several lines one after another. hooks: onLine(i) before each line, onDone() at the end,
+     onStop() when stopped. Returns a stop() function. A timer moves on even if the browser never
+     reports the end of a line (some browsers drop that event). */
+  function sayLines(texts, hooks) {
+    const h = hooks || {};
+    const s = window.speechSynthesis;
+    let stopped = false;
+    let i = 0;
+    let timer = null;
+    function next() {
+      if (stopped) return;
+      if (i >= texts.length) { if (h.onDone) h.onDone(); return; }
+      const idx = i++;
+      if (h.onLine) h.onLine(idx);
+      let moved = false;
+      const advance = () => {
+        if (moved || stopped) return;
+        moved = true;
+        clearTimeout(timer);
+        setTimeout(next, 250);
+      };
+      timer = setTimeout(advance, Math.max(2500, texts[idx].length * 140));
+      try {
+        if (!s) return;
+        const u = utterance(texts[idx]);
+        u.onend = advance;
+        u.onerror = advance;
+        s.speak(u);
+      } catch (e) { /* the timer will move on */ }
+    }
+    try { if (s) s.cancel(); } catch (e) { /* ignore */ }
+    next();
+    return function stop() {
+      stopped = true;
+      clearTimeout(timer);
+      try { if (s) s.cancel(); } catch (e) { /* ignore */ }
+      if (h.onStop) h.onStop();
+    };
   }
 
   /* Show a notice if the device has voices but none of them is German. */
@@ -34,5 +80,5 @@
     } catch (e) { /* ignore */ }
   }
 
-  KL.core.speech = { say, init };
+  KL.core.speech = { say, sayLines, init };
 })(window.KL);
