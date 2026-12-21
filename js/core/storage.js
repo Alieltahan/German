@@ -102,6 +102,25 @@
     slowVoice: () => !!(saved._cfg && saved._cfg.slow),
     setSlowVoice(on) { saved._cfg = Object.assign(saved._cfg || {}, { slow: !!on }); persist(); },
 
+    /* shop: every star ever won can be spent once; items are kept in saved._shop */
+    earnedStars: () => Object.keys(saved).filter((k) => k.charAt(0) !== '_' && typeof saved[k] === 'number').reduce((s, k) => s + saved[k], 0),
+    shop: () => saved._shop || { own: [], ball: '', court: '', spent: 0 },
+    balance: () => store.earnedStars() - store.shop().spent,
+    buy(id, cost) {
+      const sh = store.shop();
+      if (sh.own.indexOf(id) >= 0 || store.balance() < cost) return false;
+      saved._shop = Object.assign({}, sh, { own: sh.own.concat(id), spent: sh.spent + cost });
+      persist();
+      return true;
+    },
+    equip(kind, id) {
+      const sh = store.shop();
+      if (id && sh.own.indexOf(id) < 0) return false;
+      saved._shop = Object.assign({}, sh, { [kind]: id });
+      persist();
+      return true;
+    },
+
     resetAll() { saved = {}; persist(); }
   };
 
