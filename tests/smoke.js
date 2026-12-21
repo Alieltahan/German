@@ -518,6 +518,19 @@ const { chromium } = require('playwright');
   if (back !== '🏀') errors.push('shop: default ball not restored');
   console.log('shop ok', JSON.stringify(shopState));
 
+  /* offline: the service worker caches every file the game loads, and every cached file exists */
+  const root = path.resolve(__dirname, '..');
+  const swSrc = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+  const cached = [...swSrc.match(/const ASSETS = \[([\s\S]*?)\];/)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  const idx = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const needed = [...idx.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]).concat([...idx.matchAll(/<link rel="stylesheet" href="(css\/[^"]+)"/g)].map((m) => m[1]));
+  const missingFromCache = needed.filter((f) => cached.indexOf(f) < 0);
+  const missingOnDisk = cached.filter((f) => f !== './' && !fs.existsSync(path.join(root, f)));
+  const imgsOnDisk = fs.readdirSync(path.join(root, 'assets/img')).filter((f) => cached.indexOf('assets/img/' + f) < 0);
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
+  if (missingFromCache.length || missingOnDisk.length || imgsOnDisk.length || !manifest.icons.length) errors.push('offline: ' + JSON.stringify({ missingFromCache, missingOnDisk, imgsOnDisk }));
+  console.log('offline files ok', cached.length);
+
   /* word album: unseen at first, a practised word is collected and shown in the detail panel */
   await page.evaluate(() => { window.localStorage.clear(); });
   await page.reload();
