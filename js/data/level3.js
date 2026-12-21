@@ -94,7 +94,17 @@
    ['Ich fahre gern Fahrrad.','I like riding my bike.','🚲','ikh FAH-reh gairn FAR-raht','"fahren" is used for riding or driving.'],
    ['Ich spiele gern Fußball.','I like playing soccer.','⚽','ikh SHPEE-leh gairn FOOS-bahl','"ß" = "ss".']].map(W),
   dialogs:[
-   D('Free time 🎨',[['🧒','Was machst du gern?','What do you like to do?']],'Ich schwimme gern.','I like swimming.',['Ich bin sieben.','Gute Nacht!'])]}
+   D('Free time 🎨',[['🧒','Was machst du gern?','What do you like to do?']],'Ich schwimme gern.','I like swimming.',['Ich bin sieben.','Gute Nacht!'])]},
+ {id:'st3',title:'Lesen: Ein Samstag',sub:'A short story',emoji:'📖',
+  story:{title:'Ein Samstag',lines:[
+   ['Heute ist Samstag.','Today is Saturday.'],
+   ['Am Morgen esse ich ein Brot.','In the morning I eat a sandwich.'],
+   ['Dann gehe ich in die Halle.','Then I go to the hall.'],
+   ['Ich spiele Basketball mit meinem Freund.','I play basketball with my friend.'],
+   ['Am Abend bin ich müde.','In the evening I am tired.']],
+   qs:[['Was isst er am Morgen?','Ein Brot','Einen Apfel','Eine Pizza'],
+       ['Wohin geht er?','In die Halle','In die Schule','In den Park'],
+       ['Wie ist er am Abend?','Müde','Hungrig','Glücklich']]}}
 ]}
   );
 })(window.KL);

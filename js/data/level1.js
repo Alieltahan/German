@@ -123,7 +123,17 @@
    ['Bis bald!','See you soon!','👋','bis bahlt','"d" at the end sounds like "t".']].map(W),
   dialogs:[
    D('Oops! 🙇',[['🧒','Entschuldigung!','Sorry!']],'Kein Problem!','No problem!',['Gute Nacht!','Ich heiße Max.']),
-   D('Before the game 🍀',[['🧑‍🏫','Viel Glück!','Good luck!']],'Danke!','Thank you!',['Auf Wiedersehen!','Es ist warm.'])]}
+   D('Before the game 🍀',[['🧑‍🏫','Viel Glück!','Good luck!']],'Danke!','Thank you!',['Auf Wiedersehen!','Es ist warm.'])]},
+ {id:'st1',title:'Lesen: Hallo, ich bin Max',sub:'A short story',emoji:'📖',
+  story:{title:'Hallo, ich bin Max',lines:[
+   ['Hallo! Ich heiße Max.','Hello! My name is Max.'],
+   ['Ich bin sieben Jahre alt.','I am seven years old.'],
+   ['Das ist ein Ball.','That is a ball.'],
+   ['Der Ball ist rot.','The ball is red.'],
+   ['Ich bin glücklich!','I am happy!']],
+   qs:[['Wie heißt der Junge?','Max','Tim','Ben'],
+       ['Wie alt ist Max?','Sieben','Sechs','Acht'],
+       ['Welche Farbe hat der Ball?','Rot','Blau','Grün']]}}
 ]}
   );
 })(window.KL);
