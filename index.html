@@ -282,10 +282,12 @@ function packMenu(L,p){
   <div class="col">
     <button class="btn alt" id="learn">🃏 Lernen: ${p.story?'practice the sentences':'learn the words'}</button>
     <button class="btn" id="play">🏀 Spiel: take your shots</button>
+    ${p.dialogs?'<button class="btn" id="talk">💬 Gespräch: finish the conversation</button>':''}
   </div>`;
   document.getElementById('b').onclick=()=>go(levelMenu,L);
   document.getElementById('learn').onclick=()=>go(learn,L,p,0);
   document.getElementById('play').onclick=()=>go(game,L,p);
+  if(p.dialogs) document.getElementById('talk').onclick=()=>go(talk,L,p);
 }
 function learn(L,p,i){
   const w=p.w[i];
@@ -382,6 +384,40 @@ function game(L,p){
     });
   }
   ask();
+}
+
+/* ---------- conversation ---------- */
+function talk(L,p){
+  const list=shuffle(p.dialogs);
+  let idx=0,score=0,locked=false;
+  function bubble(who,de,en,me){return `<div class="bub ${me?'me':''}"><span class="av">${who}</span><div class="t">${esc(de)}<small>${esc(en)}</small></div></div>`}
+  function show(){
+    locked=false;
+    const d=list[idx];
+    const opts=shuffle([d.ans,...d.bad]);
+    $app.innerHTML=`<button class="back" id="b">← ${esc(p.title)}</button>
+    <div class="scorebar"><span>Gespräch ${idx+1} / ${list.length}</span><span>💬 ${score}</span></div>
+    <div class="ctx">${esc(d.ctx)}</div>
+    <div class="chat" id="chat">${d.lines.map(l=>bubble(l[0],l[1],l[2],false)).join('')}</div>
+    <div class="ask" style="text-align:center;font-weight:800;color:var(--navy);margin-bottom:10px">Your reply? 🧒</div>
+    <div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div>
+    <div class="fb" id="fb" role="status"></div>`;
+    document.getElementById('b').onclick=()=>go(packMenu,L,p);
+    const last=d.lines[d.lines.length-1][1];
+    setTimeout(()=>say(last),250);
+    $app.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{
+      if(locked) return; locked=true;
+      const pick=opts[+btn.dataset.k], ok=pick===d.ans;
+      btn.classList.add(ok?'good':'bad');
+      if(!ok) $app.querySelectorAll('.opt').forEach(b=>{if(opts[+b.dataset.k]===d.ans) b.classList.add('good')});
+      if(ok) score++;
+      document.getElementById('chat').insertAdjacentHTML('beforeend',bubble('🧒',d.ans,d.ansEn,true));
+      document.getElementById('fb').innerHTML=ok?'<span style="color:#1f8c58">Genau! 🎉</span>':'<span style="color:#b6343a">Not quite. Look at the green answer.</span>';
+      say(d.ans);
+      setTimeout(()=>{idx++; idx<list.length?show():result(L,p,score,list.length,()=>talk(L,p),'conversations finished')},2000);
+    });
+  }
+  show();
 }
 
 home(); updateTotal();
