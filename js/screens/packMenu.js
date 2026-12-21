@@ -10,6 +10,7 @@
     ${p.story ? '<button class="btn alt" id="read">📖 Lesen: read the story</button>' : ''}
     <button class="btn alt" id="learn">🃏 Lernen: ${p.story ? 'practice the sentences' : 'learn the words'}</button>
     <button class="btn" id="play">🏀 Spiel: take your shots</button>
+    <button class="btn" id="blitz">⏱️ Blitz: 30 seconds${KL.core.store.blitz(p.id) ? ' · best ' + KL.core.store.blitz(p.id) : ''}</button>
     <button class="btn" id="memory">🃏 Memory: match the pairs</button>
     <button class="btn" id="listen">👂 Hören: listen and understand</button>
     <button class="btn" id="practice">✍️ Üben: type and build sentences</button>
@@ -18,6 +19,7 @@
     document.getElementById('b').onclick = () => KL.nav.go('levelMenu', L);
     document.getElementById('learn').onclick = () => KL.nav.go('learn', L, p, 0);
     document.getElementById('play').onclick = () => KL.nav.go('game', L, p);
+    document.getElementById('blitz').onclick = () => KL.nav.go('blitz', L, p);
     document.getElementById('memory').onclick = () => KL.nav.go('memory', L, p);
     document.getElementById('listen').onclick = () => KL.nav.go('listen', L, p);
     document.getElementById('practice').onclick = () => KL.nav.go('practice', L, p);
