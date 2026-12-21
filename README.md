@@ -1,6 +1,6 @@
 # Korb-Liga: Basketball Deutsch 🏀
 
-A small, free German-learning game for children (made for a 7-year-old), with a basketball theme. 45 packs in 5 levels.
+A small, free German-learning game for children (made for a 7-year-old), with a basketball theme. 48 packs in 5 levels.
 It is plain HTML, CSS and JavaScript. No installs, no server, no account.
 
 ## What is inside
