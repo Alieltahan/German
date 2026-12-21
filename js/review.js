@@ -54,6 +54,12 @@
     html += `<h3>${s.emoji} ${esc(s.title)}</h3><p>${esc(s.how)}</p>` + table(['German', 'English', 'Pronunciation'], s.words.map((w) => tr([esc(w[0]), esc(w[1]), esc(w[2])])));
   });
 
+  html += '<h2>🎵 Songs and rhymes</h2>';
+  KL.data.songs.forEach((s) => {
+    s.lines.forEach((l) => add('Song ' + s.title, 'song line', l[0], l[1]));
+    html += `<h3>${s.emoji} ${esc(s.title)}</h3>` + table(['German', 'English'], s.lines.map((l) => tr([esc(l[0]), esc(l[1])])));
+  });
+
   document.getElementById('sheet').innerHTML = html;
   document.getElementById('count').textContent = total + ' items to review.';
   document.getElementById('print').onclick = () => { try { window.print(); } catch (e) { /* ignore */ } };
