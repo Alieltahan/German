@@ -1,0 +1,12 @@
+/* Daily mission */
+.mission{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--navy);color:#fff;border-radius:18px;padding:14px 16px;margin-bottom:14px;box-shadow:0 4px 0 #090f1d}
+.mission .ic{font-size:32px}
+.mission b{display:block;font-size:20px}
+.mission .d{font-size:15px;opacity:.85}
+.mission .tag{margin-left:auto;background:var(--orange);color:#fff}
+.mission-card{background:var(--card);border-radius:22px;padding:18px;text-align:center;box-shadow:0 4px 0 #e6d9c3}
+.plan{display:flex;gap:10px;justify-content:center;margin-bottom:8px}
+.chip{background:var(--cream);border-radius:14px;padding:8px 14px;min-width:84px}
+.chip b{display:block;font-size:22px;color:var(--navy)}
+.chip span{font-size:14px;color:#5a6483}
+.big-ok{font-size:56px}
