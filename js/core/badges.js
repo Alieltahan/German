@@ -23,6 +23,11 @@
       how: 'Win a star in every pack of level ' + L.n + '.',
       have: store.levelDone(L), need: L.packs.length
     }));
+    KL.data.levels.forEach((L) => out.push({
+      id: 'boss' + L.n, emoji: '👑', title: 'Boss of level ' + L.n,
+      how: 'Win a star in the Boss round of level ' + L.n + '.',
+      have: store.stars('boss' + L.n) >= 1 ? 1 : 0, need: 1
+    }));
     out.push(
       { id: 'st1', emoji: '⭐', title: 'First star', how: 'Win your first star.', have: s.stars, need: 1 },
       { id: 'st50', emoji: '🌟', title: 'Star collector', how: 'Collect 50 stars.', have: s.stars, need: 50 },
