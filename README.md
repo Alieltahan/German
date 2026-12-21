@@ -36,6 +36,8 @@ Each pack has up to four modes:
 
 **English hints** are hidden by default (flashcard translation, conversation lines and scene, story lines, grammar examples). A 👁️ Show English button reveals them on that screen only; every new card or question starts hidden again.
 
+**Review sheet** (`review.html`): every German text in the game (words, dialogues, stories, grammar, sounds) in tables with a correction column, printable or as a CSV, so a native speaker can check it. **Voice check** (Parents' corner): shows whether the device has a German voice and plays a test sentence.
+
 **Üben** (practice): type the German word (translate from a picture, or dictation: listen and type), with ä ö ü ß keys, a hint button and one "almost" retry. Short phrases are typed; whole sentences are built from word tiles. Answers are checked forgivingly: capitals, punctuation and a missing article do not matter, and `ae`/`oe`/`ue`/`ss` count as ä/ö/ü/ß.
 
 **Daily mission**: every day about 5 words, a few new ones and a few due for review (spaced review with boxes of 1, 3, 7, 14 and 30 days), then a short shooting quiz. A right answer moves a word up a box, a wrong answer sends it back to box 0. Finishing a mission keeps a day streak going.
