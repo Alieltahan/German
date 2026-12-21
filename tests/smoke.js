@@ -22,6 +22,7 @@ const { chromium } = require('playwright');
           KL.screens.levelMenu(L); KL.screens.packMenu(L, p);
           KL.screens.learn(L, p, 0); KL.screens.learn(L, p, p.w.length - 1);
           KL.screens.game(L, p);
+          KL.screens.practice(L, p);
           if (p.dialogs) KL.screens.talk(L, p);
           if (p.story) { KL.screens.readStory(L, p); KL.screens.storyQuiz(L, p); }
           if (p.w.length < 3) bad.push(p.id + ': fewer than 3 words');
@@ -158,6 +159,96 @@ const { chromium } = require('playwright');
   if (JSON.stringify(sim.boxes) !== '[1,2,3,4,5]') errors.push('boxes wrong: ' + JSON.stringify(sim));
   if (sim.resetBox !== 0 || sim.two !== 2 || sim.gone !== 0) errors.push('reset/streak wrong: ' + JSON.stringify(sim));
   console.log('daily mission ok', JSON.stringify(sim));
+
+  /* answer checking and the two exercise components */
+  const unit = await page.evaluate(() => {
+    const tm = KL.core.textmatch;
+    const out = [];
+    const eq = (a, b, name) => { if (a !== b) out.push(name + ': got ' + JSON.stringify(a) + ', expected ' + JSON.stringify(b)); };
+    eq(tm.check('der hund', 'der Hund'), 'exact', 'article');
+    eq(tm.check('Hund', 'der Hund'), 'no-article', 'no article');
+    eq(tm.check('t-shirt', 'das T-Shirt'), 'no-article', 'hyphen');
+    eq(tm.check('hallo', 'Hallo!'), 'exact', 'punctuation');
+    eq(tm.check('danke schoen', 'Danke schön!'), 'exact', 'umlaut as oe');
+    eq(tm.check('Danke schön', 'Danke schön!'), 'exact', 'umlaut');
+    eq(tm.check('danke schon', 'Danke schön!'), 'close', 'plain o is only close');
+    eq(tm.check('halo', 'Hallo!'), 'close', 'one slip');
+    eq(tm.check('kat', 'die Katze'), 'wrong', 'far off');
+    eq(tm.check('', 'Hallo!'), 'wrong', 'empty');
+    eq(tm.check('strasse', 'Straße'), 'exact', 'eszett');
+    eq(tm.hint('Hund', 1), 'H _ _ _', 'hint');
+    eq(tm.exerciseFor({ de: 'der Hund' }), 'type', 'two words type');
+    eq(tm.exerciseFor({ de: 'Ich bin müde.' }), 'tiles', 'sentence tiles');
+
+    /* typing component: right, "almost" retry, then wrong */
+    const W = KL.data.W;
+    const results = [];
+    const box = document.createElement('div');
+    document.body.appendChild(box);
+    KL.ui.mountTyping(box, W(['der Hund', 'dog', '🐶', 'hoont']), (ok, info) => results.push(['t1', ok, info.note]));
+    box.querySelector('#answer').value = 'hund';
+    box.querySelector('#check').click();
+    const box2 = document.createElement('div');
+    document.body.appendChild(box2);
+    KL.ui.mountTyping(box2, W(['der Hund', 'dog', '🐶', 'hoont']), (ok) => results.push(['t2', ok]));
+    box2.querySelector('#answer').value = 'hunt';
+    box2.querySelector('#check').click();
+    const afterFirst = results.length;
+    box2.querySelector('#check').click();
+    eq(results[0][1], true, 'typing right');
+    eq(afterFirst, 1, 'almost gives a retry, no result yet');
+    eq(results[1] && results[1][1], false, 'typing wrong after retry');
+
+    /* tiles component: right order, then wrong order */
+    const box3 = document.createElement('div');
+    document.body.appendChild(box3);
+    const word = W(['Ich bin müde.', 'I am tired.', '😴', 'x']);
+    const tileResults = [];
+    KL.ui.mountTiles(box3, word, (ok) => tileResults.push(ok));
+    ['Ich', 'bin', 'müde.'].forEach((t) => { [...box3.querySelectorAll('#bank .tile')].find((b) => b.textContent === t).click(); });
+    box3.querySelector('#check').click();
+    const box4 = document.createElement('div');
+    document.body.appendChild(box4);
+    KL.ui.mountTiles(box4, word, (ok) => tileResults.push(ok));
+    ['bin', 'Ich', 'müde.'].forEach((t) => { [...box4.querySelectorAll('#bank .tile')].find((b) => b.textContent === t).click(); });
+    box4.querySelector('#check').click();
+    eq(JSON.stringify(tileResults), '[true,false]', 'tiles right and wrong');
+    [box, box2, box3, box4].forEach((el) => el.remove());
+    return out;
+  });
+  if (unit.length) errors.push(...unit);
+  console.log('typing and tiles unit checks:', unit.length ? unit : 'ok');
+
+  /* real click-through of a practice round: one noun, one word, one sentence */
+  await page.evaluate(() => {
+    window.__said = '';
+    window.speechSynthesis.speak = (u) => { window.__said = u.text; };
+    const W = KL.data.W;
+    const pack = { id: '_t', title: 'Test', emoji: '🧪', review: true, w: [
+      W(['der Hund', 'dog', '🐶', 'hoont']), W(['Hallo!', 'Hello!', '👋', 'HAH-lo']), W(['Ich bin müde.', 'I am tired.', '😴', 'x'])] };
+    KL.nav.go('practice', KL.data.levels[0], pack);
+  });
+  for (let i = 0; i < 3; i++) {
+    await page.waitForFunction((n) => document.querySelector('.scorebar span').textContent.includes('Aufgabe ' + n), i + 1);
+    await page.waitForTimeout(450);
+    if (await page.$('#answer')) {
+      const en = await page.$('.q .en');
+      let answer;
+      if (en) answer = { dog: 'der Hund', 'Hello!': 'Hallo!' }[(await en.textContent()).trim()];
+      else answer = await page.evaluate(() => window.__said);
+      await page.fill('#answer', answer);
+      await page.click('#check');
+    } else {
+      const toks = { 'I am tired.': ['Ich', 'bin', 'müde.'] }[(await page.textContent('.q .en')).trim()];
+      for (const t of toks) await page.click(`#bank .tile:text-is("${t}")`);
+      await page.click('#check');
+    }
+    await page.waitForTimeout(300);
+  }
+  await page.waitForSelector('.res');
+  const practiceRes = (await page.textContent('.res .sub')).trim();
+  if (!/^3 of 3/.test(practiceRes)) errors.push('practice round expected 3 of 3, got: ' + practiceRes);
+  console.log('practice round:', practiceRes);
 
   await browser.close();
   if (errors.length || report.bad.length) { console.error(errors, report.bad); process.exit(1); }
