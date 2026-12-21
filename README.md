@@ -26,6 +26,8 @@ Each pack has up to four modes:
 
 **Wortschatz-Album**: all words as collectible cards on one page, shaded by how well each is known (not met, new, learning, strong, mastered), with tap-to-hear details. Reached from the map.
 
+**Memory**: flip cards to pair each German word with its picture and English meaning. Matches count for the spaced review.
+
 **Üben** (practice): type the German word (translate from a picture, or dictation: listen and type), with ä ö ü ß keys, a hint button and one "almost" retry. Short phrases are typed; whole sentences are built from word tiles. Answers are checked forgivingly: capitals, punctuation and a missing article do not matter, and `ae`/`oe`/`ue`/`ss` count as ä/ö/ü/ß.
 
 **Daily mission**: every day about 5 words, a few new ones and a few due for review (spaced review with boxes of 1, 3, 7, 14 and 30 days), then a short shooting quiz. A right answer moves a word up a box, a wrong answer sends it back to box 0. Finishing a mission keeps a day streak going.
