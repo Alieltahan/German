@@ -10,7 +10,7 @@
   function utterance(text) {
     const u = new SpeechSynthesisUtterance(clean(text));
     u.lang = 'de-DE';
-    u.rate = 0.8;
+    u.rate = KL.core.store && KL.core.store.slowVoice() ? 0.55 : 0.8;
     const v = hasGerman();
     if (v) u.voice = v;
     return u;

@@ -98,6 +98,10 @@
     },
     blitzCount: () => Object.keys(saved._bl || {}).length,
 
+    /* settings: slow voice for the spoken German */
+    slowVoice: () => !!(saved._cfg && saved._cfg.slow),
+    setSlowVoice(on) { saved._cfg = Object.assign(saved._cfg || {}, { slow: !!on }); persist(); },
+
     resetAll() { saved = {}; persist(); }
   };
 
