@@ -12,8 +12,8 @@
     function ask() {
       const w = order[idx];
       const hear = Math.random() < 0.5;
-      const opts = shuffle([w, ...shuffle(p.w.filter((x) => x !== w)).slice(0, 2)]);
-      KL.nav.mount().innerHTML = `${KL.ui.backButton(p.review ? 'Parents' : p.title)}
+      const opts = shuffle([w, ...shuffle((p.pool || p.w).filter((x) => x !== w)).slice(0, 2)]);
+      KL.nav.mount().innerHTML = `${KL.ui.backButton(p.backLabel || (p.review ? 'Parents' : p.title))}
     ${KL.ui.scoreBar(`Shot ${idx + 1} / ${total}`, `🏀 ${score}`)}
     ${KL.ui.courtHtml()}
     <div class="q">${hear
@@ -21,7 +21,7 @@
     : `<div class="em">${KL.ui.picture(w)}</div><div class="en">${esc(w.en)}</div><div class="ask">Which German?</div>`}</div>
     ${KL.ui.optionsHtml(opts.map((o) => o.de))}
     <div class="fb" id="fb" role="status"></div>`;
-      document.getElementById('b').onclick = () => (p.review ? KL.nav.go('parent') : KL.nav.go('packMenu', L, p));
+      document.getElementById('b').onclick = () => KL.nav.go(...(p.back || (p.review ? ['parent'] : ['packMenu', L, p])));
       if (hear) {
         document.getElementById('sp').onclick = () => say(w.de);
         setTimeout(() => say(w.de), 300);
@@ -35,7 +35,7 @@
         setTimeout(() => {
           idx++;
           if (idx < total) ask();
-          else KL.nav.go('result', L, p, score, total, ['game', L, p], 'shots scored');
+          else KL.nav.go('result', L, p, score, total, p.mission ? ['mission'] : ['game', L, p], 'shots scored');
         }, 1700);
       });
     }

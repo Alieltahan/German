@@ -6,7 +6,24 @@
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { saved = {}; }
   const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* ignore */ } };
 
+  /* dates: a replaceable clock keeps the day logic testable */
+  let clock = () => new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  const ymd = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const today = () => ymd(clock());
+  const addDays = (key, n) => {
+    const [y, m, d] = key.split('-').map(Number);
+    return ymd(new Date(y, m - 1, d + n));
+  };
+
+  /* Leitner boxes: right answer moves a word up one box, wrong answer sends it back to box 0.
+     Days until the word is due again, per box: */
+  const INTERVALS = [0, 1, 3, 7, 14, 30];
+
   const store = {
+    setClock(fn) { clock = fn; },
+    today, addDays,
+
     stars: (id) => saved[id] || 0,
     award(id, n) {
       if (id.charAt(0) === '_') return; /* practice rounds do not earn pack stars */
@@ -31,19 +48,47 @@
       const r = all[de] || [0, 0];
       r[ok ? 0 : 1]++;
       all[de] = r;
+      /* spaced review */
+      const srs = (saved._s = saved._s || {});
+      const box = ok ? Math.min((srs[de] ? srs[de].b : 0) + 1, INTERVALS.length - 1) : 0;
+      srs[de] = { b: box, d: addDays(today(), INTERVALS[box]) };
       store.touchDay();
       persist();
     },
 
     /* one entry per local calendar day with any activity */
     touchDay() {
-      const d = new Date();
-      const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      const key = today();
       const days = (saved._d = saved._d || []);
       if (days[days.length - 1] !== key) { days.push(key); persist(); }
     },
     practiceDays: () => (saved._d || []).length,
     lastPracticeDay: () => (saved._d || []).slice(-1)[0] || '',
+
+    /* review state per word: { b: box 0-5, d: due date } */
+    srs: () => saved._s || {},
+
+    /* daily mission: done once per day, streak counts consecutive days */
+    missionDoneToday: () => !!saved._m && saved._m.date === today(),
+    completeMission() {
+      const key = today();
+      saved._m = { date: key, n: (saved._m && saved._m.date === key ? saved._m.n : 0) + 1 };
+      const st = saved._st || { last: '', n: 0, best: 0 };
+      if (st.last !== key) {
+        st.n = st.last === addDays(key, -1) ? st.n + 1 : 1;
+        st.last = key;
+        st.best = Math.max(st.best, st.n);
+      }
+      saved._st = st;
+      persist();
+    },
+    streak() {
+      const st = saved._st;
+      if (!st) return 0;
+      const t = today();
+      return st.last === t || st.last === addDays(t, -1) ? st.n : 0;
+    },
+    bestStreak: () => (saved._st ? saved._st.best : 0),
 
     resetAll() { saved = {}; persist(); }
   };

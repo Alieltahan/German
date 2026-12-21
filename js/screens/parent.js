@@ -17,6 +17,8 @@
     <div class="stat"><b>${s.packsDone} / ${s.packsTotal}</b><span>packs won</span></div>
     <div class="stat"><b>${s.days}</b><span>practice days</span></div>
     <div class="stat"><b>${s.wordsSeen}</b><span>words quizzed</span></div>
+    <div class="stat"><b>🔥 ${s.streak}</b><span>day streak (best ${s.bestStreak})</span></div>
+    <div class="stat"><b>${s.dueNow}</b><span>words due for review</span></div>
   </div>
   ${s.lastDay ? `<p class="sub">Last practice: ${esc(s.lastDay)}</p>` : '<p class="sub">No practice yet. Start with Level 1!</p>'}
 
@@ -32,7 +34,8 @@
   ${review ? '<div class="row"><button class="btn" id="review">🎯 Practice these words</button></div>' : ''}
 
   <h2>Rewards</h2>
-  <div class="col"><a class="btn alt small linkbtn" href="stickers.html" target="_blank" rel="noopener">🖨️ Print the sticker chart</a></div>
+  <div class="col"><a class="btn alt small linkbtn" href="stickers.html" target="_blank" rel="noopener">🖨️ Print the sticker chart</a>
+    <a class="btn alt small linkbtn" href="guide.html" target="_blank" rel="noopener">📖 Parent guide: plan, activities, pronunciation</a></div>
 
   <h2>Settings</h2>
   <div class="col">

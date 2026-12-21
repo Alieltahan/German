@@ -7,7 +7,7 @@
     const w = p.w[i];
     const last = i >= p.w.length - 1;
     const $app = KL.nav.mount();
-    $app.innerHTML = `${KL.ui.backButton(p.title)}
+    $app.innerHTML = `${KL.ui.backButton(p.backLabel || p.title)}
   <div class="prog"><i style="width:${(i + 1) / p.w.length * 100}%"></i></div>
   <div class="fc">
     <div class="em">${KL.ui.picture(w)}</div>
@@ -19,14 +19,14 @@
   </div>
   <div class="row">
     ${i > 0 ? '<button class="btn ghost" id="pv">← Back</button>' : ''}
-    <button class="btn" id="nx">${last ? 'Let\'s play! 🏀' : 'Next →'}</button>
+    <button class="btn" id="nx">${last ? (p.afterLabel || 'Let\'s play! 🏀') : 'Next →'}</button>
   </div>
   <p class="sub" style="text-align:center;margin-top:14px">Echo Coach: say it 3 times. Loud, soft, then like a robot! 🤖</p>`;
-    document.getElementById('b').onclick = () => KL.nav.go('packMenu', L, p);
+    document.getElementById('b').onclick = () => (p.back ? KL.nav.go(...p.back) : KL.nav.go('packMenu', L, p));
     document.getElementById('sp').onclick = () => say(w.de);
     const pv = document.getElementById('pv');
     if (pv) pv.onclick = () => KL.nav.go('learn', L, p, i - 1);
-    document.getElementById('nx').onclick = () => (last ? KL.nav.go('game', L, p) : KL.nav.go('learn', L, p, i + 1));
+    document.getElementById('nx').onclick = () => (last ? KL.nav.go(...(p.after || ['game', L, p])) : KL.nav.go('learn', L, p, i + 1));
     setTimeout(() => say(w.de), 250);
   };
 })(window.KL);
