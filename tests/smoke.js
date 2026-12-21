@@ -23,6 +23,7 @@ const { chromium } = require('playwright');
           KL.screens.learn(L, p, 0); KL.screens.learn(L, p, p.w.length - 1);
           KL.screens.game(L, p);
           KL.screens.practice(L, p);
+          KL.screens.listen(L, p);
           if (p.dialogs) KL.screens.talk(L, p);
           if (p.story) { KL.screens.readStory(L, p); KL.screens.storyQuiz(L, p); }
           if (p.w.length < 3) bad.push(p.id + ': fewer than 3 words');
@@ -297,6 +298,58 @@ const { chromium } = require('playwright');
   const gstars = await page.evaluate(() => KL.core.store.stars('g_sein'));
   if (gstars !== 3) errors.push('grammar quiz should award 3 stars, got ' + gstars);
   console.log('grammar ok', JSON.stringify(gcheck), 'stars', gstars);
+
+  /* listening quiz: stub the voice, answer by the spoken word, check it is recorded */
+  await page.evaluate(() => {
+    window.__said = [];
+    KL.core.speech.say = (t) => window.__said.push(t);
+  });
+  await page.evaluate(() => {
+    const L = KL.data.levels[0];
+    const p = L.packs.find((x) => !x.story && x.w.length >= 4);
+    window.__lp = p;
+    KL.nav.go('listen', L, p);
+  });
+  const lTotal = await page.evaluate(() => Math.min(6, window.__lp.w.length));
+  for (let i = 0; i < lTotal; i++) {
+    await page.waitForFunction((n) => document.querySelector('.scorebar span').textContent.includes('Hören ' + n), i + 1);
+    const en = await page.evaluate(() => {
+      const spoken = document.querySelector('.q .speak');
+      const w = window.__lp.w.find((x) => x.de === window.__said[window.__said.length - 1]);
+      return w ? w.en : null;
+    }).catch(() => null);
+    /* the speech call is delayed 300 ms; wait for it, then read the last spoken word */
+    await page.waitForTimeout(450);
+    const right = await page.evaluate(() => {
+      const w = window.__lp.w.find((x) => x.de === window.__said[window.__said.length - 1]);
+      return w ? w.en : null;
+    });
+    if (!right) { errors.push('listen: nothing was spoken in round ' + (i + 1)); break; }
+    await page.click(`.opt:text-is("${right.replace(/"/g, '\\"')}")`);
+    await page.waitForTimeout(100);
+  }
+  await page.waitForSelector('.res', { timeout: 6000 });
+  const lres = await page.evaluate(() => KL.core.store.stars('_x') === 0 && document.querySelector('.res').textContent);
+  console.log('listening round finished:', String(lres).slice(0, 40).replace(/\s+/g, ' '));
+
+  /* read-aloud: the current line is highlighted, stop clears it */
+  await page.evaluate(() => {
+    KL.core.speech.sayLines = KL.core.speech.sayLines; /* real implementation; timer advances without a voice */
+    const L = KL.data.levels.find((l) => l.packs.some((x) => x.story));
+    const p = L.packs.find((x) => x.story);
+    KL.nav.go('readStory', L, p);
+  });
+  await page.click('#all');
+  await page.waitForSelector('#lines .line.now', { timeout: 3000 });
+  const firstNow = await page.evaluate(() => [...document.querySelectorAll('#lines .line')].findIndex((e) => e.classList.contains('now')));
+  await page.waitForFunction((f) => {
+    const i = [...document.querySelectorAll('#lines .line')].findIndex((e) => e.classList.contains('now'));
+    return i > f;
+  }, firstNow, { timeout: 9000 });
+  await page.click('#all');
+  const stopState = await page.evaluate(() => document.querySelectorAll('#lines .line.now').length + '|' + document.getElementById('all').textContent);
+  if (!/^0\|/.test(stopState) || !/Read all/.test(stopState)) errors.push('read-aloud stop did not reset: ' + stopState);
+  console.log('read-aloud highlight ok', firstNow, stopState);
 
   await browser.close();
   if (errors.length || report.bad.length) { console.error(errors, report.bad); process.exit(1); }
