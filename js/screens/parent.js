@@ -31,6 +31,9 @@
     : '<p class="sub">Nothing yet. Words he often gets wrong will show up here.</p>'}
   ${review ? '<div class="row"><button class="btn" id="review">🎯 Practice these words</button></div>' : ''}
 
+  <h2>Rewards</h2>
+  <div class="col"><a class="btn alt small linkbtn" href="stickers.html" target="_blank" rel="noopener">🖨️ Print the sticker chart</a></div>
+
   <h2>Settings</h2>
   <div class="col">
     <button class="btn ghost small" id="unl">${store.unlockAll() ? '🔒 Lock stages again' : '🔓 Open all stages (free pace)'}</button>
