@@ -1,1 +1,44 @@
+# Korb-Liga: Basketball Deutsch 🏀
 
+A small, free German-learning game for children (made for a 7-year-old), with a basketball theme.
+It is one self-contained file, `index.html`. No installs, no server, no account.
+
+## What is inside
+
+| Level | Stage | Topics |
+|---|---|---|
+| 1 | Straßenplatz (Street Court) | Greetings, how are you, name and age, numbers 11-100, commands, colors, body, feelings |
+| 2 | Schulmannschaft (School Team) | Family, food, school, home, animals, "Ich mag / Ich habe" |
+| 3 | Liga (League) | Weekdays, daily routine, question words, clothes, shopping |
+| 4 | Profi (Pro) | Past tense basics, basketball words, directions, opinions, weather, a short story |
+| 5 | Nationalmannschaft (National Team) | Connecting words, plans, talking about yourself, two short stories |
+
+Each pack has up to four modes:
+
+- **Lernen**: flashcards with a speaker button, a "say it like" guide and a sound trick
+- **Spiel**: a quiz where every right answer sinks a basketball shot (1 to 3 stars)
+- **Gespräch**: finish a short conversation by choosing the right reply
+- **Lesen**: read a short story line by line, then answer three questions
+
+A level unlocks after the player wins at least one star in every pack of the level before it.
+A "Parents" button on the map opens all levels so a child can move at their own pace.
+
+## How to use it
+
+Open `index.html` in any modern browser (Chrome, Safari, Edge, Firefox), on a phone or a computer.
+
+## Host it for free with GitHub Pages
+
+1. Make sure the repository is **public** (GitHub Pages on a private repository needs a paid plan).
+2. Merge this branch into `main`.
+3. Go to **Settings -> Pages**, choose **Deploy from a branch**, pick `main` and `/ (root)`, and save.
+4. After a minute the game is live at `https://<your-username>.github.io/<repository-name>/`.
+
+## Good to know
+
+- **The German text has not been reviewed by a native speaker.** Vocabulary, sentences and pronunciation guides were written by an AI and checked carefully, but a German teacher or tutor should skim them before the child relies on them.
+- **Sound** uses the browser's built-in German text-to-speech. If a device has no German voice, the speaker button may sound English and the game shows a notice.
+- **Pronunciation guides** ("say it like...") are written for English speakers and are only approximations.
+- **Progress** (stars) is saved in the browser's local storage on that one device. Clearing browser data resets it.
+- There is no microphone or speech-recognition feature.
+- Pictures are emoji, which are rough illustrations.
