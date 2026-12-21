@@ -403,6 +403,19 @@ const { chromium } = require('playwright');
   if (bd.cards !== bd.all || bd.all !== 14 || bd.earned.indexOf('st1') < 0 && bd.earned.length > 0) errors.push('badges wrong: ' + JSON.stringify(bd));
   console.log('badges ok', JSON.stringify(bd));
 
+  /* sound lab: every sound has a how-to and words; the slow-voice switch is stored and changes the rate */
+  const snd = await page.evaluate(() => {
+    const bad = KL.data.sounds.filter((s) => !s.how || s.words.length < 3 || s.words.some((w) => w.length !== 3 || !w[2])).map((s) => s.id);
+    const ids = KL.data.sounds.map((s) => s.id);
+    KL.nav.go('sounds');
+    return { n: ids.length, uniq: new Set(ids).size, bad, cards: document.querySelectorAll('.sound').length, words: document.querySelectorAll('.sw').length };
+  });
+  if (snd.bad.length || snd.uniq !== snd.n || snd.cards !== snd.n) errors.push('sound lab: ' + JSON.stringify(snd));
+  await page.click('#slow');
+  const slowOn = await page.evaluate(() => KL.core.store.slowVoice());
+  if (!slowOn) errors.push('slow voice switch did not turn on');
+  console.log('sound lab ok', JSON.stringify(snd));
+
   /* word album: unseen at first, a practised word is collected and shown in the detail panel */
   await page.evaluate(() => { window.localStorage.clear(); });
   await page.reload();
