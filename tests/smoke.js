@@ -25,10 +25,20 @@ const { chromium } = require('playwright');
           if (p.dialogs) KL.screens.talk(L, p);
           if (p.story) { KL.screens.readStory(L, p); KL.screens.storyQuiz(L, p); }
           if (p.w.length < 3) bad.push(p.id + ': fewer than 3 words');
+          if (!p.story) p.w.forEach((w) => { if (!w.ph || !w.en || !w.emoji) bad.push(p.id + ': incomplete card ' + w.de); });
+          (p.dialogs || []).forEach((d) => {
+            const all = [d.ans, ...d.bad];
+            if (d.bad.length !== 2 || new Set(all).size !== 3) bad.push(p.id + ': dialogue options ' + d.ctx);
+          });
           packs++;
         } catch (e) { bad.push(p.id + ': ' + e.message); }
       }
     }
+    const ids = KL.data.allPacks.map((p) => p.id);
+    if (new Set(ids).size !== ids.length) bad.push('duplicate pack ids');
+    const seen = {};
+    KL.data.allPacks.forEach((p) => { if (!p.story) p.w.forEach((w) => { (seen[w.de] = seen[w.de] || []).push(p.id); }); });
+    Object.entries(seen).forEach(([de, packsWith]) => { if (packsWith.length > 1) bad.push('word in several packs: ' + de + ' ' + packsWith); });
     return { levels: KL.data.levels.length, packs, bad };
   });
   console.log(JSON.stringify(report));
