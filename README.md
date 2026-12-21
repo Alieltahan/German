@@ -20,6 +20,8 @@ Each pack has up to four modes:
 - **Gespräch**: finish a short conversation by choosing the right reply
 - **Lesen**: read a short story line by line, then answer three questions
 
+**Üben** (practice): type the German word (translate from a picture, or dictation: listen and type), with ä ö ü ß keys, a hint button and one "almost" retry. Short phrases are typed; whole sentences are built from word tiles. Answers are checked forgivingly: capitals, punctuation and a missing article do not matter, and `ae`/`oe`/`ue`/`ss` count as ä/ö/ü/ß.
+
 **Daily mission**: every day about 5 words, a few new ones and a few due for review (spaced review with boxes of 1, 3, 7, 14 and 30 days), then a short shooting quiz. A right answer moves a word up a box, a wrong answer sends it back to box 0. Finishing a mission keeps a day streak going.
 
 A level unlocks after the player wins at least one star in every pack of the level before it.
@@ -47,8 +49,8 @@ css/
 js/
   namespace.js        creates the single global object KL
   data/               schema.js (helpers) and level1.js ... level5.js (all the content)
-  core/               utils, storage (progress), speech (German voice), router
-  components/ui.js    shared pieces: stars, answer buttons, court animation, chat bubbles
+  core/               utils, storage (progress), speech (German voice), router, progress reports, textmatch (answer checking)
+  components/         ui.js (stars, answer buttons, court animation, chat bubbles), typing.js, tiles.js
   screens/            home, levelMenu, packMenu, learn, game, talk, read, result
   app.js              start-up
 assets/img/           drawn SVG pictures used instead of emoji where emoji fit poorly
