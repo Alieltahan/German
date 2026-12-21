@@ -496,6 +496,28 @@ const { chromium } = require('playwright');
   if (bossStars !== 3 || !bossBadge || !/Level 1/.test(bossBtn)) errors.push('boss: stars ' + bossStars + ' badge ' + bossBadge + ' button ' + bossBtn);
   console.log('boss round ok', bossStars, bossBadge, bossBtn);
 
+  /* reward shop: cannot buy without stars; buying spends stars, equips, and changes ball and court */
+  await page.evaluate(() => { window.localStorage.clear(); });
+  await page.reload();
+  await page.evaluate(() => KL.nav.go('shop'));
+  const poor = await page.evaluate(() => KL.core.store.buy('b_volley', 4));
+  if (poor) errors.push('shop: bought something with 0 stars');
+  await page.evaluate(() => { ['p1', 'p2', 'g_sein', 'p3'].forEach((k) => KL.core.store.award(k, 3)); KL.nav.go('shop'); });
+  const bal0 = await page.evaluate(() => KL.core.store.balance());
+  if (bal0 !== 12) errors.push('shop: balance should be 12, got ' + bal0);
+  await page.click('[data-id="b_volley"]');
+  await page.click('[data-id="c_sky"]');
+  const shopState = await page.evaluate(() => ({
+    bal: KL.core.store.balance(), ball: KL.ui.ballEmoji(), shown: document.getElementById('ball').textContent,
+    court: getComputedStyle(document.documentElement).getPropertyValue('--court-b').trim(), own: KL.core.store.shop().own.length
+  }));
+  if (shopState.bal !== 2 || shopState.ball !== '🏐' || shopState.court !== '#8cc7ee' || shopState.own !== 2) errors.push('shop state: ' + JSON.stringify(shopState));
+  await page.evaluate(() => { KL.nav.go('shop'); });
+  await page.evaluate(() => KL.core.store.equip('ball', ''));
+  const back = await page.evaluate(() => KL.ui.ballEmoji());
+  if (back !== '🏀') errors.push('shop: default ball not restored');
+  console.log('shop ok', JSON.stringify(shopState));
+
   /* word album: unseen at first, a practised word is collected and shown in the detail panel */
   await page.evaluate(() => { window.localStorage.clear(); });
   await page.reload();
