@@ -1,7 +1,7 @@
 # Korb-Liga: Basketball Deutsch 🏀
 
 A small, free German-learning game for children (made for a 7-year-old), with a basketball theme.
-It is one self-contained file, `index.html`. No installs, no server, no account.
+It is plain HTML, CSS and JavaScript. No installs, no server, no account.
 
 ## What is inside
 
@@ -33,6 +33,33 @@ Open `index.html` in any modern browser (Chrome, Safari, Edge, Firefox), on a ph
 2. Merge this branch into `main`.
 3. Go to **Settings -> Pages**, choose **Deploy from a branch**, pick `main` and `/ (root)`, and save.
 4. After a minute the game is live at `https://<your-username>.github.io/<repository-name>/`.
+
+## Project structure
+
+```
+index.html            page shell: loads the files below, in order
+css/
+  base.css            colors, page layout, header, typography
+  components.css      buttons, answer options, progress bar, speaker button
+  screens.css         level map, flashcards, court, conversation, story
+js/
+  namespace.js        creates the single global object KL
+  data/               schema.js (helpers) and level1.js ... level5.js (all the content)
+  core/               utils, storage (progress), speech (German voice), router
+  components/ui.js    shared pieces: stars, answer buttons, court animation, chat bubbles
+  screens/            home, levelMenu, packMenu, learn, game, talk, read, result
+  app.js              start-up
+tests/smoke.js        headless browser check (node tests/smoke.js, needs Playwright)
+```
+
+Plain script files are used on purpose (no ES modules, no build step), so the game also works
+when `index.html` is opened straight from disk.
+
+### Adding content
+
+Add a pack to a level file in `js/data/`. A word is `[german, english, emoji, pronunciation, tip]`.
+A conversation is `D(context, [[avatar, german, english]], rightReply, englishOfReply, [wrong1, wrong2])`.
+A story pack has `story: { title, lines: [[german, english]], qs: [[question, right, wrong1, wrong2]] }`.
 
 ## Good to know
 
