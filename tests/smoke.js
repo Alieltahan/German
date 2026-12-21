@@ -440,7 +440,7 @@ const { chromium } = require('playwright');
   await page.goto('file://' + path.resolve(__dirname, '..', 'review.html'));
   const rv = await page.evaluate(() => ({ total: window.__reviewTotal, tables: document.querySelectorAll('table.rv').length, fix: document.querySelectorAll('td.fix').length }));
   const expected = await page.evaluate(() => KL.data.allPacks.reduce((n, p) => n + (p.story ? p.story.lines.length + p.story.qs.length : p.w.length), 0));
-  if (rv.total < expected || rv.tables !== (await page.evaluate(() => KL.data.allPacks.length + KL.data.grammar.length + KL.data.sounds.length)) || rv.fix < 400) errors.push('review sheet looks incomplete: ' + JSON.stringify(rv) + ' expected>=' + expected);
+  if (rv.total < expected || rv.tables !== (await page.evaluate(() => KL.data.allPacks.length + KL.data.grammar.length + KL.data.sounds.length + KL.data.songs.length)) || rv.fix < 400) errors.push('review sheet looks incomplete: ' + JSON.stringify(rv) + ' expected>=' + expected);
   console.log('review sheet ok', JSON.stringify(rv));
   await page.goto('file://' + path.resolve(__dirname, '..', 'index.html'));
   await page.evaluate(() => KL.nav.go('voice'));
@@ -448,6 +448,19 @@ const { chromium } = require('playwright');
   if (!vtxt.trim()) errors.push('voice check shows no status');
   await page.click('#vplay');
   console.log('voice check ok:', vtxt.trim().slice(0, 50));
+
+  /* songs: list, read-along highlights lines and the hint stays hidden */
+  await page.evaluate(() => KL.nav.go('songs'));
+  const sg = await page.evaluate(() => ({ n: KL.data.songs.length, cards: document.querySelectorAll('.pack').length, bad: KL.data.songs.filter((s) => s.lines.length < 4 || s.lines.some((l) => l.length !== 2 || !l[0] || !l[1])).map((s) => s.id) }));
+  if (sg.n !== sg.cards || sg.bad.length) errors.push('songs: ' + JSON.stringify(sg));
+  await page.click('.pack >> nth=0');
+  if (await vis('.line .hint-en')) errors.push('song: English visible at start');
+  await page.click('#all');
+  await page.waitForSelector('#lines .line.now', { timeout: 3000 });
+  await page.click('#all');
+  const sleft = await page.evaluate(() => document.querySelectorAll('#lines .line.now').length);
+  if (sleft !== 0) errors.push('song: stop did not clear highlight');
+  console.log('songs ok', JSON.stringify(sg));
 
   /* word album: unseen at first, a practised word is collected and shown in the detail panel */
   await page.evaluate(() => { window.localStorage.clear(); });
