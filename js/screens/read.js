@@ -18,7 +18,25 @@
     document.getElementById('b').onclick = () => KL.nav.go('packMenu', L, p);
     document.querySelectorAll('#lines .speak').forEach((b) => { b.onclick = () => say(s.lines[+b.dataset.i][0]); });
     document.getElementById('en').onclick = () => document.getElementById('lines').classList.toggle('on');
-    document.getElementById('all').onclick = () => say(s.lines.map((l) => l[0]).join(' '));
+    /* read the whole story, highlighting the line that is being read */
+    let stopReading = null;
+    const allBtn = document.getElementById('all');
+    const lineEls = [...document.querySelectorAll('#lines .line')];
+    const reset = () => { stopReading = null; allBtn.textContent = '▶️ Read all'; lineEls.forEach((el) => el.classList.remove('now')); };
+    allBtn.onclick = () => {
+      if (stopReading) { stopReading(); return; }
+      allBtn.textContent = '⏹️ Stop';
+      stopReading = KL.core.speech.sayLines(s.lines.map((l) => l[0]), {
+        onLine(i) {
+          lineEls.forEach((el, k) => el.classList.toggle('now', k === i));
+          if (lineEls[i].scrollIntoView) lineEls[i].scrollIntoView({ block: 'nearest' });
+        },
+        onDone: reset,
+        onStop: reset
+      });
+    };
+    document.getElementById('b').addEventListener('click', () => { if (stopReading) stopReading(); });
+    document.getElementById('quiz').addEventListener('click', () => { if (stopReading) stopReading(); });
     document.getElementById('quiz').onclick = () => KL.nav.go('storyQuiz', L, p);
   };
 
