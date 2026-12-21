@@ -27,6 +27,10 @@ Each pack has up to four modes:
 A level unlocks after the player wins at least one star in every pack of the level before it.
 A "Parents" button on the map opens all levels so a child can move at their own pace.
 
+## Parent guide
+
+`guide.html` (also linked from the parents' corner) explains a 10-minute session, a suggested pace built from the packs, practice ideas away from the screen, a pronunciation cheat sheet, tips for when a child is stuck, and what to look for at each level. It prints well.
+
 ## How to use it
 
 Open `index.html` in any modern browser (Chrome, Safari, Edge, Firefox), on a phone or a computer.
@@ -55,6 +59,7 @@ js/
   app.js              start-up
 assets/img/           drawn SVG pictures used instead of emoji where emoji fit poorly
 stickers.html         printable sticker chart (uses js/stickers.js, css/stickers.css)
+guide.html            printable parent guide: session plan, pace table, offline activities, pronunciation cheat sheet
 tests/smoke.js        headless browser check (node tests/smoke.js, needs Playwright)
 ```
 
