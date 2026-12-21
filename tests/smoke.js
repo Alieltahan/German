@@ -68,6 +68,21 @@ const { chromium } = require('playwright');
   if (left !== 0) errors.push('reset did not clear word stats');
   console.log('parents corner ok');
 
+  /* printable sticker chart: one row per pack, three circles each, one badge box per level */
+  await page.evaluate(() => { KL.core.store.award('greet', 3); });
+  await page.goto('file://' + path.resolve(__dirname, '..', 'stickers.html'));
+  const chart = await page.evaluate(() => ({
+    rows: document.querySelectorAll('.row-pack').length,
+    dots: document.querySelectorAll('.dot').length,
+    won: document.querySelectorAll('.dot.won').length,
+    badges: document.querySelectorAll('.badge-box').length,
+    packs: KL.data.allPacks.length
+  }));
+  if (chart.rows !== chart.packs || chart.dots !== chart.packs * 3 || chart.badges !== 5 || chart.won !== 3) {
+    errors.push('sticker chart wrong: ' + JSON.stringify(chart));
+  }
+  console.log('sticker chart ok', JSON.stringify(chart));
+
   await browser.close();
   if (errors.length || report.bad.length) { console.error(errors, report.bad); process.exit(1); }
 })();
