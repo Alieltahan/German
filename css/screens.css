@@ -36,8 +36,6 @@
 .line .speak{width:46px;height:46px;font-size:20px;margin:0}
 .line .tx{font-weight:800;font-size:19px;color:var(--navy);flex:1}
 .line .tx small{display:block;font-weight:500;font-size:14px;color:#5a6483}
-.eng small{display:none!important}
-.eng.on small{display:block!important}
 .line.now{outline:3px solid var(--orange);background:#fff1e3}
 .mem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
 .mem{position:relative;height:92px;border:3px solid var(--navy);border-radius:14px;background:var(--orange);font:inherit;color:var(--navy);cursor:pointer;padding:0;overflow:hidden}
@@ -48,3 +46,8 @@
 .mem.done{border-color:#1f8c58;background:#e5f7ec}
 .mem .mg{font-size:13px;font-weight:700;text-align:center;line-height:1.15;overflow-wrap:anywhere}
 .mem .me{font-size:28px}
+
+/* English hints: hidden until the Show English button is pressed on this screen */
+.hint-en{display:none!important}
+#app.hints-on .hint-en{display:block!important}
+.hint-row{display:flex;justify-content:center;margin:6px 0}

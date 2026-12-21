@@ -19,8 +19,22 @@
 
   const scoreBar = (left, right) => `<div class="scorebar"><span>${left}</span><span>${right}</span></div>`;
 
+  /* English hints are always hidden when a screen is drawn; the button only shows them on this screen. */
+  const hintButton = () => '<button class="btn ghost small hint-btn" id="hintbtn" aria-pressed="false">👁️ Show English</button>';
+  function bindHints() {
+    const app = document.getElementById('app');
+    const btn = document.getElementById('hintbtn');
+    app.classList.remove('hints-on');
+    if (!btn) return;
+    btn.onclick = () => {
+      const on = app.classList.toggle('hints-on');
+      btn.textContent = on ? '🙈 Hide English' : '👁️ Show English';
+      btn.setAttribute('aria-pressed', on);
+    };
+  }
+
   const bubble = (who, de, en, me) => `<div class="bub ${me ? 'me' : ''}"><span class="av">${who}</span>` +
-    `<div class="t">${esc(de)}<small>${esc(en)}</small></div></div>`;
+    `<div class="t">${esc(de)}<small class="hint-en">${esc(en)}</small></div></div>`;
 
   /* labels: array of strings -> list of answer buttons */
   const optionsHtml = (labels) => '<div class="opts">' +
@@ -74,7 +88,7 @@
   }
 
   KL.ui = Object.assign(KL.ui, {
-    stars, updateTotal, picture, backButton, scoreBar, bubble, optionsHtml, bindOptions,
+    stars, updateTotal, picture, backButton, scoreBar, bubble, hintButton, bindHints, optionsHtml, bindOptions,
     feedback, good, bad, courtHtml, shoot
   });
 })(window.KL);
