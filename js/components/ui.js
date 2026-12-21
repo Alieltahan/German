@@ -1,0 +1,75 @@
+/* Shared UI building blocks used by the screens. */
+(function (KL) {
+  const { esc } = KL.core.utils;
+  const store = KL.core.store;
+
+  /* ⭐⭐ + dimmed empty stars, always 3 in total */
+  const stars = (n) => '⭐'.repeat(n) + '<span class="dim">' + '⭐'.repeat(3 - n) + '</span>';
+
+  const updateTotal = () => {
+    document.getElementById('starTotal').textContent = '⭐ ' + store.totalStars() + ' / ' + store.maxStars();
+  };
+
+  const backButton = (label) => `<button class="back" id="b">← ${esc(label)}</button>`;
+
+  const scoreBar = (left, right) => `<div class="scorebar"><span>${left}</span><span>${right}</span></div>`;
+
+  const bubble = (who, de, en, me) => `<div class="bub ${me ? 'me' : ''}"><span class="av">${who}</span>` +
+    `<div class="t">${esc(de)}<small>${esc(en)}</small></div></div>`;
+
+  /* labels: array of strings -> list of answer buttons */
+  const optionsHtml = (labels) => '<div class="opts">' +
+    labels.map((o, k) => `<button class="opt" data-k="${k}">${esc(o)}</button>`).join('') + '</div>';
+
+  /* One answer per question: marks the picked button, shows the right one, calls onPick(ok, picked). */
+  function bindOptions(opts, isRight, onPick) {
+    let locked = false;
+    const buttons = document.querySelectorAll('#app .opt');
+    buttons.forEach((btn) => {
+      btn.onclick = () => {
+        if (locked) return;
+        locked = true;
+        const picked = opts[+btn.dataset.k];
+        const ok = isRight(picked);
+        btn.classList.add(ok ? 'good' : 'bad');
+        if (!ok) buttons.forEach((b) => { if (isRight(opts[+b.dataset.k])) b.classList.add('good'); });
+        onPick(ok, picked);
+      };
+    });
+  }
+
+  const feedback = (html) => { document.getElementById('fb').innerHTML = html; };
+  const good = (t) => `<span style="color:#1f8c58">${t}</span>`;
+  const bad = (t) => `<span style="color:#b6343a">${t}</span>`;
+
+  /* basketball court with a ball that flies to the hoop (right answer) or misses (wrong answer) */
+  const courtHtml = () => '<div class="court" id="court" aria-hidden="true"><div class="board"></div>' +
+    '<div class="net"></div><div class="hoop"></div><div class="ball" id="ball">🏀</div></div>';
+
+  function shoot(ok) {
+    const ball = document.getElementById('ball');
+    const court = document.getElementById('court');
+    if (!ball || !court || !ball.animate) return;
+    const cr = court.getBoundingClientRect();
+    const br = ball.getBoundingClientRect();
+    const dx = (cr.right - cr.left) - 70 - (br.left - cr.left) - 20;
+    const dy = -(br.top - cr.top) + 68;
+    const frames = ok ? [
+      { transform: 'translate(0,0)' },
+      { transform: `translate(${dx * 0.55}px,${dy - 60}px)`, offset: 0.5 },
+      { transform: `translate(${dx}px,${dy}px)`, offset: 0.78 },
+      { transform: `translate(${dx}px,${dy + 70}px)`, offset: 1 }
+    ] : [
+      { transform: 'translate(0,0)' },
+      { transform: `translate(${dx * 0.5}px,${dy - 50}px)`, offset: 0.45 },
+      { transform: `translate(${dx - 16}px,${dy - 8}px)`, offset: 0.7 },
+      { transform: `translate(${dx * 0.55}px,0px)`, offset: 1 }
+    ];
+    ball.animate(frames, { duration: 1200, easing: 'ease-in-out', fill: 'forwards' });
+  }
+
+  KL.ui = Object.assign(KL.ui, {
+    stars, updateTotal, backButton, scoreBar, bubble, optionsHtml, bindOptions,
+    feedback, good, bad, courtHtml, shoot
+  });
+})(window.KL);
