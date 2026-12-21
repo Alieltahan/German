@@ -80,5 +80,13 @@
     } catch (e) { /* ignore */ }
   }
 
-  KL.core.speech = { say, sayLines, init };
+  /* for the voice check: what the browser offers */
+  function voiceInfo() {
+    const ok = typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
+    if (!ok) return { supported: false, german: [] };
+    const vs = speechSynthesis.getVoices();
+    return { supported: true, total: vs.length, german: vs.filter((v) => v.lang && v.lang.toLowerCase().startsWith('de')).map((v) => v.name + ' (' + v.lang + ')') };
+  }
+
+  KL.core.speech = { say, sayLines, init, voiceInfo };
 })(window.KL);
