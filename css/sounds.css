@@ -6,3 +6,4 @@
 .sw{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:#fff6e8;border:2px solid #f2d9b0;border-radius:12px;padding:6px 8px;margin-top:6px;font:inherit;color:var(--navy);cursor:pointer}
 .sw small{display:block;color:#6b6252}
 .sw .sp{font-size:18px}
+.sw .wp{font-size:28px;line-height:1}
