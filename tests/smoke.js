@@ -109,6 +109,56 @@ const { chromium } = require('playwright');
   }
   console.log('sticker chart ok', JSON.stringify(chart));
 
+  /* daily mission: first mission = 3 new words, then a quiz, then "done"; streak and review days */
+  await page.goto('file://' + path.resolve(__dirname, '..', 'index.html'));
+  await page.evaluate(() => { window.localStorage.clear(); });
+  await page.reload();
+  const plan = await page.evaluate(() => {
+    const m = KL.core.progress.dailyMission();
+    return { n: m.newWords.length, total: m.words.length, review: m.reviewCount };
+  });
+  if (plan.n !== 3 || plan.total !== 3 || plan.review !== 0) errors.push('first mission wrong: ' + JSON.stringify(plan));
+  await page.click('#mission');
+  await page.click('#start');
+  for (let i = 0; i < 2; i++) await page.click('#nx');
+  await page.click('#nx'); /* last new word: "Start the quiz" */
+  for (let i = 0; i < 3; i++) { await page.click('.opt'); await page.waitForTimeout(1800); }
+  const resText = await page.textContent('.res');
+  if (!/Mission geschafft/.test(resText) || !/1 day in a row/.test(resText)) errors.push('mission result wrong: ' + resText.trim().slice(0, 80));
+  await page.click('#mn');
+  await page.click('#mission');
+  if (!/Done for today/.test(await page.textContent('.mission-card'))) errors.push('mission should be done today');
+
+  const srs = await page.evaluate(() => {
+    const s = KL.core.store;
+    const entries = Object.values(s.srs());
+    const t = s.today();
+    return { count: entries.length, okShape: entries.every((e) => (e.b === 1 && e.d === s.addDays(t, 1)) || (e.b === 0 && e.d === t)) };
+  });
+  if (srs.count !== 3 || !srs.okShape) errors.push('review state wrong: ' + JSON.stringify(srs));
+
+  /* box intervals 1, 3, 7, 14, 30 days, wrong answer resets to box 0; streak rules */
+  const sim = await page.evaluate(() => {
+    const s = KL.core.store;
+    const base = new Date(2030, 0, 10);
+    let offset = 0;
+    s.setClock(() => new Date(base.getFullYear(), base.getMonth(), base.getDate() + offset));
+    const out = [];
+    for (let i = 0; i < 5; i++) { s.recordWord('Testwort', true); const e = s.srs()['Testwort']; out.push([e.b, s.addDays(s.today(), 0) === s.today() ? e.d : '']); offset += 1; }
+    const days = out.map((x) => x[1]);
+    s.recordWord('Testwort', false);
+    const reset = s.srs()['Testwort'];
+    /* streak: day 1, day 2 -> 2; skip two days -> 0 */
+    s.completeMission(); offset += 1; s.completeMission();
+    const two = s.streak();
+    offset += 3;
+    const gone = s.streak();
+    return { boxes: out.map((x) => x[0]), days, resetBox: reset.b, two, gone };
+  });
+  if (JSON.stringify(sim.boxes) !== '[1,2,3,4,5]') errors.push('boxes wrong: ' + JSON.stringify(sim));
+  if (sim.resetBox !== 0 || sim.two !== 2 || sim.gone !== 0) errors.push('reset/streak wrong: ' + JSON.stringify(sim));
+  console.log('daily mission ok', JSON.stringify(sim));
+
   await browser.close();
   if (errors.length || report.bad.length) { console.error(errors, report.bad); process.exit(1); }
 })();
