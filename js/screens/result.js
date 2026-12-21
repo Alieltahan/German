@@ -20,7 +20,12 @@
       <button class="btn ghost" id="mn">Menu</button>
     </div></div>`;
     document.getElementById('again').onclick = () => KL.nav.go(...again);
-    if (p.review) {
+    if (p.doneTo) {
+      /* grammar quizzes: back to the lesson list */
+      document.getElementById('lrn').remove();
+      document.getElementById('mn').textContent = p.doneLabel || 'Back';
+      document.getElementById('mn').onclick = () => KL.nav.go(...p.doneTo);
+    } else if (p.review) {
       /* practice rounds: no pack to learn, go back to the parents' page instead */
       document.getElementById('lrn').remove();
       document.getElementById('mn').textContent = p.mission ? 'Map' : 'Parents';
