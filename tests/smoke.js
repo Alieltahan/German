@@ -1,6 +1,7 @@
 /* Smoke test: opens index.html in headless Chromium, renders every screen of every pack
    and plays one real quiz round by clicking. Run:  node tests/smoke.js
    Needs Playwright (npm i -D playwright). Exits with code 1 on any page error. */
+const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 
@@ -31,6 +32,21 @@ const { chromium } = require('playwright');
     return { levels: KL.data.levels.length, packs, bad };
   });
   console.log(JSON.stringify(report));
+
+  /* every drawn picture used by a word exists and really loads on a flashcard */
+  const imgWords = await page.evaluate(() => KL.data.allPacks.flatMap((p) => p.w
+    .map((w, i) => ({ pack: p.id, i, img: w.img })).filter((x) => x.img)));
+  for (const x of imgWords) {
+    if (!fs.existsSync(path.resolve(__dirname, '..', 'assets', 'img', x.img))) errors.push('missing file ' + x.img);
+    await page.evaluate((x) => {
+      const p = KL.data.findPack(x.pack);
+      KL.screens.learn(KL.data.levels[0], p, x.i);
+    }, x);
+    await page.waitForSelector('.fc .pic');
+    const ok = await page.$eval('.fc .pic', (img) => img.complete && img.naturalWidth > 0);
+    if (!ok) errors.push('picture did not load: ' + x.img);
+  }
+  console.log('pictures ok:', imgWords.length);
 
   /* real click-through: map -> level 1 -> first pack -> quiz round */
   await page.evaluate(() => { KL.nav.go('home'); });
