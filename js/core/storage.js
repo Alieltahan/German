@@ -90,6 +90,14 @@
     },
     bestStreak: () => (saved._st ? saved._st.best : 0),
 
+    /* best number of right answers in a Blitz round, per pack */
+    blitz: (id) => (saved._bl && saved._bl[id]) || 0,
+    setBlitz(id, n) {
+      saved._bl = saved._bl || {};
+      if (n > (saved._bl[id] || 0)) { saved._bl[id] = n; persist(); }
+    },
+    blitzCount: () => Object.keys(saved._bl || {}).length,
+
     resetAll() { saved = {}; persist(); }
   };
 
