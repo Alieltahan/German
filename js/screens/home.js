@@ -18,11 +18,13 @@
     <span><b>Level ${L.n}: ${esc(L.name)}</b><span class="d">${esc(L.en)} · ${esc(L.desc)}</span></span>
     <span class="tag ${open ? '' : 'lock'}">${open ? store.levelDone(L) + ' / ' + L.packs.length + ' packs' : 'locked'}</span></button>`;
   }).join('')}
-  <div class="row"><button class="btn ghost small" id="parents">👪 Parents' corner</button></div>`;
+  <div class="row"><button class="btn ghost small" id="album">🗂️ Word album</button>
+  <button class="btn ghost small" id="parents">👪 Parents' corner</button></div>`;
     $app.querySelectorAll('.level.open').forEach((b) => {
       b.onclick = () => KL.nav.go('levelMenu', levels[+b.dataset.n - 1]);
     });
     document.getElementById('mission').onclick = () => KL.nav.go('mission');
+    document.getElementById('album').onclick = () => KL.nav.go('album');
     document.getElementById('parents').onclick = () => KL.nav.go('parent');
   };
 })(window.KL);
