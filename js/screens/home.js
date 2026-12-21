@@ -18,7 +18,8 @@
     <span><b>Level ${L.n}: ${esc(L.name)}</b><span class="d">${esc(L.en)} · ${esc(L.desc)}</span></span>
     <span class="tag ${open ? '' : 'lock'}">${open ? store.levelDone(L) + ' / ' + L.packs.length + ' packs' : 'locked'}</span></button>`;
   }).join('')}
-  <div class="row"><button class="btn ghost small" id="songs">🎵 Songs</button>
+  <div class="row"><button class="btn ghost small" id="shop">🛍️ Shop</button>
+  <button class="btn ghost small" id="songs">🎵 Songs</button>
   <button class="btn ghost small" id="sounds">🔤 Sounds</button>
   <button class="btn ghost small" id="trophies">🏅 Trophies</button>
   <button class="btn ghost small" id="album">🗂️ Word album</button>
@@ -27,6 +28,7 @@
       b.onclick = () => KL.nav.go('levelMenu', levels[+b.dataset.n - 1]);
     });
     document.getElementById('mission').onclick = () => KL.nav.go('mission');
+    document.getElementById('shop').onclick = () => KL.nav.go('shop');
     document.getElementById('songs').onclick = () => KL.nav.go('songs');
     document.getElementById('sounds').onclick = () => KL.nav.go('sounds');
     document.getElementById('trophies').onclick = () => KL.nav.go('trophies');
