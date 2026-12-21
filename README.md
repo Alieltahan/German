@@ -49,6 +49,8 @@ js/
   components/ui.js    shared pieces: stars, answer buttons, court animation, chat bubbles
   screens/            home, levelMenu, packMenu, learn, game, talk, read, result
   app.js              start-up
+assets/img/           drawn SVG pictures used instead of emoji where emoji fit poorly
+stickers.html         printable sticker chart (uses js/stickers.js, css/stickers.css)
 tests/smoke.js        headless browser check (node tests/smoke.js, needs Playwright)
 ```
 
@@ -57,7 +59,7 @@ when `index.html` is opened straight from disk.
 
 ### Adding content
 
-Add a pack to a level file in `js/data/`. A word is `[german, english, emoji, pronunciation, tip]`.
+Add a pack to a level file in `js/data/`. A word is `[german, english, emoji, pronunciation, tip, optionalPicture]`. The picture is a file name inside `assets/img/` and replaces the emoji.
 A conversation is `D(context, [[avatar, german, english]], rightReply, englishOfReply, [wrong1, wrong2])`.
 A story pack has `story: { title, lines: [[german, english]], qs: [[question, right, wrong1, wrong2]] }`.
 
@@ -68,4 +70,4 @@ A story pack has `story: { title, lines: [[german, english]], qs: [[question, ri
 - **Pronunciation guides** ("say it like...") are written for English speakers and are only approximations.
 - **Progress** (stars) is saved in the browser's local storage on that one device. Clearing browser data resets it.
 - There is no microphone or speech-recognition feature.
-- Pictures are emoji, which are rough illustrations.
+- Pictures are mostly emoji (rough illustrations). A few words have drawn SVG pictures in `assets/img/`.
