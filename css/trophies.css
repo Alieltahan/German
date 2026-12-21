@@ -1,0 +1,8 @@
+.badge-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+.bdg{background:#fff;border:3px solid #e3d5bd;border-radius:16px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--navy)}
+.bdg .e{font-size:34px}
+.bdg small{font-size:12px;color:#6b6252}
+.bdg.on{border-color:#e0a800;background:#fff6cf}
+.bdg.off{background:#f1ebe0}
+.bdg .bar{width:90%;height:8px;border-radius:6px;background:#e3d5bd;overflow:hidden}
+.bdg .bar i{display:block;height:100%;background:var(--orange)}
