@@ -1,0 +1,21 @@
+/* One pack: choose a mode (read, learn, play, talk). */
+(function (KL) {
+  const { esc } = KL.core.utils;
+
+  KL.screens.packMenu = function (L, p) {
+    const $app = KL.nav.mount();
+    $app.innerHTML = `${KL.ui.backButton('Level ' + L.n)}
+  <h1>${p.emoji} ${esc(p.title)}</h1><p class="sub">${esc(p.sub)}</p>
+  <div class="col">
+    ${p.story ? '<button class="btn alt" id="read">📖 Lesen: read the story</button>' : ''}
+    <button class="btn alt" id="learn">🃏 Lernen: ${p.story ? 'practice the sentences' : 'learn the words'}</button>
+    <button class="btn" id="play">🏀 Spiel: take your shots</button>
+    ${p.dialogs ? '<button class="btn" id="talk">💬 Gespräch: finish the conversation</button>' : ''}
+  </div>`;
+    document.getElementById('b').onclick = () => KL.nav.go('levelMenu', L);
+    document.getElementById('learn').onclick = () => KL.nav.go('learn', L, p, 0);
+    document.getElementById('play').onclick = () => KL.nav.go('game', L, p);
+    if (p.dialogs) document.getElementById('talk').onclick = () => KL.nav.go('talk', L, p);
+    if (p.story) document.getElementById('read').onclick = () => KL.nav.go('readStory', L, p);
+  };
+})(window.KL);

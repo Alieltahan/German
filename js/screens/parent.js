@@ -1,0 +1,56 @@
+/* Parents' corner: what has been learned, what needs practice, settings. */
+(function (KL) {
+  const { esc } = KL.core.utils;
+  const store = KL.core.store;
+  const progress = KL.core.progress;
+
+  KL.screens.parent = function () {
+    const s = progress.summary();
+    const weak = progress.weakWords(10);
+    const review = progress.reviewPack();
+    KL.nav.mount().innerHTML = `${KL.ui.backButton('Map')}
+  <h1>👪 Parents' corner</h1>
+  <p class="sub">Progress is saved on this device and browser only.</p>
+
+  <div class="stats">
+    <div class="stat"><b>${s.stars} / ${s.maxStars}</b><span>stars</span></div>
+    <div class="stat"><b>${s.packsDone} / ${s.packsTotal}</b><span>packs won</span></div>
+    <div class="stat"><b>${s.days}</b><span>practice days</span></div>
+    <div class="stat"><b>${s.wordsSeen}</b><span>words quizzed</span></div>
+  </div>
+  ${s.lastDay ? `<p class="sub">Last practice: ${esc(s.lastDay)}</p>` : '<p class="sub">No practice yet. Start with Level 1!</p>'}
+
+  <h2>Levels</h2>
+  ${s.levels.map((l) => `<div class="lv"><div class="lvtop"><span>${l.L.emoji} Level ${l.L.n}: ${esc(l.L.name)}</span>
+    <span>${l.stars} / ${l.maxStars} ⭐</span></div>
+    <div class="prog"><i style="width:${l.stars / l.maxStars * 100}%"></i></div></div>`).join('')}
+
+  <h2>Needs practice</h2>
+  ${weak.length ? weak.map((x, i) => `<div class="line"><button class="speak" data-i="${i}" aria-label="Hear ${esc(x.w.de)}">🔊</button>
+    <div class="tx">${esc(x.w.de)}<small style="display:block">${esc(x.w.en)} · right ${x.ok}, wrong ${x.bad}</small></div></div>`).join('')
+    : '<p class="sub">Nothing yet. Words he often gets wrong will show up here.</p>'}
+  ${review ? '<div class="row"><button class="btn" id="review">🎯 Practice these words</button></div>' : ''}
+
+  <h2>Rewards</h2>
+  <div class="col"><a class="btn alt small linkbtn" href="stickers.html" target="_blank" rel="noopener">🖨️ Print the sticker chart</a></div>
+
+  <h2>Settings</h2>
+  <div class="col">
+    <button class="btn ghost small" id="unl">${store.unlockAll() ? '🔒 Lock stages again' : '🔓 Open all stages (free pace)'}</button>
+    <div id="resetbox"><button class="btn ghost small" id="reset">🗑️ Reset all progress</button></div>
+  </div>`;
+
+    document.getElementById('b').onclick = () => KL.nav.go('home');
+    document.querySelectorAll('.line .speak').forEach((b) => { b.onclick = () => KL.core.speech.say(weak[+b.dataset.i].w.de); });
+    if (review) document.getElementById('review').onclick = () => KL.nav.go('game', KL.data.levels[0], review);
+    document.getElementById('unl').onclick = () => { store.toggleUnlockAll(); KL.nav.go('parent'); };
+
+    /* two-step reset (the browser's confirm() dialog is not available everywhere) */
+    document.getElementById('reset').onclick = () => {
+      document.getElementById('resetbox').innerHTML = `<p class="sub">Delete all stars and practice history on this device?</p>
+      <div class="row"><button class="btn small" id="yes">Yes, reset</button><button class="btn ghost small" id="no">Cancel</button></div>`;
+      document.getElementById('no').onclick = () => KL.nav.go('parent');
+      document.getElementById('yes').onclick = () => { store.resetAll(); KL.nav.go('parent'); };
+    };
+  };
+})(window.KL);

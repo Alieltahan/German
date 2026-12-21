@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img">
+  <title>Throw!</title>
+  <circle cx="82" cy="60" r="22" fill="#ff7a1a" stroke="#14213d" stroke-width="4"/>
+  <path d="M60 60 H104 M82 38 V82 M66 46 Q82 60 66 74 M98 46 Q82 60 98 74" fill="none" stroke="#14213d" stroke-width="3"/>
+  <path d="M8 44 H40 M4 60 H44 M8 76 H40" stroke="#9aa3bd" stroke-width="5" stroke-linecap="round"/>
+</svg>

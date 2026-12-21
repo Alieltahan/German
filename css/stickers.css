@@ -1,0 +1,37 @@
+/* Printable sticker chart (screen + print) */
+.chart-page{background:#fff}
+.wrap{max-width:820px}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.toolbar a{text-decoration:none}
+.check{font-size:15px;color:var(--navy);font-weight:700}
+.chart-head{display:block}
+.chart-head h1{font-size:32px;margin:4px 0}
+.chart-head p{margin:6px 0;font-size:18px}
+.line-blank{display:inline-block;width:240px;border-bottom:2px solid var(--navy)}
+.line-blank.short{width:120px}
+.hint{font-size:14px;color:#5a6483}
+
+.level-box{border:3px solid var(--navy);border-radius:16px;padding:10px 14px;margin:14px 0;break-inside:avoid;page-break-inside:avoid}
+.level-box h2{margin:0 0 8px;font-size:21px;color:var(--navy)}
+.level-box h2 small{font-weight:500;color:#5a6483;font-size:14px}
+.level-body{display:grid;grid-template-columns:1fr 130px;gap:14px;align-items:stretch}
+.row-pack{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;border-bottom:1px dashed #c9bfa8;font-weight:700;color:var(--navy)}
+.dots{display:flex;gap:8px}
+.dot{width:34px;height:34px;border:2px dashed #9aa3bd;border-radius:50%;display:grid;place-items:center;font-size:20px;line-height:1}
+.dot.won{border:2px solid #e6a800;background:#fff3c4}
+.badge-box{border:3px dashed var(--orange);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--navy);font-weight:800}
+.badge-box b{font-size:40px;opacity:.25}
+.badge-box small{font-weight:500;color:#5a6483}
+
+@media (max-width:520px){.level-body{grid-template-columns:1fr}.badge-box{min-height:90px}.line-blank{width:150px}}
+
+@media print{
+  @page{size:A4;margin:12mm}
+  html,body{background:#fff!important}
+  .noprint{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .chart-head h1{font-size:26px}
+  .level-box{margin:8px 0;padding:6px 10px}
+  .dot{width:28px;height:28px;font-size:16px}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}

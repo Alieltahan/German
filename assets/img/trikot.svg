@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img">
+  <title>Basketball jersey</title>
+  <path d="M34 12 L46 12 Q60 42 74 12 L86 12 L91 40 Q84 56 87 72 L89 108 H31 L33 72 Q36 56 29 40 Z" fill="#ff7a1a" stroke="#14213d" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M33 72 Q60 80 87 72" fill="none" stroke="#fff" stroke-width="5"/>
+  <text x="60" y="64" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="30" text-anchor="middle" fill="#fff">7</text>
+</svg>

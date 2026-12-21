@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img">
+  <title>Catch!</title>
+  <circle cx="60" cy="30" r="18" fill="#ff7a1a" stroke="#14213d" stroke-width="4"/>
+  <path d="M42 30 H78 M60 12 V48 M48 18 Q60 30 48 42 M72 18 Q60 30 72 42" fill="none" stroke="#14213d" stroke-width="3"/>
+  <path d="M60 52 V68" stroke="#9aa3bd" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 9"/>
+  <path d="M22 76 Q22 112 60 112 Q98 112 98 76" fill="#ffd9b3" stroke="#14213d" stroke-width="5" stroke-linecap="round"/>
+  <path d="M22 76 L16 62 M98 76 L104 62" stroke="#14213d" stroke-width="5" stroke-linecap="round"/>
+</svg>

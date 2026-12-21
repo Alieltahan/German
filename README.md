@@ -1,17 +1,17 @@
 # Korb-Liga: Basketball Deutsch 🏀
 
-A small, free German-learning game for children (made for a 7-year-old), with a basketball theme.
-It is one self-contained file, `index.html`. No installs, no server, no account.
+A small, free German-learning game for children (made for a 7-year-old), with a basketball theme. 45 packs in 5 levels.
+It is plain HTML, CSS and JavaScript. No installs, no server, no account.
 
 ## What is inside
 
 | Level | Stage | Topics |
 |---|---|---|
-| 1 | Straßenplatz (Street Court) | Greetings, how are you, name and age, numbers 11-100, commands, colors, body, feelings |
-| 2 | Schulmannschaft (School Team) | Family, food, school, home, animals, "Ich mag / Ich habe" |
-| 3 | Liga (League) | Weekdays, daily routine, question words, clothes, shopping |
-| 4 | Profi (Pro) | Past tense basics, basketball words, directions, opinions, weather, a short story |
-| 5 | Nationalmannschaft (National Team) | Connecting words, plans, talking about yourself, two short stories |
+| 1 | Straßenplatz (Street Court) | Greetings, how are you, name and age, numbers 1-100, commands, colors, body, feelings, classroom phrases, politeness |
+| 2 | Schulmannschaft (School Team) | Family, food, fruit and vegetables, school, home, rooms, animals, toys, "Ich mag / Ich habe" |
+| 3 | Liga (League) | Weekdays, months, seasons, daily routine, question words, clothes, shopping, hobbies |
+| 4 | Profi (Pro) | Past tense basics, basketball words, directions, opinions, weather, jobs, restaurant, telling time, a short story |
+| 5 | Nationalmannschaft (National Team) | Connecting words, plans, talking about yourself, travel, writing a card, phone calls, two short stories |
 
 Each pack has up to four modes:
 
@@ -34,6 +34,35 @@ Open `index.html` in any modern browser (Chrome, Safari, Edge, Firefox), on a ph
 3. Go to **Settings -> Pages**, choose **Deploy from a branch**, pick `main` and `/ (root)`, and save.
 4. After a minute the game is live at `https://<your-username>.github.io/<repository-name>/`.
 
+## Project structure
+
+```
+index.html            page shell: loads the files below, in order
+css/
+  base.css            colors, page layout, header, typography
+  components.css      buttons, answer options, progress bar, speaker button
+  screens.css         level map, flashcards, court, conversation, story
+js/
+  namespace.js        creates the single global object KL
+  data/               schema.js (helpers) and level1.js ... level5.js (all the content)
+  core/               utils, storage (progress), speech (German voice), router
+  components/ui.js    shared pieces: stars, answer buttons, court animation, chat bubbles
+  screens/            home, levelMenu, packMenu, learn, game, talk, read, result
+  app.js              start-up
+assets/img/           drawn SVG pictures used instead of emoji where emoji fit poorly
+stickers.html         printable sticker chart (uses js/stickers.js, css/stickers.css)
+tests/smoke.js        headless browser check (node tests/smoke.js, needs Playwright)
+```
+
+Plain script files are used on purpose (no ES modules, no build step), so the game also works
+when `index.html` is opened straight from disk.
+
+### Adding content
+
+Add a pack to a level file in `js/data/`. A word is `[german, english, emoji, pronunciation, tip, optionalPicture]`. The picture is a file name inside `assets/img/` and replaces the emoji.
+A conversation is `D(context, [[avatar, german, english]], rightReply, englishOfReply, [wrong1, wrong2])`.
+A story pack has `story: { title, lines: [[german, english]], qs: [[question, right, wrong1, wrong2]] }`.
+
 ## Good to know
 
 - **The German text has not been reviewed by a native speaker.** Vocabulary, sentences and pronunciation guides were written by an AI and checked carefully, but a German teacher or tutor should skim them before the child relies on them.
@@ -41,4 +70,4 @@ Open `index.html` in any modern browser (Chrome, Safari, Edge, Firefox), on a ph
 - **Pronunciation guides** ("say it like...") are written for English speakers and are only approximations.
 - **Progress** (stars) is saved in the browser's local storage on that one device. Clearing browser data resets it.
 - There is no microphone or speech-recognition feature.
-- Pictures are emoji, which are rough illustrations.
+- Pictures are mostly emoji (rough illustrations). A few words have drawn SVG pictures in `assets/img/`.
