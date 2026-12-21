@@ -25,6 +25,7 @@ const { chromium } = require('playwright');
           KL.screens.practice(L, p);
           KL.screens.listen(L, p);
           KL.screens.memory(L, p);
+          KL.screens.blitz(L, p, { seconds: 999 });
           if (p.dialogs) KL.screens.talk(L, p);
           if (p.story) { KL.screens.readStory(L, p); KL.screens.storyQuiz(L, p); }
           if (p.w.length < 3) bad.push(p.id + ': fewer than 3 words');
@@ -381,6 +382,26 @@ const { chromium } = require('playwright');
   }
   await page.waitForSelector('.res', { timeout: 5000 });
   console.log('memory game ok', await page.evaluate(() => document.querySelector('.res .sub').textContent));
+
+  /* blitz: a short timed round ends by itself and records the best score */
+  await page.evaluate(() => { const L = KL.data.levels[0]; const p = L.packs.find((x) => !x.story && x.w.length >= 4); window.__bp = p; KL.nav.go('blitz', L, p, { seconds: 4 }); });
+  const blitzRight = async () => {
+    const right = await page.evaluate(() => {
+      const en = document.querySelector('#bq .en').textContent;
+      return window.__bp.w.find((x) => x.en === en).de;
+    });
+    await page.click(`.opt:text-is("${right}")`);
+  };
+  await blitzRight(); await page.waitForTimeout(500); await blitzRight();
+  await page.waitForSelector('.res', { timeout: 7000 });
+  const bbest = await page.evaluate(() => KL.core.store.blitz(window.__bp.id));
+  if (bbest < 2) errors.push('blitz best should be at least 2, got ' + bbest);
+  console.log('blitz ok best', bbest);
+
+  /* badges and trophy room */
+  const bd = await page.evaluate(() => { KL.nav.go('trophies'); return { all: KL.core.badges.list().length, earned: KL.core.badges.list().filter((b) => b.earned).map((b) => b.id), cards: document.querySelectorAll('.bdg').length }; });
+  if (bd.cards !== bd.all || bd.all !== 14 || bd.earned.indexOf('st1') < 0 && bd.earned.length > 0) errors.push('badges wrong: ' + JSON.stringify(bd));
+  console.log('badges ok', JSON.stringify(bd));
 
   /* word album: unseen at first, a practised word is collected and shown in the detail panel */
   await page.evaluate(() => { window.localStorage.clear(); });
