@@ -1,0 +1,13 @@
+/* Üben: typing and sentence tiles */
+.typing{display:flex;flex-direction:column;gap:10px}
+#answer{font:inherit;font-weight:800;font-size:24px;color:var(--navy);border:3px solid #e0d3bb;border-radius:16px;padding:12px 14px;width:100%;background:#fff}
+#answer:focus{outline:none;border-color:var(--orange)}
+.keys{display:flex;gap:8px;justify-content:center}
+.key{background:#fff;color:var(--navy);font-weight:800;font-size:22px;width:52px;height:46px;border-radius:12px;box-shadow:0 3px 0 #e0d3bb}
+.hintline{min-height:26px;text-align:center;font-weight:800;font-size:20px;letter-spacing:1px;color:#b94a00}
+.slots{min-height:64px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;border:3px dashed #c9bfa8;border-radius:16px;background:#fff;margin-bottom:12px}
+.slot-hint{color:#7a8299;font-size:15px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:52px}
+.tile{background:#fff;color:var(--navy);font-weight:800;font-size:20px;padding:10px 14px;border-radius:12px;box-shadow:0 3px 0 #e0d3bb;border:2px solid transparent}
+.tile.placed{background:#fff1e3;border-color:var(--orange2)}
+.tile:disabled,.btn:disabled,.key:disabled{opacity:.6;cursor:default}
