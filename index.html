@@ -110,9 +110,160 @@ button:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 </div>
 
 <script>
-/* Korb-Liga: Basketball Deutsch */
+/* ======================= CONTENT =======================
+   Word: [german, english, emoji, pronunciation, tip]                       */
+const W=a=>({de:a[0],en:a[1],emoji:a[2],ph:a[3]||'',tip:a[4]||''});
+/* Dialogue: lines [avatar, german, english], then the right reply and 2 wrong ones */
+const D=(ctx,lines,ans,ansEn,bad)=>({ctx,lines,ans,ansEn,bad});
+
+const LEVELS=[
+/* ---------- LEVEL 1 ---------- */
+{n:1,name:'Straßenplatz',en:'Street Court',emoji:'🏀',desc:'Greetings, small talk, numbers, commands, colors',packs:[
+ {id:'greet',title:'Hallo & Tschüss',sub:'Greetings, morning to night',emoji:'👋',
+  w:[
+   ['Hallo!','Hello!','👋','HAH-lo','Both "a" and "o" are clear. Say "HAH-lo" with a big smile.'],
+   ['Guten Morgen!','Good morning!','🌅','GOO-ten MOR-gen','"u" is "oo" as in "moon". The "g" is hard, like in "go".'],
+   ['Guten Tag!','Good day! (Hello)','☀️','GOO-ten tahk','"Tag" ends in a soft "k" sound.'],
+   ['Guten Abend!','Good evening!','🌆','GOO-ten AH-bent','The "d" at the end sounds like "t".'],
+   ['Gute Nacht!','Good night!','🌙','GOO-teh nakht','"ch" after "a" is the gargling dragon 🐉, like "loch".'],
+   ['Tschüss!','Bye!','🖐️','chüüss','"tsch" is like "ch" in "chair". "ü" = say "ee", then kiss lips 😗'],
+   ['Auf Wiedersehen!','Goodbye!','🤝','owf VEE-der-zay-en','"Auf" = "owf". "W" = "v". "ie" = long "ee".']].map(W),
+  dialogs:[
+   D('Morning at school 🏫',[['🧑‍🏫','Guten Morgen!','Good morning!']],'Guten Morgen!','Good morning!',['Gute Nacht!','Auf Wiedersehen!']),
+   D('Time to go home 🏠',[['🧑‍🏫','Auf Wiedersehen!','Goodbye!']],'Tschüss!','Bye!',['Guten Morgen!','Hallo, Hallo, Hallo!'])]},
+ {id:'how',title:'Wie geht’s?',sub:'How are you? Small talk',emoji:'💬',
+  w:[
+   ['Wie geht’s?','How are you?','💬','vee GAYTS','"W" = "v". "geht’s" is short for "geht es": "gayts".'],
+   ['Gut, danke!','Good, thanks!','😀','goot DAHN-keh','The final "e" in "danke" is a soft "eh".'],
+   ['Super!','Great!','🤩','ZOO-per','"S" at the start of a word sounds like "z".'],
+   ['Nicht so gut','Not so good','😕','nikht zo goot','"ch" after "i" is the hissing cat 🐱.'],
+   ['Und dir?','And you?','👉','oont deer','"d" at the end of "und" sounds like "t".'],
+   ['Danke!','Thank you!','😊','DAHN-keh','Say it with a nod. "a" is a long open "ah".']].map(W),
+  dialogs:[
+   D('A friend meets you 👋',[['🧒','Hallo! Wie geht’s?','Hi! How are you?']],'Gut, danke! Und dir?','Good, thanks! And you?',['Ich heiße Max.','Tschüss!']),
+   D('Not feeling great 😕',[['🧒','Wie geht’s?','How are you?']],'Nicht so gut.','Not so good.',['Guten Morgen!','Ich bin sieben.'])]},
+ {id:'me',title:'Ich heiße…',sub:'Name, age, yes and no',emoji:'🙋',
+  w:[
+   ['Wie heißt du?','What is your name?','🧒','vee hysst doo','"ß" is a double "ss". "ei" sounds like "eye".'],
+   ['Ich heiße…','My name is…','🙋','ikh HY-seh','"ich" is the hissing cat 🐱 sound, not "itch".'],
+   ['Wie alt bist du?','How old are you?','🎂','vee alt bist doo','"du" = "doo".'],
+   ['Ich bin sieben.','I am seven.','7️⃣','ikh bin ZEE-ben','"s" before a vowel sounds like "z", and "ie" is a long "ee".'],
+   ['Ja','Yes','👍','yah','"J" sounds like English "y".'],
+   ['Nein','No','👎','nine','"ei" = "eye", so it sounds like "nine".'],
+   ['Bitte','Please / You are welcome','🙏','BIT-teh','Two meanings in one word!']].map(W),
+  dialogs:[
+   D('New friend 🧒',[['🧒','Wie heißt du?','What is your name?']],'Ich heiße Max.','My name is Max.',['Ich bin sieben.','Gut, danke!']),
+   D('Birthday party 🎂',[['🧒','Wie alt bist du?','How old are you?']],'Ich bin sieben.','I am seven.',['Ich heiße Max.','Gute Nacht!'])]}
+]}
+];
+
+/* story packs get their sentences as practice cards automatically */
+LEVELS.forEach(L=>L.packs.forEach(p=>{
+  if(p.story&&!p.w) p.w=p.story.lines.map(l=>W([l[0],l[1],'📖','','']));
+}));
+const ALLPACKS=LEVELS.flatMap(L=>L.packs);
+
+/* ======================= STORAGE ======================= */
+let saved={};
+try{saved=JSON.parse(localStorage.getItem('korbliga')||'{}')}catch(e){saved={}}
+function save(){try{localStorage.setItem('korbliga',JSON.stringify(saved))}catch(e){}}
+const stars=id=>saved[id]||0;
+function award(id,n){if(n>stars(id)){saved[id]=n;save()}}
+const totalStars=()=>ALLPACKS.reduce((s,p)=>s+stars(p.id),0);
+const levelDone=L=>L.packs.filter(p=>stars(p.id)>=1).length;
+function isOpen(L){
+  if(L.n===1||saved._all) return true;
+  const prev=LEVELS[L.n-2];
+  return levelDone(prev)===prev.packs.length;
+}
+function updateTotal(){document.getElementById('starTotal').textContent='⭐ '+totalStars()+' / '+ALLPACKS.length*3}
+
+/* ======================= SPEECH ======================= */
+function say(t){
+  try{
+    const s=window.speechSynthesis; if(!s) return;
+    s.cancel();
+    const u=new SpeechSynthesisUtterance(t.replace(/[!?…„“]/g,'').replace(/^die |^der |^das /,m=>m));
+    u.lang='de-DE'; u.rate=.8;
+    const v=s.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('de'));
+    if(v) u.voice=v;
+    s.speak(u);
+  }catch(e){}
+}
+function checkVoices(){
+  try{
+    const vs=speechSynthesis.getVoices();
+    if(vs.length && !vs.some(v=>v.lang&&v.lang.toLowerCase().startsWith('de')))
+      document.getElementById('note').classList.remove('hidden');
+  }catch(e){}
+}
+try{speechSynthesis.onvoiceschanged=checkVoices;setTimeout(checkVoices,800)}catch(e){}
+
+/* ======================= HELPERS ======================= */
 const $app=document.getElementById('app');
-$app.innerHTML='<h1>Willkommen, Spieler! 👋</h1><p class="sub">Coming soon.</p>';
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const starStr=n=>'⭐'.repeat(n)+'<span class="dim">'+'⭐'.repeat(3-n)+'</span>';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function go(fn,...a){window.scrollTo(0,0);fn(...a);updateTotal()}
+const ratioStars=(s,t)=>{const r=s/t;return r>=.84?3:r>=.6?2:r>=.34?1:0};
+document.getElementById('logo').onclick=()=>go(home);
+
+/* ======================= SCREENS ======================= */
+function home(){
+  $app.innerHTML=`<h1>Willkommen, Spieler! 👋</h1>
+  <p class="sub">Five stages from the street court to the national team. Win a star in every pack to unlock the next stage.</p>
+  ${LEVELS.map(L=>{const o=isOpen(L);return `<button class="level ${o?'open':'locked'}" data-n="${L.n}" ${o?'':'aria-disabled="true"'}>
+    <span class="ic">${o?L.emoji:'🔒'}</span>
+    <span><b>Level ${L.n}: ${L.name}</b><span class="d">${L.en} · ${L.desc}</span></span>
+    <span class="tag ${o?'':'lock'}">${o?levelDone(L)+' / '+L.packs.length+' packs':'locked'}</span></button>`}).join('')}
+  <div class="row"><button class="btn ghost small" id="unl">${saved._all?'🔒 Lock stages again':'🔓 Parents: open all stages'}</button></div>`;
+  $app.querySelectorAll('.level.open').forEach(b=>b.onclick=()=>go(levelMenu,LEVELS[+b.dataset.n-1]));
+  document.getElementById('unl').onclick=()=>{saved._all=!saved._all;save();go(home)};
+}
+function levelMenu(L){
+  $app.innerHTML=`<button class="back" id="b">← Map</button>
+  <h1>Level ${L.n}: ${L.name} ${L.emoji}</h1>
+  <p class="sub">Choose a pack. Learn the words first, then take your shots!</p>
+  ${L.packs.map(p=>`<button class="pack" data-id="${p.id}"><span class="ic">${p.emoji}</span>
+    <span><b>${esc(p.title)}</b><small>${esc(p.sub)}</small></span>
+    <span class="stars" aria-label="${stars(p.id)} of 3 stars">${starStr(stars(p.id))}</span></button>`).join('')}`;
+  document.getElementById('b').onclick=()=>go(home);
+  $app.querySelectorAll('.pack').forEach(b=>b.onclick=()=>go(packMenu,L,ALLPACKS.find(p=>p.id===b.dataset.id)));
+}
+function packMenu(L,p){
+  $app.innerHTML=`<button class="back" id="b">← Level ${L.n}</button>
+  <h1>${p.emoji} ${esc(p.title)}</h1><p class="sub">${esc(p.sub)}</p>
+  <div class="col">
+    <button class="btn alt" id="learn">🃏 Lernen: ${p.story?'practice the sentences':'learn the words'}</button>
+  </div>`;
+  document.getElementById('b').onclick=()=>go(levelMenu,L);
+  document.getElementById('learn').onclick=()=>go(learn,L,p,0);
+}
+function learn(L,p,i){
+  const w=p.w[i];
+  $app.innerHTML=`<button class="back" id="b">← ${esc(p.title)}</button>
+  <div class="prog"><i style="width:${(i+1)/p.w.length*100}%"></i></div>
+  <div class="fc">
+    <div class="em">${w.emoji}</div>
+    <div class="de">${esc(w.de)}</div>
+    <div class="en">${esc(w.en)}</div>
+    <button class="speak" id="sp" aria-label="Hear ${esc(w.de)}">🔊</button>
+    ${w.ph?`<div class="ph">say: ${esc(w.ph)}</div>`:''}
+    ${w.tip?`<div class="tip">💡 ${esc(w.tip)}</div>`:''}
+  </div>
+  <div class="row">
+    ${i>0?'<button class="btn ghost" id="pv">← Back</button>':''}
+    <button class="btn" id="nx">${i<p.w.length-1?'Next →':'Done ✔'}</button>
+  </div>
+  <p class="sub" style="text-align:center;margin-top:14px">Echo Coach: say it 3 times. Loud, soft, then like a robot! 🤖</p>`;
+  document.getElementById('b').onclick=()=>go(packMenu,L,p);
+  document.getElementById('sp').onclick=()=>say(w.de);
+  const pv=document.getElementById('pv'); if(pv) pv.onclick=()=>go(learn,L,p,i-1);
+  document.getElementById('nx').onclick=()=>i<p.w.length-1?go(learn,L,p,i+1):go(packMenu,L,p);
+  setTimeout(()=>say(w.de),250);
+}
+
+home(); updateTotal();
 </script>
 </body>
 </html>
