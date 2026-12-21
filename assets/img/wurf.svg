@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img">
+  <title>A shot at the basket</title>
+  <rect x="96" y="8" width="9" height="46" rx="2" fill="#fff" stroke="#14213d" stroke-width="3"/>
+  <path d="M70 45 L77 68 H89 L96 45 M77 45 L81 68 M83 45 V68 M89 45 L85 68 M72 54 H94 M75 62 H91" fill="none" stroke="#14213d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M68 42 H97" stroke="#e5484d" stroke-width="6" stroke-linecap="round"/>
+  <path d="M20 96 Q38 16 76 34" fill="none" stroke="#14213d" stroke-width="3.5" stroke-dasharray="3 7" stroke-linecap="round"/>
+  <circle cx="22" cy="98" r="15" fill="#ff7a1a" stroke="#14213d" stroke-width="4"/>
+  <path d="M7 98 H37 M22 83 V113 M12 87 Q22 98 12 109 M32 87 Q22 98 32 109" fill="none" stroke="#14213d" stroke-width="2.5"/>
+</svg>

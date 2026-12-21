@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img">
+  <title>Ruler</title>
+  <rect x="8" y="40" width="104" height="40" rx="5" fill="#ffd166" stroke="#14213d" stroke-width="4"/>
+  <g stroke="#14213d" stroke-width="3" stroke-linecap="round">
+    <path d="M20 44 V62 M30 44 V54 M40 44 V54 M50 44 V54 M60 44 V62 M70 44 V54 M80 44 V54 M90 44 V54 M100 44 V62"/>
+  </g>
+</svg>
