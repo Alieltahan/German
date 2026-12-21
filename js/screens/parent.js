@@ -35,17 +35,20 @@
 
   <h2>Rewards</h2>
   <div class="col"><a class="btn alt small linkbtn" href="stickers.html" target="_blank" rel="noopener">🖨️ Print the sticker chart</a>
-    <a class="btn alt small linkbtn" href="guide.html" target="_blank" rel="noopener">📖 Parent guide: plan, activities, pronunciation</a></div>
+    <a class="btn alt small linkbtn" href="guide.html" target="_blank" rel="noopener">📖 Parent guide: plan, activities, pronunciation</a>
+    <a class="btn ghost small linkbtn" href="review.html" target="_blank" rel="noopener">🔎 Review sheet for a German speaker</a></div>
 
   <h2>Settings</h2>
   <div class="col">
     <button class="btn ghost small" id="unl">${store.unlockAll() ? '🔒 Lock stages again' : '🔓 Open all stages (free pace)'}</button>
+    <button class="btn ghost small" id="voicecheck">🔊 Voice check: is German speech available?</button>
     <div id="resetbox"><button class="btn ghost small" id="reset">🗑️ Reset all progress</button></div>
   </div>`;
 
     document.getElementById('b').onclick = () => KL.nav.go('home');
     document.querySelectorAll('.line .speak').forEach((b) => { b.onclick = () => KL.core.speech.say(weak[+b.dataset.i].w.de); });
     if (review) document.getElementById('review').onclick = () => KL.nav.go('game', KL.data.levels[0], review);
+    document.getElementById('voicecheck').onclick = () => KL.nav.go('voice');
     document.getElementById('unl').onclick = () => { store.toggleUnlockAll(); KL.nav.go('parent'); };
 
     /* two-step reset (the browser's confirm() dialog is not available everywhere) */
