@@ -65,7 +65,39 @@
    ['Korb! Wir haben gewonnen!','Basket! We won!']],
    qs:[['Welcher Tag ist heute?','Samstag','Montag','Sonntag'],
        ['Wo spielen sie?','In der Halle','In der Schule','Im Garten'],
-       ['Haben sie gewonnen?','Ja, sie haben gewonnen.','Nein, sie haben verloren.','Das weiß man nicht.']]}}
+       ['Haben sie gewonnen?','Ja, sie haben gewonnen.','Nein, sie haben verloren.','Das weiß man nicht.']]}},
+ {id:'jobs',title:'Berufe',sub:'What do you want to be?',emoji:'👷',
+  w:[
+   ['der Arzt','doctor','🧑‍⚕️','artst','"z" = "ts" at the end: "artst".'],
+   ['der Koch','cook','🧑‍🍳','kokh','"ch" after "o" = the gargling dragon 🐉.'],
+   ['der Pilot','pilot','🧑‍✈️','pee-LOHT','Stress the end.'],
+   ['der Polizist','police officer','👮','po-lee-TSIST','"z" = "ts"; stress the end.'],
+   ['der Feuerwehrmann','firefighter','🧑‍🚒','FOY-er-vair-mahn','"eu" = "oy"; "w" = "v".'],
+   ['der Basketballspieler','basketball player','⛹️','BAHS-ket-bal-shpee-ler','"sp" = "shp".']].map(W),
+  dialogs:[
+   D('Big dreams 🌟',[['🧑‍🏫','Was möchtest du werden?','What do you want to become?']],'Ich möchte Basketballspieler werden.','I want to become a basketball player.',['Ich bin sieben.','Gute Nacht!'])]},
+ {id:'rest',title:'Im Restaurant',sub:'Ordering food',emoji:'🍽️',
+  w:[
+   ['Die Speisekarte, bitte.','The menu, please.','📋','dee SHPY-zeh-kar-teh BIT-teh','"sp" = "shp"; "ei" = "eye".'],
+   ['Ich hätte gern eine Pizza.','I would like a pizza.','🍕','ikh HET-teh gairn EYE-neh PIT-sah','"ä" = short "e"; "ei" = "eye".'],
+   ['Die Rechnung, bitte.','The bill, please.','🧾','dee REKH-noong BIT-teh','"ch" = the hissing cat 🐱.'],
+   ['Das schmeckt gut!','That tastes good!','😋','dahs shmekt goot','"schm" = "shm".'],
+   ['Guten Appetit!','Enjoy your meal!','🍽️','GOO-ten ah-peh-TEET','Stress the end.'],
+   ['Noch ein Wasser, bitte.','One more water, please.','💧','nokh ine VAS-ser BIT-teh','"w" = "v".']].map(W),
+  dialogs:[
+   D('Ordering 🍕',[['🧑‍🍳','Was möchtest du essen?','What would you like to eat?']],'Ich hätte gern eine Pizza.','I would like a pizza.',['Ich bin müde.','Auf Wiedersehen!']),
+   D('Before eating 🍽️',[['🧑‍🍳','Guten Appetit!','Enjoy your meal!']],'Danke, gleichfalls!','Thanks, you too!',['Gute Nacht!','Ich heiße Max.'])]},
+ {id:'clock',title:'Die Uhr',sub:'Telling the time',emoji:'⏰',
+  w:[
+   ['Wie spät ist es?','What time is it?','⏰','vee shpayt ist es','"sp" = "shp"; "ä" = long "ay".'],
+   ['Es ist ein Uhr.','It is one o’clock.','🕐','es ist ine oor','"Uhr" = "oor".'],
+   ['Es ist drei Uhr.','It is three o’clock.','🕒','es ist dry oor','"drei" rhymes with "dry".'],
+   ['Es ist halb vier.','It is half past three.','🕞','es ist hahlp feer','"halb vier" means half way to four.'],
+   ['Um wie viel Uhr?','At what time?','❓','oom vee feel oor','"v" in "viel" sounds like "f".'],
+   ['Um vier Uhr beginnt das Spiel.','The game starts at four o’clock.','🏀','oom feer oor beh-GINT dahs shpeel','Stress "beGINT".']].map(W),
+  dialogs:[
+   D('What time? ⏰',[['🧒','Wie spät ist es?','What time is it?']],'Es ist drei Uhr.','It is three o’clock.',['Es ist Montag.','Ich bin sieben.']),
+   D('Game time 🏀',[['🧒','Um wie viel Uhr beginnt das Spiel?','What time does the game start?']],'Um vier Uhr.','At four o’clock.',['Ich habe Hunger.','Gute Nacht!'])]}
 ]}
   );
 })(window.KL);
