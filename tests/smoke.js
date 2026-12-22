@@ -531,6 +531,52 @@ const { chromium } = require('playwright');
   if (missingFromCache.length || missingOnDisk.length || imgsOnDisk.length || !manifest.icons.length) errors.push('offline: ' + JSON.stringify({ missingFromCache, missingOnDisk, imgsOnDisk }));
   console.log('offline files ok', cached.length);
 
+  /* Buchstabensalat: eligible words only, a round can be won by spelling each word right */
+  const scr = await page.evaluate(() => {
+    const L = KL.data.levels[0];
+    const p = L.packs.find((x) => !x.story && KL.core.scrambleCount(x) >= 4);
+    window.__sp = p;
+    const t = KL.core.scrambleTarget;
+    const checks = { art: t({ de: 'der Ball' }), one: t({ de: 'Korb' }), phrase: t({ de: 'Gute Nacht!' }), long: t({ de: 'Entschuldigung' }) };
+    KL.core.speech.say = () => {};
+    KL.nav.go('scramble', L, p);
+    return { checks, total: Math.min(6, KL.core.scrambleCount(p)) };
+  });
+  if (!scr.checks.art || scr.checks.art.word !== 'Ball' || !scr.checks.one || scr.checks.phrase || scr.checks.long) errors.push('scramble eligibility: ' + JSON.stringify(scr.checks));
+  for (let i = 0; i < scr.total; i++) {
+    await page.waitForFunction((n) => document.querySelector('.scorebar span').textContent.includes('Salat ' + n + ' /'), i + 1, { timeout: 6000 });
+    const word = await page.evaluate(() => {
+      const en = document.querySelector('.q .en').textContent;
+      const w = window.__sp.w.find((x) => x.en === en && KL.core.scrambleTarget(x));
+      return KL.core.scrambleTarget(w).word;
+    });
+    for (const ch of word) {
+      /* click the first bank letter with this character */
+      await page.evaluate((c) => { const b = [...document.querySelectorAll('#lbank .lt')].find((x) => x.textContent === c); b.click(); }, ch);
+    }
+    await page.waitForTimeout(100);
+  }
+  await page.waitForSelector('.res', { timeout: 6000 });
+  const scrRes = await page.evaluate(() => document.querySelector('.res .sub').textContent);
+  if (!new RegExp('^' + scr.total + ' of ' + scr.total).test(scrRes)) errors.push('scramble round expected all right, got: ' + scrRes);
+  console.log('scramble ok', scrRes);
+
+  /* profile on the map, and the 7-day report counts answers */
+  await page.evaluate(() => { window.localStorage.clear(); });
+  await page.reload();
+  await page.click('#profile');
+  await page.fill('#pn', 'Max');
+  await page.fill('#pj', '23');
+  await page.click('.pc >> nth=2');
+  await page.click('#psave');
+  const greet = await page.evaluate(() => ({ h: document.querySelector('h1').textContent, bg: document.querySelector('.jersey').style.background, p: KL.core.store.profile() }));
+  if (!/Willkommen, Max/.test(greet.h) || !/23/.test(greet.h) || greet.p.num !== 23 || greet.p.color !== '#2a9d8f') errors.push('profile: ' + JSON.stringify(greet));
+  await page.evaluate(() => { const s = KL.core.store; s.recordWord('a', true); s.recordWord('b', false); s.recordWord('c', true); KL.nav.go('parent'); });
+  const wk = await page.evaluate(() => ({ stats: KL.core.store.dayStats(7), text: document.querySelector('.week + .sub').textContent }));
+  const todayStat = wk.stats[6];
+  if (wk.stats.length !== 7 || todayStat.n !== 3 || todayStat.ok !== 2 || !/1 of 7 days practiced · 3 answers · 67% right/.test(wk.text)) errors.push('weekly report: ' + JSON.stringify(wk));
+  console.log('profile and weekly report ok', wk.text);
+
   /* word album: unseen at first, a practised word is collected and shown in the detail panel */
   await page.evaluate(() => { window.localStorage.clear(); });
   await page.reload();
