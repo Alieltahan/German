@@ -24,7 +24,7 @@
     const $app = KL.nav.mount();
     $app.innerHTML = `${KL.ui.backButton(p.back ? 'Map' : p.title)}
   <div class="prog"><i style="width:${(i + 1) / words.length * 100}%"></i></div>
-  <div class="hint-row">${KL.ui.hintButton()}</div>
+  <div class="hint-row">${KL.ui.hintButton()}${KL.ui.speedPicker()}</div>
   <div class="fc echo-card">
     <div class="em">${KL.ui.picture(w)}</div>
     <div class="de">${esc(w.de)}</div>
@@ -39,6 +39,7 @@
   </div>`;
     document.getElementById('b').onclick = () => (p.back ? KL.nav.go(...p.back) : KL.nav.go('packMenu', L, p));
     KL.ui.bindHints();
+    KL.ui.bindSpeed(() => w.de);
     const speak = () => KL.core.speech.say(w.de);
     document.getElementById('hear').onclick = speak;
     document.getElementById('nx').onclick = () => { store.addEcho(); KL.nav.go('echo', L, p, i + 1); };

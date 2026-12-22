@@ -9,6 +9,7 @@
     KL.nav.mount().innerHTML = `${KL.ui.backButton(p.title)}
   <h1>${s.listen ? '🎧' : '📖'} ${esc(s.title)}</h1>
   <p class="sub">${s.listen ? 'Listen to the whole story, as often as you like. Then try the questions!' : 'Tap 🔊 to hear each line.'}</p>
+  ${KL.ui.speedPicker()}
   <div id="lines"${s.listen ? ' class="secret"' : ''}>${s.lines.map((l, i) => `<div class="line"><button class="speak" data-i="${i}" aria-label="Hear line ${i + 1}">🔊</button>
     <div class="tx"><span class="dots" aria-hidden="true">🎧 ···</span><span class="de">${esc(l[0])}</span><small class="hint-en">${esc(l[1])}</small></div></div>`).join('')}</div>
   <div class="row">
@@ -21,6 +22,7 @@
     document.querySelectorAll('#lines .speak').forEach((b) => { b.onclick = () => say(s.lines[+b.dataset.i][0]); });
     document.getElementById('hintslot').outerHTML = KL.ui.hintButton();
     KL.ui.bindHints();
+    KL.ui.bindSpeed(() => s.lines[0][0]);
     const show = document.getElementById('showtext');
     if (show) {
       const hint = document.getElementById('hintbtn');
