@@ -1,6 +1,6 @@
 /* Offline support: cache the whole game the first time it is opened, then serve it without internet.
    Bump CACHE when files change so devices fetch the new version. */
-const CACHE = 'korb-liga-v6';
+const CACHE = 'korb-liga-v7';
 const ASSETS = [
   './',
   'index.html',
@@ -19,14 +19,20 @@ const ASSETS = [
   'js/data/schema.js',
   'js/data/sounds.js',
   'js/data/songs.js',
+  'js/data/courses.js',
+  'js/data/videos.js',
   'js/data/shop.js',
   'js/data/level1.js',
   'js/data/level2.js',
   'js/data/level3.js',
   'js/data/level4.js',
   'js/data/level5.js',
+  'js/data/level6.js',
+  'js/data/level7.js',
+  'js/data/level8.js',
   'js/data/grammar.js',
   'js/data/grammar2.js',
+  'js/data/grammar3.js',
   'js/core/utils.js',
   'js/core/storage.js',
   'js/core/speech.js',
@@ -56,6 +62,7 @@ const ASSETS = [
   'js/screens/trophies.js',
   'js/screens/sounds.js',
   'js/screens/voice.js',
+  'js/screens/echo.js',
   'js/screens/songs.js',
   'js/screens/boss.js',
   'js/screens/shop.js',
@@ -73,6 +80,7 @@ const ASSETS = [
   'css/shop.css',
   'css/profile.css',
   'css/sports.css',
+  'css/echo.css',
   'css/mission.css',
   'css/practice.css',
   'css/grammar.css',
