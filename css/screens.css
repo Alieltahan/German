@@ -51,3 +51,8 @@
 .hint-en{display:none!important}
 #app.hints-on .hint-en{display:block!important}
 .hint-row{display:flex;justify-content:center;margin:6px 0}
+
+/* listening stories: the text stays hidden until he asks for it */
+.line .dots{display:none;color:#5a6483}
+.secret .line .dots{display:inline}
+.secret .line .de,#app .secret .hint-en{display:none!important}
