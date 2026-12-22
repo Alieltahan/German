@@ -271,18 +271,41 @@ const { chromium } = require('playwright');
   await page.reload();
   const gcheck = await page.evaluate(() => {
     const bad = [];
+    const seenItems = new Set();
     const ids = KL.data.grammar.map((g) => g.id);
     if (new Set(ids).size !== ids.length) bad.push('duplicate lesson ids');
     KL.data.grammar.forEach((g) => {
       if (!KL.data.levels.some((L) => L.n === g.level)) bad.push(g.id + ': unknown level');
       if (g.quiz.length < 2 || g.examples.length < 2) bad.push(g.id + ': too small');
-      g.quiz.forEach((q) => { if (q.length !== 4 || new Set(q.slice(1)).size !== 3) bad.push(g.id + ': quiz options ' + q[0]); });
+      const types = new Set();
+      g.quiz.forEach((q) => {
+        if (Array.isArray(q)) {
+          types.add('choice');
+          if (q.length !== 4 || new Set(q.slice(1)).size !== 3) bad.push(g.id + ': quiz options ' + q[0]);
+          const key = q[0] + '|' + q[1];
+          if (seenItems.has(key)) bad.push('repeated item ' + key);
+          seenItems.add(key);
+        } else if (q.type === 'order') {
+          types.add('order');
+          if (KL.core.textmatch.tokens(q.de).length < 3 || !q.en) bad.push(g.id + ': order item ' + q.de);
+          if (seenItems.has(q.de)) bad.push('repeated item ' + q.de);
+          seenItems.add(q.de);
+        } else if (q.type === 'type') {
+          types.add('type');
+          if (q.prompt.indexOf('___') < 0 || !q.answer || !q.en) bad.push(g.id + ': type item ' + q.prompt);
+          if (seenItems.has(q.prompt)) bad.push('repeated item ' + q.prompt);
+          seenItems.add(q.prompt);
+        } else bad.push(g.id + ': unknown item type');
+      });
+      if (g.quiz.length < 5 || types.size < 2) bad.push(g.id + ': needs at least 5 items and 2 exercise types');
       const L = KL.data.levels.find((x) => x.n === g.level);
       KL.screens.grammar(L, g); KL.screens.grammarQuiz(L, g);
     });
-    return { lessons: ids.length, bad };
+    const perLevel = KL.data.levels.map((L) => KL.data.grammar.filter((g) => g.level === L.n).length);
+    if (perLevel.some((n) => n < 3)) bad.push('every level needs at least 3 lessons: ' + perLevel);
+    return { lessons: ids.length, perLevel, bad };
   });
-  if (gcheck.bad.length || gcheck.lessons !== 9) errors.push('grammar data: ' + JSON.stringify(gcheck));
+  if (gcheck.bad.length || gcheck.lessons !== 22) errors.push('grammar data: ' + JSON.stringify(gcheck));
   /* every lesson has a table and a remember box; the gender lessons have three coloured columns */
   const lessonView = await page.evaluate(() => KL.data.grammar.map((g) => {
     const L = KL.data.levels.find((x) => x.n === g.level);
@@ -295,21 +318,50 @@ const { chromium } = require('playwright');
   console.log('grammar lessons readable', lessonView.map((v) => v.id + ':' + v.table).join(' '));
   await page.evaluate(() => { KL.core.store.toggleUnlockAll(); KL.nav.go('home'); });
   await page.click('.level[data-n="1"]');
-  await page.click('.pack.lesson');
-  await page.click('#quiz');
-  const sein = {
-    'Ich ___ sieben.': 'bin', 'Du ___ müde.': 'bist', 'Er ___ stark.': 'ist'
-  };
-  for (let i = 0; i < 3; i++) {
-    await page.waitForFunction((n) => document.querySelector('.scorebar span').textContent.includes('Frage ' + n), i + 1);
-    const prompt = (await page.textContent('.grammar-q')).trim();
-    await page.click(`.opt:text-is("${sein[prompt]}")`);
-    await page.waitForTimeout(300);
+  /* play whole practice rounds like a child: choose, build the sentence, type the word */
+  async function solveRound(id) {
+    await page.evaluate((lid) => { const g = KL.data.grammar.find((x) => x.id === lid); KL.nav.go('grammar', KL.data.levels.find((l) => l.n === g.level), g); }, id);
+    await page.click('#quiz');
+    const kinds = new Set();
+    const total = await page.evaluate((lid) => Math.min(6, KL.data.grammar.find((x) => x.id === lid).quiz.length), id);
+    for (let i = 0; i < total; i++) {
+      await page.waitForFunction((n) => document.querySelector('.scorebar span').textContent.includes('Frage ' + n + ' /'), i + 1, { timeout: 8000 });
+      const step = await page.evaluate((lid) => {
+        const g = KL.data.grammar.find((x) => x.id === lid);
+        const opts = [...document.querySelectorAll('.opt')].map((b) => b.textContent.trim());
+        if (opts.length) {
+          const prompt = document.querySelector('.grammar-q').textContent.trim();
+          const q = g.quiz.find((x) => Array.isArray(x) && x[0] === prompt && x.slice(1).every((o) => opts.includes(o)));
+          return { kind: 'choice', value: q[1] };
+        }
+        if (document.getElementById('answer')) {
+          const prompt = document.querySelector('.grammar-q').textContent.trim();
+          return { kind: 'type', value: g.quiz.find((x) => !Array.isArray(x) && x.prompt === prompt).answer };
+        }
+        const en = document.querySelector('.q .en').textContent;
+        return { kind: 'order', value: g.quiz.find((x) => x.type === 'order' && x.en === en).de };
+      }, id);
+      kinds.add(step.kind);
+      if (step.kind === 'choice') await page.click(`.opt:text-is("${step.value.replace(/"/g, '\\"')}")`);
+      else if (step.kind === 'type') { await page.fill('#answer', step.value); await page.click('#check'); }
+      else {
+        for (const tok of step.value.split(' ')) {
+          await page.evaluate((t) => { [...document.querySelectorAll('#bank .tile')].find((b) => b.textContent === t).click(); }, tok);
+        }
+        await page.click('#check');
+      }
+      await page.waitForTimeout(150);
+    }
+    await page.waitForSelector('.res', { timeout: 8000 });
+    return { kinds: [...kinds], stars: await page.evaluate((lid) => KL.core.store.stars('g_' + lid), id) };
   }
-  await page.waitForSelector('.res', { timeout: 6000 });
-  const gstars = await page.evaluate(() => KL.core.store.stars('g_sein'));
-  if (gstars !== 3) errors.push('grammar quiz should award 3 stars, got ' + gstars);
-  console.log('grammar ok', JSON.stringify(gcheck), 'stars', gstars);
+  const rounds = {};
+  for (const id of ['sein', 'fragen', 'trennbar', 'modal', 'adjektive']) rounds[id] = await solveRound(id);
+  const gstars = rounds.sein.stars;
+  const badRound = Object.keys(rounds).filter((k) => rounds[k].stars !== 3);
+  const mixed = Object.keys(rounds).filter((k) => rounds[k].kinds.length >= 2);
+  if (badRound.length || mixed.length < 3) errors.push('grammar rounds: ' + JSON.stringify(rounds));
+  console.log('grammar ok', JSON.stringify(gcheck), 'rounds', JSON.stringify(rounds));
 
   /* listening quiz: stub the voice, answer by the spoken word, check it is recorded */
   await page.evaluate(() => {
