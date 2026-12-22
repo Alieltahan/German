@@ -27,7 +27,31 @@
         S('Germany explained', 'Geography and culture of Germany.', 'Deutschland erklärt Kinder Geografie', 'Lernvideo')],
     8: [S('Langsam gesprochene Nachrichten', 'News read slowly by Deutsche Welle. Hard: listen for words he knows.', 'Langsam gesprochene Nachrichten', 'DW'),
         S('Easy German: opinions', 'People give their opinion and explain why.', 'Easy German Meinung Straßeninterview', 'Easy German'),
-        S('logo! news for kids', 'Keep up with real news in simple German.', 'logo Kindernachrichten aktuell', 'logo!')]
+        S('logo! news for kids', 'Keep up with real news in simple German.', 'logo Kindernachrichten aktuell', 'logo!')],
+    9: [S('Easy German: at home', 'People show their flat and name the things in it.', 'Easy German Wohnung Haushalt', 'Easy German'),
+        S('Cooking for kids', 'A recipe in German: watch and name the food.', 'Kochen für Kinder Rezept deutsch', 'Kochen'),
+        S('Pettersson und Findus', 'A story about an old man and his cat.', 'Pettersson und Findus deutsch', 'Pettersson und Findus')],
+    10: [S('At the station', 'Tickets, platforms and trains.', 'Deutsch lernen am Bahnhof Dialog A2', 'Deutsch lernen'),
+         S('Shopping dialogues', 'Slow conversations in shops.', 'Deutsch lernen Einkaufen Dialog A2', 'Deutsch lernen'),
+         S('Recycling explained', 'How rubbish is sorted in Germany.', 'Mülltrennung Kinder erklärt', 'Lernvideo')],
+    11: [S('Nicos Weg A2', 'A free film course by Deutsche Welle, made for A2.', 'Nicos Weg A2', 'DW Deutsch lernen'),
+         S('Feelings in German', 'Say how you feel.', 'Gefühle Kinder Deutsch lernen', 'Lernvideo'),
+         S('Audio stories', 'Listen first, then watch again.', 'Hörspiel Kinder deutsch', 'Hörspiel')],
+    12: [S('Jobs: a day at work', 'Children visit people at work.', 'Berufe für Kinder erklärt', 'Lernvideo'),
+         S('Deshalb and trotzdem', 'The two linking words with examples.', 'deshalb trotzdem Deutsch lernen A2', 'Deutsch lernen'),
+         S('Basketball training for kids', 'Follow the drills in German.', 'Basketball Training Kinder Übungen deutsch', 'Basketball')],
+    13: [S('Austria for kids', 'Our neighbour in the south.', 'Österreich Kinder erklärt', 'Lernvideo'),
+         S('Switzerland for kids', 'One country, four languages.', 'Schweiz Kinder erklärt', 'Lernvideo'),
+         S('Ordering in a café', 'What to say and how to pay.', 'Deutsch lernen im Café bestellen A2', 'Deutsch lernen')],
+    14: [S('Numbers to 100', 'Say them the German way round.', 'Zahlen bis 100 Deutsch lernen', 'Lernvideo'),
+         S('Telling the time', 'Viertel vor, Viertel nach.', 'Uhrzeit Viertel vor Viertel nach Deutsch lernen', 'Lernvideo'),
+         S('Station announcements', 'Real announcements: listen for the numbers.', 'Bahnhof Durchsage', 'Bahn')],
+    15: [S('Karneval in Köln', 'Costumes, music and sweets.', 'Karneval Köln Kinder erklärt', 'Lernvideo'),
+         S('KiKA shows', 'Pick any show on the German children\'s channel.', 'KiKA ganze Folge', 'KiKA'),
+         S('Family words', 'Who is who in the family?', 'Familie Verwandte Deutsch lernen A2', 'Deutsch lernen')],
+    16: [S('Fit in Deutsch 2', 'Practice listening for the Goethe A2 exam.', 'Fit in Deutsch 2 Hören', 'Goethe'),
+         S('Nicos Weg A2, more', 'Keep going with the film course.', 'Nicos Weg A2 Folge', 'DW Deutsch lernen'),
+         S('Easy German', 'Street interviews: how much does he understand now?', 'Easy German Straßeninterview', 'Easy German')]
   };
   KL.data.ytUrl = (q) => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
 })(window.KL);

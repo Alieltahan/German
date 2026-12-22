@@ -7,7 +7,7 @@
     const levels = KL.data.levels;
     const $app = KL.nav.mount();
     $app.innerHTML = `<h1>${KL.ui.jersey()}Willkommen, ${esc(store.profile().name || 'Spieler')}! 👋</h1>
-  <p class="sub">Level 1 teaches the basics in five stages. Level 2 goes deeper with articles to read. Win a star in every pack to unlock the next stage.</p>
+  <p class="sub">Level 1 teaches the basics in five stages. Level 2 goes deeper with articles to read and stories to listen to. Win a star in every pack to unlock the next stage.</p>
   <button class="mission" id="mission"><span class="ic">📅</span>
     <span><b>Daily mission</b><span class="d">${store.missionDoneToday() ? 'Done for today ✅' : 'A few new words and a review · ~10 min'}</span></span>
     <span class="tag">🔥 ${store.streak()}</span></button>
