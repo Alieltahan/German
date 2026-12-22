@@ -46,6 +46,8 @@ Each pack has up to four modes:
 
 **Offline and install**: when served over https (for example GitHub Pages) or localhost, a service worker (`sw.js`) caches the whole game so it works without internet, and `manifest.webmanifest` lets it be added to a home screen. When you change any file, bump `CACHE` in `sw.js` so devices fetch the new version; the smoke test checks that every file the game loads is in the cache list.
 
+**Buchstabensalat**: put scrambled letters in order to spell a word (single words of 3 to 10 letters; the article is shown). **My player**: name, jersey number and colour shown on the map. **Last 7 days** in the Parents' corner: answers per day, days practiced and accuracy.
+
 **Üben** (practice): type the German word (translate from a picture, or dictation: listen and type), with ä ö ü ß keys, a hint button and one "almost" retry. Short phrases are typed; whole sentences are built from word tiles. Answers are checked forgivingly: capitals, punctuation and a missing article do not matter, and `ae`/`oe`/`ue`/`ss` count as ä/ö/ü/ß.
 
 **Daily mission**: every day about 5 words, a few new ones and a few due for review (spaced review with boxes of 1, 3, 7, 14 and 30 days), then a short shooting quiz. A right answer moves a word up a box, a wrong answer sends it back to box 0. Finishing a mission keeps a day streak going.
