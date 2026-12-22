@@ -1,6 +1,6 @@
 # Korb-Liga: Basketball Deutsch 🏀
 
-A small, free German-learning game for children (made for a 7-year-old), with a basketball theme. 63 packs in two levels: Level 1 (stages 1 to 5, the basics) and Level 2 (stages 6 to 8, going deeper).
+A small, free German-learning game for children (made for a 7-year-old), with a basketball theme. 66 packs in two levels: Level 1 (stages 1 to 5, the basics) and Level 2 (stages 6 to 8, going deeper).
 It is plain HTML, CSS and JavaScript. No installs, no server, no account.
 
 ## What is inside
@@ -12,9 +12,9 @@ It is plain HTML, CSS and JavaScript. No installs, no server, no account.
 | 3 | Liga (League) | Weekdays, months, seasons, daily routine, question words, clothes, shopping, hobbies |
 | 4 | Profi (Pro) | Past tense basics, basketball words, directions, opinions, weather, jobs, restaurant, telling time, a short story |
 | 5 | Nationalmannschaft (National Team) | Connecting words, plans, talking about yourself, travel, writing a card, phone calls, two short stories |
-| 6 | Jugendliga (Youth League) | School subjects, at the bakery, my day, two articles (school, basketball in Germany) |
-| 7 | Bundesliga (Pro League) | In the city, at the doctor, making plans, two articles (Germany, festivals) |
-| 8 | Champions League | Opinions, healthy living, describing people, an article on health and a longer story |
+| 6 | Jugendliga (Youth League) | School subjects, at the bakery, my day, birthdays, two articles (school, basketball in Germany) |
+| 7 | Bundesliga (Pro League) | In the city, at the doctor, making plans, phones and messages, two articles (Germany, festivals) |
+| 8 | Champions League | Opinions, healthy living, describing people, holidays, an article on health and a longer story |
 
 Each pack has up to four modes:
 
@@ -25,11 +25,13 @@ Each pack has up to four modes:
 
 **Grammatik** (grammar): short lessons, each with a plain explanation, a colour-coded table (blue der, red die, green das), a Remember box and a Watch out note, at the bottom of the level pages (sein, haben, der/die/das, mein/meine, plural, verb in second place, ich möchte, past tense, weil). Each has a kid-friendly explanation with spoken examples and a short shooting quiz that earns stars.
 
+**Where Level 2 comes from**: topics and grammar were chosen from the Goethe-Institut's public A2 exam description for young people (*Fit in Deutsch 2*, topic, word and grammar lists). All sentences and articles are original. It is a first part of A2, not a full exam course, and not connected to the Goethe-Institut.
+
 **Repeat after me** (Nachsprechen): listen to a word (normal or slow), say it, record yourself for 4 seconds and compare. Recordings are never uploaded or saved. Without a microphone the child simply says the word out loud. On the map (8 mixed words) and in every pack.
 
 **YouTube practice / Songs**: every stage page links to three YouTube searches that match its topic. They are searches, not fixed videos, so a grown-up should pick the video. The list is in `js/data/videos.js`.
 
-**More grammar practice**: 26 lessons across all eight stages. A practice round picks 6 random items from a lesson, mixing four kinds of exercise so it never feels repetitive: choose the word, build the sentence from tiles, type the missing word, and spot the wrong sentence. The extra exercises and new lessons live in `js/data/grammar2.js` and, for Level 2, `js/data/grammar3.js`.
+**More grammar practice**: 29 lessons across all eight stages. A practice round picks 6 random items from a lesson, mixing four kinds of exercise so it never feels repetitive: choose the word, build the sentence from tiles, type the missing word, and spot the wrong sentence. The extra exercises and new lessons live in `js/data/grammar2.js` and, for Level 2, `js/data/grammar3.js`.
 
 **Hören** (listening): hear a German word or sentence and pick the English meaning; results feed the spaced review. In stories, **Read all** reads every line aloud and highlights the current one (tap again to stop).
 
