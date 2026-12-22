@@ -24,7 +24,7 @@
   }
 
   KL.screens.grammar = function (L, g) {
-    KL.nav.mount().innerHTML = `${KL.ui.backButton('Level ' + L.n)}
+    KL.nav.mount().innerHTML = `${KL.ui.backButton('Stage ' + L.n)}
   <h1>${g.emoji} ${esc(g.title)}</h1>
   <div class="lesson-intro">${esc(g.intro)}</div>
   ${g.table ? tableHtml(g.table) : ''}

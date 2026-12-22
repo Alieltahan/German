@@ -35,12 +35,12 @@
   KL.screens.boss = function (L) {
     const qs = build(L);
     const total = qs.length;
-    const stand = { id: 'boss' + L.n, title: 'Boss: ' + L.name, boss: true, doneLabel: 'Level ' + L.n, doneTo: ['levelMenu', L] };
+    const stand = { id: 'boss' + L.n, title: 'Boss: ' + L.name, boss: true, doneLabel: 'Stage ' + L.n, doneTo: ['levelMenu', L] };
     let idx = 0;
     let score = 0;
     function ask() {
       const q = qs[idx];
-      KL.nav.mount().innerHTML = `${KL.ui.backButton('Level ' + L.n)}
+      KL.nav.mount().innerHTML = `${KL.ui.backButton('Stage ' + L.n)}
     ${KL.ui.scoreBar(`👑 Boss ${idx + 1} / ${total}`, `🏀 ${score}`)}
     ${KL.ui.courtHtml()}
     <div class="q">${q.ask}</div>

@@ -17,9 +17,9 @@
         <span class="dots">${[0, 1, 2].map((i) => circle(i < n)).join('')}</span></div>`;
       }).join('');
       return `<section class="level-box">
-      <h2>${L.emoji} Level ${L.n}: ${esc(L.name)} <small>${esc(L.en)}</small></h2>
+      <h2>${L.emoji} Stage ${L.n}: ${esc(L.name)} <small>${esc(L.en)}</small></h2>
       <div class="level-body"><div class="packs">${rows}</div>
-        <div class="badge-box" aria-label="Badge box for level ${L.n}"><span>Level ${L.n}</span><b>🎽</b><small>badge</small></div>
+        <div class="badge-box" aria-label="Badge box for level ${L.n}"><span>Stage ${L.n}</span><b>🎽</b><small>badge</small></div>
       </div></section>`;
     }).join('');
   }

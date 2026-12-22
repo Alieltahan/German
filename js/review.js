@@ -11,7 +11,7 @@
 
   let html = '';
   KL.data.levels.forEach((L) => {
-    html += `<h2>${L.emoji} Level ${L.n}: ${esc(L.name)}</h2>`;
+    html += `<h2>${L.emoji} Stage ${L.n}: ${esc(L.name)}</h2>`;
     L.packs.forEach((p) => {
       const sec = `L${L.n} ${p.title}`;
       html += `<h3>${p.emoji} ${esc(p.title)}</h3>`;

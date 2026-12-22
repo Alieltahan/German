@@ -20,7 +20,7 @@
     <div class="stat"><b>🔥 ${s.streak}</b><span>day streak (best ${s.bestStreak})</span></div>
     <div class="stat"><b>${s.dueNow}</b><span>words due for review</span></div>
   </div>
-  ${s.lastDay ? `<p class="sub">Last practice: ${esc(s.lastDay)}</p>` : '<p class="sub">No practice yet. Start with Level 1!</p>'}
+  ${s.lastDay ? `<p class="sub">Last practice: ${esc(s.lastDay)}</p>` : '<p class="sub">No practice yet. Start with Stage 1!</p>'}
 
   <h2>Last 7 days</h2>
   ${(() => {
@@ -33,8 +33,8 @@
     <p class="sub">${act} of 7 days practiced · ${n} answers · ${n ? Math.round(ok / n * 100) + '% right' : 'no answers yet'}</p>`;
   })()}
 
-  <h2>Levels</h2>
-  ${s.levels.map((l) => `<div class="lv"><div class="lvtop"><span>${l.L.emoji} Level ${l.L.n}: ${esc(l.L.name)}</span>
+  <h2>Stages</h2>
+  ${s.levels.map((l) => `<div class="lv"><div class="lvtop"><span>${l.L.emoji} Stage ${l.L.n}: ${esc(l.L.name)}</span>
     <span>${l.stars} / ${l.maxStars} ⭐</span></div>
     <div class="prog"><i style="width:${l.stars / l.maxStars * 100}%"></i></div></div>`).join('')}
 

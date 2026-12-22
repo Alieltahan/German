@@ -38,7 +38,7 @@
   <p class="sub"><b>${met}</b> of ${all.length} words collected · <b>${mastered}</b> mastered. Practise a word to collect it.</p>
   <div class="album-key">${[UNSEEN, ...STATUS].map((s) => `<span class="st ${s.k}">${s.icon} ${s.label}</span>`).join('')}</div>
   <div id="detail" class="album-detail" role="status"></div>
-  ${groups.map((g) => `<h2 class="section-title">${g.L.emoji} Level ${g.L.n}: ${esc(g.L.name)}</h2>
+  ${groups.map((g) => `<h2 class="section-title">${g.L.emoji} Stage ${g.L.n}: ${esc(g.L.name)}</h2>
   <div class="album-grid">${g.words.map((w) => {
     const s = statusOf(srs[w.de]);
     return `<button class="card-w ${s.k}" data-de="${esc(w.de)}" aria-label="${esc(s.k === 'unseen' ? 'Not met yet' : w.de + ', ' + s.label)}">
