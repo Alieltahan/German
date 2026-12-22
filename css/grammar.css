@@ -16,3 +16,5 @@
 .lesson-rule{background:#fff3cd}
 .lesson-trap{background:#ffe3e3}
 .lesson-rule p,.lesson-trap p{margin:4px 0 0}
+.lesson-table:has(th:nth-child(5)){font-size:14.5px}
+.lesson-table:has(th:nth-child(5)) th,.lesson-table:has(th:nth-child(5)) td{padding:8px 6px;font-size:14.5px}

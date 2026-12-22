@@ -1,6 +1,6 @@
 /* Offline support: cache the whole game the first time it is opened, then serve it without internet.
    Bump CACHE when files change so devices fetch the new version. */
-const CACHE = 'korb-liga-v11';
+const CACHE = 'korb-liga-v12';
 /* the recorded voice has its own cache, so game updates don't download it again. Bump it when audio/ changes. */
 const AUDIO = 'korb-liga-audio-v1';
 const ASSETS = [
@@ -32,10 +32,20 @@ const ASSETS = [
   'js/data/level6.js',
   'js/data/level7.js',
   'js/data/level8.js',
+  'js/data/level9.js',
+  'js/data/level10.js',
+  'js/data/level11.js',
+  'js/data/level12.js',
+  'js/data/level13.js',
+  'js/data/level14.js',
+  'js/data/level15.js',
+  'js/data/level16.js',
   'js/data/words2.js',
   'js/data/grammar.js',
   'js/data/grammar2.js',
   'js/data/grammar3.js',
+  'js/data/grammar4.js',
+  'js/data/grammar5.js',
   'js/core/utils.js',
   'js/core/storage.js',
   'js/data/voice-index.js',

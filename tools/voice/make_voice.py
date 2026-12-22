@@ -10,7 +10,7 @@ Takes are kept in WORK_DIR, so a second run only records new phrases. sounds.jso
 the voice would otherwise say wrong. Every phrase is checked with speech recognition; unclear ones get up to three more
 takes and the clearest is kept. The words that stay unclear are listed in WORK_DIR/report.json.
 """
-import base64, difflib, glob, hashlib, json, multiprocessing as mp, os, re, subprocess, sys
+import base64, difflib, glob, hashlib, json, multiprocessing as mp, os, re, subprocess, sys, unicodedata
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -22,7 +22,10 @@ voice = ears = None
 
 
 def spoken(text):
-    text = re.sub(r"[A-Za-zÄÖÜäöüß-]+", lambda m: '[[%s]]' % SOUNDS[m[0].lower()] if m[0].lower() in SOUNDS else m[0], text)
+    def fix(m):
+        sound = SOUNDS.get(m[0]) or SOUNDS.get(m[0].lower())
+        return '[[%s]]' % unicodedata.normalize('NFD', sound) if sound else m[0]
+    text = re.sub(r"[A-Za-zÄÖÜäöüßé-]+", fix, text)
     return text if re.search(r'[.!?]$', text) else text.rstrip(',') + '.'
 
 

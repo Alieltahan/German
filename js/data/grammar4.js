@@ -1,0 +1,110 @@
+/* Grammar for stages 9-12: the rest of the A2 topics that suit a child. Item formats are described in grammar2.js. */
+(function (KL) {
+  const O = (de, en) => ({ type: 'order', de, en });
+  const T = (prompt, answer, en) => ({ type: 'type', prompt, answer, en });
+  const M = (t) => ({ t, c: 'm' });
+  const F = (t) => ({ t, c: 'f' });
+  const N = (t) => ({ t, c: 'n' });
+
+  KL.data.grammar.push(
+    { id: 'wechsel', level: 9, emoji: '🪑', title: 'auf den Tisch or auf dem Tisch?',
+      intro: 'Words like "auf" (on), "in" (in), "unter" (under) and "neben" (next to) have two jobs. They can say WHERE something is, or WHERE it is moving TO. The little word "the" changes with the job.',
+      table: { head: ['Question', M('der Tisch'), F('die Lampe'), N('das Bett')], rows: [['Wo? (it stays there)', 'auf dem Tisch', 'unter der Lampe', 'neben dem Bett'], ['Wohin? (it moves there)', 'auf den Tisch', 'unter die Lampe', 'neben das Bett']] },
+      rule: 'It moves there → den / die / das. It is already there → dem / der / dem.',
+      trap: 'Verbs come in pairs. "legen" (to put) moves something: Ich lege das Buch auf den Tisch. "liegen" (to lie) stays: Das Buch liegt auf dem Tisch.',
+      examples: [['Das Buch liegt auf dem Tisch.', 'The book is lying on the table.'], ['Ich lege das Buch auf den Tisch.', 'I put the book on the table.'], ['Die Katze schläft unter dem Bett.', 'The cat sleeps under the bed.'], ['Der Ball rollt unter das Bett.', 'The ball rolls under the bed.']],
+      quiz: [['Das Buch liegt auf ___ Tisch.', 'dem', 'den', 'das'], ['Ich lege das Buch auf ___ Tisch.', 'den', 'dem', 'der'], ['Die Katze schläft unter ___ Bett.', 'dem', 'das', 'den'], ['Der Ball rollt unter ___ Bett.', 'das', 'dem', 'der'],
+        T('Die Lampe steht neben ___ Schrank. (it stays there)', 'dem', 'The lamp is next to the cupboard.'), O('Ich lege den Ball auf den Tisch.', 'I put the ball on the table.'), O('Der Ball liegt auf dem Tisch.', 'The ball is on the table.'),
+        ['Which sentence is WRONG?', 'Das Buch liegt auf den Tisch.', 'Das Buch liegt auf dem Tisch.', 'Ich lege das Buch auf den Tisch.']] },
+
+    { id: 'konnte', level: 9, emoji: '🕰️', title: 'konnte, musste, wollte, durfte',
+      intro: 'You know kann, muss, will and darf. To talk about yesterday, they get a "te" ending and lose their dots. The second verb still goes to the end.',
+      table: { head: ['Who', 'could', 'had to', 'wanted to', 'was allowed to'], rows: [['ich', 'konnte', 'musste', 'wollte', 'durfte'], ['du', 'konntest', 'musstest', 'wolltest', 'durftest'], ['er / sie / es', 'konnte', 'musste', 'wollte', 'durfte'], ['wir', 'konnten', 'mussten', 'wollten', 'durften'], ['ihr', 'konntet', 'musstet', 'wolltet', 'durftet'], ['sie / Sie', 'konnten', 'mussten', 'wollten', 'durften']] },
+      rule: 'No dots in the past: können → konnte, müssen → musste, dürfen → durfte.',
+      trap: 'With dots it means something else: "Ich könnte" is "I could, maybe". "Ich konnte" is "I was able to".',
+      examples: [['Gestern konnte ich nicht spielen.', 'Yesterday I could not play.'], ['Ich musste Hausaufgaben machen.', 'I had to do homework.'], ['Wir wollten ins Kino gehen.', 'We wanted to go to the cinema.'], ['Sie durfte lange aufbleiben.', 'She was allowed to stay up late.']],
+      quiz: [['Gestern ___ ich nicht spielen. (could)', 'konnte', 'kann', 'können'], ['Wir ___ ins Kino gehen. (wanted to)', 'wollten', 'wollte', 'wollen'], ['Du ___ dein Zimmer aufräumen. (had to)', 'musstest', 'musste', 'musst'], ['Sie ___ lange aufbleiben. (was allowed to)', 'durfte', 'darf', 'durften'],
+        T('Ich ___ gestern früh aufstehen. (müssen)', 'musste', 'I had to get up early yesterday.'), T('Er ___ schon mit fünf schwimmen. (können)', 'konnte', 'He could already swim at five.'), O('Wir wollten draußen spielen.', 'We wanted to play outside.'),
+        ['Which sentence is WRONG?', 'Gestern kann ich nicht kommen.', 'Gestern konnte ich nicht kommen.', 'Heute kann ich nicht kommen.']] },
+
+    { id: 'annas', level: 9, emoji: '🏷️', title: 'Annas Ball: whose is it?',
+      intro: 'To say that something belongs to a person, put an "s" on the name, like in English. For other people and things, use "von" (of).',
+      table: { head: ['English', 'German'], rows: [["Anna's ball", 'Annas Ball'], ["Tom's house", 'Toms Haus'], ["my dad's car", 'das Auto von meinem Papa'], ["my sister's room", 'das Zimmer von meiner Schwester']] },
+      rule: 'Name + s, without an apostrophe: Annas Ball. After "von" use dem / der, meinem / meiner.',
+      trap: 'If the name already ends in s, x or z, add only an apostrophe: Max’ Ball. It sounds just like "Max". Many people say "der Ball von Max" instead.',
+      examples: [['Das ist Annas Ball.', "That is Anna's ball."], ['Toms Haus ist groß.', "Tom's house is big."], ['Das ist das Auto von meinem Papa.', "That is my dad's car."], ['Das ist der Ball von Max.', "That is Max's ball."]],
+      quiz: [['Das ist ___ Ball. (belongs to Anna)', 'Annas', "Anna's", 'Anna'], ['Das ist das Auto von ___ Papa.', 'meinem', 'meinen', 'mein'], ['Das ist das Zimmer von ___ Schwester.', 'meiner', 'meine', 'meinem'],
+        T('___ Haus ist groß. (belongs to Tom)', 'Toms', "Tom's house is big."), T('Das ist der Ball ___ Max. (of)', 'von', "That is Max's ball."), O('Das ist das Auto von meinem Papa.', "That is my dad's car."), O('Mias Hund ist klein.', "Mia's dog is small."),
+        ['Which sentence is WRONG?', 'Das ist der Hund von mein Bruder.', 'Das ist der Hund von meinem Bruder.', 'Das ist Toms Hund.']] },
+
+    { id: 'dieser', level: 10, emoji: '👉', title: 'welcher? dieser! jeder!',
+      intro: 'Three handy words end just like der, die, das: "welcher" (which), "dieser" (this) and "jeder" (every).',
+      table: { head: ['', M('der Ball'), F('die Tasche'), N('das Buch')], rows: [['which?', 'welcher Ball', 'welche Tasche', 'welches Buch'], ['this', 'dieser Ball', 'diese Tasche', 'dieses Buch'], ['every', 'jeder Ball', 'jede Tasche', 'jedes Buch']] },
+      rule: 'der → -er, die → -e, das → -es. The last letter of der, die, das tells you the ending.',
+      trap: 'When the der word is the target, it ends in -en, just like "den": Ich nehme diesen Ball. Jeden Tag.',
+      examples: [['Welcher Ball ist das?', 'Which ball is that?'], ['Dieses Buch ist spannend.', 'This book is exciting.'], ['Jedes Kind bekommt ein Eis.', 'Every child gets an ice cream.'], ['Ich nehme diesen Ball.', 'I will take this ball.']],
+      quiz: [['___ Buch ist spannend. (this)', 'Dieses', 'Diese', 'Dieser'], ['___ Tasche ist das? (which)', 'Welche', 'Welcher', 'Welches'], ['___ Kind bekommt ein Eis. (every)', 'Jedes', 'Jeder', 'Jede'], ['Ich nehme ___ Ball. (this)', 'diesen', 'dieser', 'dieses'],
+        T('___ Ball ist neu. (this)', 'Dieser', 'This ball is new.'), O('Welches Buch liest du?', 'Which book are you reading?'), O('Ich spiele jeden Tag.', 'I play every day.'),
+        ['Which sentence is WRONG?', 'Dieser Tasche ist schön.', 'Diese Tasche ist schön.', 'Dieses Haus ist schön.']] },
+
+    { id: 'datum', level: 10, emoji: '🗓️', title: 'First, second, third: dates',
+      intro: 'To put things in order or say a date, numbers get an ending. In writing, German just uses a full stop: der 3. Mai.',
+      table: { head: ['Number', 'The date is…', 'On the…'], rows: [['1.', 'der erste', 'am ersten'], ['2.', 'der zweite', 'am zweiten'], ['3.', 'der dritte', 'am dritten'], ['7.', 'der siebte', 'am siebten'], ['10.', 'der zehnte', 'am zehnten'], ['20.', 'der zwanzigste', 'am zwanzigsten']] },
+      rule: 'Up to 19 add -te, from 20 add -ste. After "am" there is an extra n: am zehnten Mai.',
+      trap: 'Three rebels to learn by heart: erste (first), dritte (third), siebte (seventh).',
+      examples: [['Heute ist der erste Mai.', 'Today is the first of May.'], ['Ich habe am dritten Juni Geburtstag.', 'My birthday is on the third of June.'], ['Das ist mein zweites Tor.', 'That is my second goal.'], ['Am zwanzigsten Juli beginnen die Ferien.', 'The holidays start on the twentieth of July.']],
+      quiz: [['Heute ist der ___ Mai. (1.)', 'erste', 'einste', 'ersten'], ['Ich habe am ___ Juni Geburtstag. (3.)', 'dritten', 'dreiten', 'dritte'], ['Heute ist der ___ Oktober. (20.)', 'zwanzigste', 'zwanzigte', 'zwanzigsten'],
+        T('Heute ist der ___ April. (2.)', 'zweite', 'Today is the second of April.'), T('Das Spiel ist am ___ März. (10.)', 'zehnten', 'The game is on the tenth of March.'), O('Ich habe am ersten Mai Geburtstag.', 'My birthday is on the first of May.'), O('Heute ist der siebte August.', 'Today is the seventh of August.'),
+        ['Which sentence is WRONG?', 'Heute ist der dreite Mai.', 'Heute ist der dritte Mai.', 'Heute ist der vierte Mai.']] },
+
+    { id: 'perfekt2', level: 10, emoji: '📸', title: 'Past tense stars: gesehen, getrunken',
+      intro: 'Many past words follow the rule ge…t: gespielt, gemacht. But the most useful verbs are rebels. They end in -en and often change their middle.',
+      table: { head: ['Verb', 'Past', 'Meaning'], rows: [['sehen', 'habe gesehen', 'saw'], ['trinken', 'habe getrunken', 'drank'], ['schreiben', 'habe geschrieben', 'wrote'], ['finden', 'habe gefunden', 'found'], ['schlafen', 'habe geschlafen', 'slept'], ['kommen', 'bin gekommen', 'came'], ['fahren', 'bin gefahren', 'went (by car, bus…)']] },
+      rule: 'Use "sein" when someone moves from A to B: Ich bin gefahren. Use "haben" for almost everything else.',
+      trap: 'Verbs that start with be-, ver- or er- take no "ge": Ich habe bezahlt. Ich habe verstanden. Ich habe erzählt.',
+      examples: [['Ich habe einen Film gesehen.', 'I saw a film.'], ['Er hat den Schlüssel gefunden.', 'He found the key.'], ['Wir sind nach Berlin gefahren.', 'We went to Berlin.'], ['Ich habe alles verstanden.', 'I understood everything.']],
+      quiz: [['Ich habe einen Film ___.', 'gesehen', 'geseht', 'sehen'], ['Wir ___ nach Berlin gefahren.', 'sind', 'haben', 'hat'], ['Sie hat Wasser ___.', 'getrunken', 'getrinkt', 'trinken'], ['Ich habe alles ___.', 'verstanden', 'geversteht', 'verstehen'],
+        T('Er hat den Schlüssel ___. (finden)', 'gefunden', 'He found the key.'), T('Ich habe einen Brief ___. (schreiben)', 'geschrieben', 'I wrote a letter.'), O('Ich habe gut geschlafen.', 'I slept well.'),
+        ['Which sentence is WRONG?', 'Ich habe nach Hause gekommen.', 'Ich bin nach Hause gekommen.', 'Ich habe gut gegessen.']] },
+
+    { id: 'ihm', level: 11, emoji: '🎁', title: 'ihm, ihr, ihnen: to him, to her, to them',
+      intro: 'You know mir and dir. When you give, show or tell something, the person who gets it has a special word: ihm (him), ihr (her), uns (us), ihnen (them).',
+      table: { head: ['Who?', 'To whom?', 'Example'], rows: [['ich', 'mir', 'Gib mir den Ball!'], ['du', 'dir', 'Ich helfe dir.'], ['er', 'ihm', 'Ich schenke ihm ein Buch.'], ['sie (she)', 'ihr', 'Ich zeige ihr das Bild.'], ['wir', 'uns', 'Er erzählt uns einen Witz.'], ['ihr', 'euch', 'Ich helfe euch.'], ['sie (they)', 'ihnen', 'Wir helfen ihnen.']] },
+      rule: 'Always use these words with helfen, gefallen, gehören, danken and gratulieren.',
+      trap: '"ihr" has three jobs: you all (Ihr spielt gut), her (ihr Ball) and to her (Ich helfe ihr). The sentence tells you which one it is.',
+      examples: [['Ich schenke ihm ein Buch.', 'I give him a book.'], ['Wir helfen ihr.', 'We help her.'], ['Der Ball gehört uns.', 'The ball belongs to us.'], ['Das Trikot gefällt ihm.', 'He likes the jersey.']],
+      quiz: [['Tom hat Geburtstag. Ich schenke ___ ein Buch.', 'ihm', 'ihn', 'er'], ['Mia ist müde. Wir helfen ___.', 'ihr', 'sie', 'ihm'], ['Wir haben gewonnen! Der Pokal gehört ___.', 'uns', 'wir', 'ihr'],
+        T('Die Kinder lernen. Der Lehrer hilft ___. (them)', 'ihnen', 'The children are learning. The teacher helps them.'), T('Papa sucht den Ball. Ich helfe ___. (him)', 'ihm', 'Dad is looking for the ball. I help him.'), O('Ich zeige ihr das Bild.', 'I show her the picture.'), O('Der Ball gehört uns.', 'The ball belongs to us.'),
+        ['Which sentence is WRONG?', 'Ich helfe ihn.', 'Ich helfe ihm.', 'Ich sehe ihn.']] },
+
+    { id: 'zeitw', level: 11, emoji: '⏱️', title: 'vor, nach, seit, bis, um, am, im',
+      intro: 'Time has its own little words. Pick the right one and everybody knows when to come!',
+      table: { head: ['Word', 'Use it for', 'Example'], rows: [['um', 'clock time', 'um drei Uhr'], ['am', 'days, parts of the day', 'am Montag, am Abend'], ['im', 'months, seasons', 'im Mai, im Winter'], ['vor', 'before, ago', 'vor dem Spiel, vor zwei Tagen'], ['nach', 'after', 'nach dem Spiel'], ['seit', 'since, for (still going on)', 'seit zwei Jahren'], ['bis', 'until', 'bis fünf Uhr']] },
+      rule: 'um + clock, am + day, im + month. Only the night is different: in der Nacht.',
+      trap: 'For "I have been playing for two years" German uses the present: Ich spiele seit zwei Jahren.',
+      examples: [['Das Spiel beginnt um drei Uhr.', 'The game starts at three o\'clock.'], ['Vor dem Spiel trinke ich Wasser.', 'Before the game I drink water.'], ['Ich spiele seit zwei Jahren Basketball.', 'I have been playing basketball for two years.'], ['Das Training dauert bis fünf Uhr.', 'Practice lasts until five o\'clock.']],
+      quiz: [['Das Spiel beginnt ___ drei Uhr.', 'um', 'am', 'im'], ['Ich habe ___ Montag Training.', 'am', 'im', 'um'], ['Ich spiele ___ zwei Jahren Basketball.', 'seit', 'vor', 'bis'], ['Oma kommt ___ Mai.', 'im', 'am', 'um'],
+        T('___ dem Essen wasche ich mir die Hände. (before)', 'Vor', 'Before eating I wash my hands.'), T('Das Training dauert ___ fünf Uhr. (until)', 'bis', 'Practice lasts until five o\'clock.'), O('Nach dem Spiel bin ich müde.', 'After the game I am tired.'),
+        ['Which sentence is WRONG?', 'Ich komme im Montag.', 'Ich komme am Montag.', 'Ich komme im Sommer.']] },
+
+    { id: 'trotz', level: 12, emoji: '☔', title: 'deshalb and trotzdem',
+      intro: '"deshalb" means "that is why". "trotzdem" means "even so". Both tell what happens next. After them, the verb comes straight away.',
+      table: { head: ['First', 'Link', 'Then'], rows: [['Es regnet.', 'Deshalb', 'spielen wir drinnen.'], ['Es regnet.', 'Trotzdem', 'spielen wir draußen.'], ['Ich bin müde.', 'Deshalb', 'gehe ich ins Bett.'], ['Ich bin müde.', 'Trotzdem', 'lese ich noch.']] },
+      rule: 'deshalb / trotzdem + verb + person: Deshalb gehe ich ins Bett.',
+      trap: 'Do not mix it up with "weil". weil sends the verb to the end: Ich gehe ins Bett, weil ich müde bin.',
+      examples: [['Es regnet. Deshalb spielen wir drinnen.', 'It is raining. That is why we play inside.'], ['Es regnet. Trotzdem spielen wir draußen.', 'It is raining. Even so, we play outside.'], ['Ich habe Durst, deshalb trinke ich Wasser.', 'I am thirsty, so I drink water.'], ['Er ist klein, trotzdem trifft er den Korb.', 'He is small, but he still hits the basket.']],
+      quiz: [['Es ist kalt. ___ ziehe ich eine Jacke an.', 'Deshalb', 'Trotzdem', 'Weil'], ['Es ist kalt. ___ esse ich ein Eis.', 'Trotzdem', 'Deshalb', 'Weil'], ['Ich habe Durst, deshalb ___ Wasser.', 'trinke ich', 'ich trinke', 'ich Wasser trinke'],
+        T('Er ist krank. ___ bleibt er im Bett. (that is why)', 'Deshalb', 'He is ill. That is why he stays in bed.'), T('Sie ist müde. ___ spielt sie weiter. (even so)', 'Trotzdem', 'She is tired. Even so, she keeps playing.'), O('Deshalb gehe ich ins Bett.', 'That is why I go to bed.'), O('Trotzdem spielen wir draußen.', 'Even so, we play outside.'),
+        ['Which sentence is WRONG?', 'Deshalb ich bleibe zu Hause.', 'Deshalb bleibe ich zu Hause.', 'Ich bleibe deshalb zu Hause.']] },
+
+    { id: 'hoeflich', level: 12, emoji: '🎩', title: 'Extra polite: könnte, würde, hätte',
+      intro: 'The two dots make a verb soft and polite. "Kannst du" is fine for friends. "Könnten Sie" is perfect for grown-ups you do not know.',
+      table: { head: ['Who', 'could', 'would like to', 'would like to have'], rows: [['ich', 'könnte', 'würde gern', 'hätte gern'], ['du', 'könntest', 'würdest gern', 'hättest gern'], ['er / sie / es', 'könnte', 'würde gern', 'hätte gern'], ['wir', 'könnten', 'würden gern', 'hätten gern'], ['ihr', 'könntet', 'würdet gern', 'hättet gern'], ['sie / Sie', 'könnten', 'würden gern', 'hätten gern']] },
+      rule: 'A thing: Ich hätte gern ein Eis. Something to do: Ich würde gern spielen. The second verb goes to the end.',
+      trap: 'Say "Sie" to grown-ups you do not know, and "du" to children, family and friends.',
+      examples: [['Könnten Sie mir bitte helfen?', 'Could you please help me? (to a grown-up)'], ['Ich hätte gern einen Kakao.', 'I would like a hot chocolate.'], ['Ich würde gern mitspielen.', 'I would like to join in.'], ['Könntest du mir den Ball geben?', 'Could you give me the ball?']],
+      quiz: [['___ Sie mir bitte helfen?', 'Könnten', 'Kannst', 'Könntest'], ['Ich ___ gern einen Kakao. (would like to have)', 'hätte', 'hatte', 'würde'], ['Ich ___ gern mitspielen. (would like to)', 'würde', 'hätte', 'werde'],
+        T('___ du mir den Ball geben? (could)', 'Könntest', 'Could you give me the ball?'), T('Wir ___ gern zwei Eis. (would like to have)', 'hätten', 'We would like two ice creams.'), O('Ich würde gern mitspielen.', 'I would like to join in.'), O('Könnten Sie das bitte wiederholen?', 'Could you repeat that, please?'),
+        ['Which sentence is WRONG?', 'Ich hätte gern spielen.', 'Ich würde gern spielen.', 'Ich hätte gern ein Eis.']] }
+  );
+})(window.KL);

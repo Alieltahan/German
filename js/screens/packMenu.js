@@ -7,7 +7,7 @@
     $app.innerHTML = `${KL.ui.backButton('Stage ' + L.n)}
   <h1>${p.emoji} ${esc(p.title)}</h1><p class="sub">${esc(p.sub)}</p>
   <div class="col">
-    ${p.story ? '<button class="btn alt" id="read">📖 Lesen: read the story</button>' : ''}
+    ${p.story ? `<button class="btn alt" id="read">${p.story.listen ? '🎧 Hörgeschichte: listen to the story' : '📖 Lesen: read the story'}</button>` : ''}
     <button class="btn alt" id="learn">🃏 Lernen: ${p.story ? 'practice the sentences' : 'learn the words'}</button>
     <button class="btn" id="play">🏀 Spiel: take your shots</button>
     <button class="btn" id="blitz">⏱️ Blitz: 30 seconds${KL.core.store.blitz(p.id) ? ' · best ' + KL.core.store.blitz(p.id) : ''}</button>
