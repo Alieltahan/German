@@ -156,7 +156,7 @@
    ['Achtung auf Gleis sieben!','Attention on platform seven!'],
    ['Der Zug nach München hat zwanzig Minuten Verspätung.','The train to Munich is twenty minutes late.'],
    ['Er fährt heute von Gleis neun ab.','Today it leaves from platform nine.'],
-   ['Die neue Abfahrt ist um sechzehn Uhr fünfzehn.','The new departure is at 16:15.'],
+   ['Er fährt um sechzehn Uhr fünfzehn ab.','It departs at 16:15.'],
    ['Im Zug gibt es heute leider kein Essen.','Unfortunately there is no food on the train today.'],
    ['Wir wünschen Ihnen eine gute Reise!','We wish you a pleasant journey!']],
    qs:[['Wohin fährt der Zug?','Nach München','Nach Hamburg','Nach Berlin'],
