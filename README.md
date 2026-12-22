@@ -1,17 +1,20 @@
 # Korb-Liga: Basketball Deutsch 🏀
 
-A small, free German-learning game for children (made for a 7-year-old), with a basketball theme. 48 packs in 5 levels.
+A small, free German-learning game for children (made for a 7-year-old), with a basketball theme. 63 packs in two levels: Level 1 (stages 1 to 5, the basics) and Level 2 (stages 6 to 8, going deeper).
 It is plain HTML, CSS and JavaScript. No installs, no server, no account.
 
 ## What is inside
 
-| Level | Stage | Topics |
+| Stage | Name | Topics |
 |---|---|---|
 | 1 | Straßenplatz (Street Court) | Greetings, how are you, name and age, numbers 1-100, commands, colors, body, feelings, classroom phrases, politeness |
 | 2 | Schulmannschaft (School Team) | Family, food, fruit and vegetables, school, home, rooms, animals, toys, "Ich mag / Ich habe" |
 | 3 | Liga (League) | Weekdays, months, seasons, daily routine, question words, clothes, shopping, hobbies |
 | 4 | Profi (Pro) | Past tense basics, basketball words, directions, opinions, weather, jobs, restaurant, telling time, a short story |
 | 5 | Nationalmannschaft (National Team) | Connecting words, plans, talking about yourself, travel, writing a card, phone calls, two short stories |
+| 6 | Jugendliga (Youth League) | School subjects, at the bakery, my day, two articles (school, basketball in Germany) |
+| 7 | Bundesliga (Pro League) | In the city, at the doctor, making plans, two articles (Germany, festivals) |
+| 8 | Champions League | Opinions, healthy living, describing people, an article on health and a longer story |
 
 Each pack has up to four modes:
 
@@ -22,7 +25,11 @@ Each pack has up to four modes:
 
 **Grammatik** (grammar): short lessons, each with a plain explanation, a colour-coded table (blue der, red die, green das), a Remember box and a Watch out note, at the bottom of the level pages (sein, haben, der/die/das, mein/meine, plural, verb in second place, ich möchte, past tense, weil). Each has a kid-friendly explanation with spoken examples and a short shooting quiz that earns stars.
 
-**More grammar practice**: 22 lessons across all five levels (3 to 7 per level). A practice round picks 6 random items from a lesson, mixing four kinds of exercise so it never feels repetitive: choose the word, build the sentence from tiles, type the missing word, and spot the wrong sentence. The extra exercises and new lessons live in `js/data/grammar2.js`.
+**Repeat after me** (Nachsprechen): listen to a word (normal or slow), say it, record yourself for 4 seconds and compare. Recordings are never uploaded or saved. Without a microphone the child simply says the word out loud. On the map (8 mixed words) and in every pack.
+
+**YouTube practice / Songs**: every stage page links to three YouTube searches that match its topic. They are searches, not fixed videos, so a grown-up should pick the video. The list is in `js/data/videos.js`.
+
+**More grammar practice**: 26 lessons across all eight stages. A practice round picks 6 random items from a lesson, mixing four kinds of exercise so it never feels repetitive: choose the word, build the sentence from tiles, type the missing word, and spot the wrong sentence. The extra exercises and new lessons live in `js/data/grammar2.js` and, for Level 2, `js/data/grammar3.js`.
 
 **Hören** (listening): hear a German word or sentence and pick the English meaning; results feed the spaced review. In stories, **Read all** reads every line aloud and highlights the current one (tap again to stop).
 
@@ -32,7 +39,7 @@ Each pack has up to four modes:
 
 **Blitz**: a 30-second timed round in each pack; the best score per pack is remembered.
 
-**Trophies**: 14 badges (one per level, stars, words met and mastered, practice days, mission streaks, Blitz) worked out from saved progress, with progress bars for the ones not yet earned.
+**Trophies**: 26 badges (one per stage, one per boss, stars, words met and mastered, practice days, mission streaks, Blitz) worked out from saved progress, with progress bars for the ones not yet earned.
 
 **Sound lab** (Aussprache): 17 German sounds (ä ö ü, both ch sounds, sch, st/sp, ei/ie/eu, z, w, v, s, ß, r, j) with a how-to and three words each to hear. A **slow voice** switch slows all spoken German; it is saved on the device.
 
@@ -54,7 +61,7 @@ Each pack has up to four modes:
 
 **Daily mission**: every day about 5 words, a few new ones and a few due for review (spaced review with boxes of 1, 3, 7, 14 and 30 days), then a short shooting quiz. A right answer moves a word up a box, a wrong answer sends it back to box 0. Finishing a mission keeps a day streak going.
 
-A level unlocks after the player wins at least one star in every pack of the level before it.
+A stage unlocks after the player wins at least one star in every pack of the stage before it.
 A "Parents" button on the map opens all levels so a child can move at their own pace.
 
 ## Parent guide
@@ -82,7 +89,7 @@ css/
   screens.css         level map, flashcards, court, conversation, story
 js/
   namespace.js        creates the single global object KL
-  data/               schema.js (helpers), level1.js ... level5.js (packs) and grammar.js (lessons)
+  data/               schema.js (helpers), courses.js (Level 1 and 2), level1.js ... level8.js (one file per stage), grammar*.js (lessons), videos.js
   core/               utils, storage (progress), speech (German voice), router, progress reports, textmatch (answer checking)
   components/         ui.js (stars, answer buttons, court animation, chat bubbles), typing.js, tiles.js
   screens/            home, levelMenu, packMenu, learn, game, talk, read, result
