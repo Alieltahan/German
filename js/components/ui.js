@@ -33,6 +33,26 @@
     };
   }
 
+  /* Voice speed: − 100% +. sample() gives the text that is spoken after a change, so the new speed is heard. */
+  const speedPicker = () => `<div class="speed" role="group" aria-label="Voice speed">
+    <button class="btn ghost small" id="slower" aria-label="Slower">−</button>
+    <span id="speedval" role="status"></span>
+    <button class="btn ghost small" id="faster" aria-label="Faster">+</button></div>`;
+  function bindSpeed(sample) {
+    const slower = document.getElementById('slower');
+    const faster = document.getElementById('faster');
+    const paint = () => {
+      const n = store.voiceSpeed();
+      document.getElementById('speedval').textContent = (n < 90 ? '🐢' : n > 100 ? '🐇' : '🗣️') + ' ' + n + '%';
+      slower.disabled = n <= 50;
+      faster.disabled = n >= 120;
+    };
+    const step = (d) => () => { store.setVoiceSpeed(store.voiceSpeed() + d); paint(); KL.core.speech.speedChanged(sample()); };
+    slower.onclick = step(-10);
+    faster.onclick = step(10);
+    paint();
+  }
+
   const bubble = (who, de, en, me) => `<div class="bub ${me ? 'me' : ''}"><span class="av">${who}</span>` +
     `<div class="t">${esc(de)}<small class="hint-en">${esc(en)}</small></div></div>`;
 
@@ -94,7 +114,7 @@
   }
 
   KL.ui = Object.assign(KL.ui, {
-    stars, updateTotal, picture, backButton, scoreBar, bubble, hintButton, bindHints, optionsHtml, bindOptions,
+    stars, updateTotal, picture, backButton, scoreBar, bubble, hintButton, bindHints, speedPicker, bindSpeed, optionsHtml, bindOptions,
     feedback, good, bad, courtHtml, shoot
   });
 })(window.KL);

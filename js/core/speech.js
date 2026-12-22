@@ -3,7 +3,9 @@
   const voice = KL.core.voice;
   let turn = 0; /* goes up with every new request, so a late clip never talks over a newer one */
 
-  const slow = () => !!(KL.core.store && KL.core.store.slowVoice());
+  let reading = null; /* the story being read aloud: { turn, wait } */
+
+  const rate = () => (KL.core.store ? KL.core.store.voiceSpeed() / 100 : 1);
 
   const hasGerman = () => {
     const vs = speechSynthesis.getVoices();
@@ -24,7 +26,7 @@
       if (!s) return;
       const u = new SpeechSynthesisUtterance(voice.speakable(text).replace(/[!?]/g, ''));
       u.lang = 'de-DE';
-      u.rate = slow() ? 0.55 : 0.8;
+      u.rate = 0.8 * rate();
       const v = hasGerman();
       if (v) u.voice = v;
       else if (s.getVoices().length) document.getElementById('note').classList.remove('hidden');
@@ -37,7 +39,7 @@
     voice.ready(text).then((play) => {
       if (mine !== turn) return null;
       if (onStart) onStart();
-      return play(slow(), onEnd);
+      return play(rate(), onEnd);
     }).catch((e) => {
       if (mine !== turn || (e && e.name === 'AbortError')) return;
       deviceSay(text, onEnd);
@@ -60,7 +62,7 @@
     let timer = null;
     function next() {
       if (stopped || mine !== turn) return;
-      if (i >= texts.length) { if (h.onDone) h.onDone(); return; }
+      if (i >= texts.length) { reading = null; if (h.onDone) h.onDone(); return; }
       const idx = i++;
       if (h.onLine) h.onLine(idx);
       let moved = false;
@@ -70,17 +72,24 @@
         clearTimeout(timer);
         setTimeout(next, 250);
       };
-      const wait = () => { clearTimeout(timer); timer = setTimeout(advance, Math.max(2500, texts[idx].length * 140)); };
+      const wait = () => { clearTimeout(timer); timer = setTimeout(advance, Math.max(2500, texts[idx].length * 140) / Math.min(1, rate())); };
+      reading = { turn: mine, wait };
       wait();
       speak(texts[idx], mine, wait, advance);
     }
     next();
     return function stop() {
       stopped = true;
+      reading = null;
       clearTimeout(timer);
       if (mine === turn) hush();
       if (h.onStop) h.onStop();
     };
+  }
+
+  /* After the speed was changed: a story goes on at the new speed, otherwise the sample is spoken. */
+  function speedChanged(sample) {
+    if (reading && reading.turn === turn) { voice.setRate(rate()); reading.wait(); } else if (sample) say(sample);
   }
 
   function init() {
@@ -96,5 +105,5 @@
     return { supported: true, total: vs.length, german: vs.filter((v) => v.lang && v.lang.toLowerCase().startsWith('de')).map((v) => v.name + ' (' + v.lang + ')') };
   }
 
-  KL.core.speech = { say, sayLines, init, voiceInfo };
+  KL.core.speech = { say, sayLines, speedChanged, init, voiceInfo };
 })(window.KL);

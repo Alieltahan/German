@@ -3,7 +3,6 @@
    which bundle holds which phrase. */
 (function (KL) {
   const SILENCE = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
-  const SLOW = 0.75;
   const clips = {};
   const loading = {};
   let where = null;
@@ -63,14 +62,21 @@
     if (!name) return Promise.reject(new Error('not recorded'));
     return load(name).then(() => {
       if (!clips[k]) throw new Error('missing clip');
-      return (slow, onEnd) => {
+      return (rate, onEnd) => {
         if (!player) player = new Audio();
         player.onended = onEnd || null;
         player.src = 'data:audio/mpeg;base64,' + clips[k];
-        player.defaultPlaybackRate = player.playbackRate = slow ? SLOW : 1;
+        setRate(rate);
         return player.play() || Promise.resolve();
       };
     });
+  }
+
+  /* 1 is the speed of the recording. The voice keeps its pitch, and a clip that is playing changes at once. */
+  function setRate(rate) {
+    if (!player) return;
+    player.preservesPitch = player.webkitPreservesPitch = true;
+    player.defaultPlaybackRate = player.playbackRate = rate;
   }
 
   function stop() {
@@ -79,5 +85,5 @@
     try { player.pause(); } catch (e) { /* ignore */ }
   }
 
-  KL.core.voice = { speakable, key, has, bundleOf, load, add, ready, stop, unlock };
+  KL.core.voice = { speakable, key, has, bundleOf, load, add, ready, setRate, stop, unlock };
 })(window.KL);

@@ -21,7 +21,13 @@ TAKES = [(1.14, .4, .4), (1.14, .2, .2), (1.2, .55, .5), (1.26, .3, .3)]  # leng
 voice = ears = None
 
 
+def ordinal(n):
+    return {1: 'ersten', 3: 'dritten', 7: 'siebten', 8: 'achten'}.get(n) or number(n) + ('ten' if n < 20 else 'sten')
+
+
 def spoken(text):
+    text = re.sub(r'\b(1[1-9])(\d\d)\b', lambda m: number(int(m[1])) + 'hundert' + (number(int(m[2])) if int(m[2]) else ''), text)  # years
+    text = re.sub(r'\b([Aa]m) (\d\d?)\. (?=[A-Z])', lambda m: m[1] + ' ' + ordinal(int(m[2])) + ' ', text)  # dates
     def fix(m):
         sound = SOUNDS.get(m[0]) or SOUNDS.get(m[0].lower())
         return '[[%s]]' % unicodedata.normalize('NFD', sound) if sound else m[0]
@@ -31,15 +37,23 @@ def spoken(text):
 
 def start():
     global voice, ears
+    import onnxruntime
     import sherpa_onnx
-    from piper import PiperVoice
+    from piper_tts import PiperVoice
+    options = onnxruntime.SessionOptions
+
+    def one_thread():  # four workers already use four cores
+        o = options()
+        o.intra_op_num_threads = 1
+        return o
+    onnxruntime.SessionOptions = one_thread
     voice = PiperVoice.load(VOICE, config_path=VOICE + '.json')
     f = lambda n: glob.glob(os.path.join(WHISPER, '*' + n))[0]
     ears = sherpa_onnx.OfflineRecognizer.from_whisper(encoder=f('encoder.int8.onnx'), decoder=f('decoder.int8.onnx'), tokens=f('tokens.txt'), language='de', num_threads=1)
 
 
 def record(text, take):
-    from piper import SynthesisConfig
+    from piper_tts import SynthesisConfig
     a, b, c = take
     parts = list(voice.synthesize(spoken(text), syn_config=SynthesisConfig(length_scale=a, noise_scale=b, noise_w_scale=c)))
     x = np.concatenate([p.audio_float_array for p in parts])

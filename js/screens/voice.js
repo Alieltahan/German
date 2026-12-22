@@ -1,7 +1,6 @@
 /* Voice check: does the recorded voice play, and is there a German voice on this device as a backup? */
 (function (KL) {
   const { esc } = KL.core.utils;
-  const store = KL.core.store;
   const TEST = 'Guten Tag! Ich heiße Max und ich spiele gern Basketball.';
 
   KL.screens.voice = function () {
@@ -12,10 +11,10 @@
   <div class="card-w-box" id="vstatus" role="status"></div>
   <div class="col">
     <button class="btn" id="vplay">▶️ Play a test sentence</button>
-    <button class="btn ghost small" id="vslow"></button>
+    ${KL.ui.speedPicker()}
     <button class="btn ghost small" id="vrefresh">🔄 Check again</button>
   </div>
-  <p class="sub">The recorded voice needs internet the first time each pack is used. If you hear nothing, check the volume and the silent switch. To add a German backup voice: on Android open Settings → System → Languages → Text-to-speech and add German; on iPhone or iPad open Settings → Accessibility → Spoken Content → Voices → German; on a computer try Chrome or Edge, which include German voices. The slow voice is good for copying new words.</p>`;
+  <p class="sub">The recorded voice needs internet the first time each pack is used. If you hear nothing, check the volume and the silent switch. To add a German backup voice: on Android open Settings → System → Languages → Text-to-speech and add German; on iPhone or iPad open Settings → Accessibility → Spoken Content → Voices → German; on a computer try Chrome or Edge, which include German voices. Use − and + to change the speed: 70% is good for copying new words, 100% is normal. It is saved for the whole game.</p>`;
     document.getElementById('b').onclick = () => KL.nav.go('parent');
     const box = document.getElementById('vstatus');
     function check() {
@@ -27,13 +26,10 @@
       else if (!v.german.length) box.innerHTML = 'Backup: no German voice found on this device' + (v.total ? ' (' + v.total + ' other voices). This only matters when a recording cannot load.' : ' yet. Press Check again in a moment.');
       else box.innerHTML = '✅ Backup voice on this device: <b>' + esc(v.german[0]) + '</b>' + (v.german.length > 1 ? ' and ' + (v.german.length - 1) + ' more.' : '.');
     }
-    const slow = document.getElementById('vslow');
-    const paint = () => { slow.textContent = store.slowVoice() ? '🐢 Slow voice: on' : '🐇 Slow voice: off'; };
-    paint();
+    KL.ui.bindSpeed(() => TEST);
     check();
     try { speechSynthesis.addEventListener('voiceschanged', check); } catch (e) { /* ignore */ }
     document.getElementById('vplay').onclick = () => KL.core.speech.say(TEST);
     document.getElementById('vrefresh').onclick = check;
-    slow.onclick = () => { store.setSlowVoice(!store.slowVoice()); paint(); };
   };
 })(window.KL);
