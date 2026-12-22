@@ -46,6 +46,36 @@
       quiz: [['Ich denke, ___ du recht hast.', 'dass', 'das', 'ob'], ['___ es regnet, bleibe ich zu Hause. (if)', 'Wenn', 'Dass', 'Ob'], ['Ich weiß nicht, ___ er kommt. (whether)', 'ob', 'dass', 'das'],
         ['Which sentence is right?', 'Ich weiß, dass du müde bist.', 'Ich weiß, dass du bist müde.', 'Ich weiß, dass bist du müde.'],
         T('Ich glaube, ___ er heute kommt. (that)', 'dass', 'I believe that he is coming today.'), O('Ich denke, dass das Spiel super ist.', 'I think that the game is great.'),
-        ['Which sentence is WRONG?', 'Wenn es regnet, ich bleibe zu Hause.', 'Wenn es regnet, bleibe ich zu Hause.', 'Ich bleibe zu Hause, wenn es regnet.']] }
+        ['Which sentence is WRONG?', 'Wenn es regnet, ich bleibe zu Hause.', 'Wenn es regnet, bleibe ich zu Hause.', 'Ich bleibe zu Hause, wenn es regnet.']] },
+
+    { id: 'dein', level: 6, emoji: '👕', title: 'dein, sein, ihr, unser',
+      intro: 'You know "mein" (my). The words for your, his, her and our work in exactly the same way: add -e when the thing is a die word.',
+      table: { head: [M('der word'), F('die word'), N('das word')], rows: [['your', 'dein Ball', 'deine Katze', 'dein Haus'], ['his', 'sein Ball', 'seine Katze', 'sein Haus'], ['her', 'ihr Ball', 'ihre Katze', 'ihr Haus'], ['our', 'unser Ball', 'unsere Katze', 'unser Haus']] },
+      rule: 'Two steps. First: who owns it? (his = sein, her = ihr). Then: is the thing a die word? If yes, add -e.',
+      trap: 'Look at the thing, not the owner, for the -e. Tim is a boy, but his cat is a die word: Das ist seine Katze.',
+      examples: [['Ist das dein Ball?', 'Is that your ball?'], ['Das ist sein Vater.', 'That is his father.'], ['Das ist ihre Mutter.', 'That is her mother.'], ['Unser Team ist super!', 'Our team is great!']],
+      quiz: [['Tim hat einen Hund. Das ist ___ Hund.', 'sein', 'seine', 'ihr'], ['Anna hat eine Katze. Das ist ___ Katze.', 'ihre', 'ihr', 'seine'], ['Wie heißt ___ Schwester? (your)', 'deine', 'dein', 'deiner'],
+        T('Das ist ___ Team. (our)', 'unser', 'That is our team.'), T('Ist das ___ Ball? (your)', 'dein', 'Is that your ball?'), O('Das ist unsere Schule.', 'That is our school.'),
+        ['Which sentence is WRONG?', 'Das ist sein Mutter.', 'Das ist seine Mutter.', 'Das ist ihr Vater.']] },
+
+    { id: 'pron', level: 7, emoji: '🫵', title: 'mich or mir? dich or dir?',
+      intro: 'English has one word: me. German has two. "mich" is for the target (you see me). "mir" is for the person who gets help, thanks or a present (you help me).',
+      table: { head: ['Who', 'Target (sehen, fragen)', 'Gets something (helfen, geben, danken)'], rows: [['ich', 'mich', 'mir'], ['du', 'dich', 'dir'], ['er', 'ihn', 'ihm'], ['sie (she)', 'sie', 'ihr'], ['wir', 'uns', 'uns'], ['sie (they)', 'sie', 'ihnen']] },
+      rule: 'Learn it with the verb: Ich sehe dich. Ich frage dich. But: Ich helfe dir. Ich danke dir. Ich gebe dir den Ball.',
+      trap: 'You already use "dir" every day: Wie geht es dir? That is why the answer can be: Mir geht es gut.',
+      examples: [['Ich sehe dich.', 'I see you.'], ['Kannst du mir helfen?', 'Can you help me?'], ['Ich danke dir.', 'I thank you.'], ['Ich frage ihn.', 'I ask him.']],
+      quiz: [['Kannst du ___ helfen? (me)', 'mir', 'mich', 'ich'], ['Ich sehe ___. (you)', 'dich', 'dir', 'du'], ['Wo ist Tim? Ich sehe ___ nicht.', 'ihn', 'ihm', 'er'], ['Ich danke ___. (you)', 'dir', 'dich', 'du'],
+        T('Der Trainer hilft ___. (us)', 'uns', 'The coach helps us.'), T('Wie geht es ___? (you)', 'dir', 'How are you?'), O('Ich gebe dir den Ball.', 'I give you the ball.'),
+        ['Which sentence is WRONG?', 'Ich helfe dich.', 'Ich helfe dir.', 'Ich frage dich.']] },
+
+    { id: 'indirekt', level: 8, emoji: '🕵️', title: 'Weißt du, wo …?',
+      intro: 'You can hide a question inside another one: "Do you know where the ball is?" In German the hidden part behaves like a "dass" part: its verb goes to the end.',
+      table: { head: ['Question', 'Hidden question'], rows: [['Wo ist der Ball?', 'Weißt du, wo der Ball ist?'], ['Wann kommt er?', 'Weißt du, wann er kommt?'], ['Wie heißt sie?', 'Weißt du, wie sie heißt?']] },
+      rule: 'Start with "Weißt du," or "Ich weiß nicht,". Then the question word, and the verb at the very end.',
+      trap: 'A normal question keeps the verb in second place: Wo ist der Ball? Only the hidden one sends it to the end.',
+      examples: [['Weißt du, wo der Ball ist?', 'Do you know where the ball is?'], ['Ich weiß nicht, wann er kommt.', 'I do not know when he is coming.'], ['Weißt du, wie sie heißt?', 'Do you know what she is called?']],
+      quiz: [['Which sentence is right?', 'Weißt du, wo der Ball ist?', 'Weißt du, wo ist der Ball?', 'Weißt du, der Ball wo ist?'], ['Ich weiß nicht, ___ Max wohnt. (where)', 'wo', 'wer', 'wann'], ['Weißt du, ___ das Spiel beginnt? (when)', 'wann', 'wo', 'wer'],
+        T('Weißt du, ___ er heißt? (how)', 'wie', 'Do you know what he is called?'), O('Weißt du, wo das Training ist?', 'Do you know where the practice is?'),
+        ['Which sentence is WRONG?', 'Weißt du, wann kommt er?', 'Weißt du, wann er kommt?', 'Wann kommt er?']] }
   );
 })(window.KL);
