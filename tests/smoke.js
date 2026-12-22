@@ -615,6 +615,33 @@ const { chromium } = require('playwright');
   if (sportsRes.length !== 7 || sportBad.length || new Set(sportsRes.map((r) => r.bg)).size < 6) errors.push('sports: ' + JSON.stringify(sportsRes));
   console.log('sports ok', sportsRes.map((r) => r.sport + ':' + r.cheer).join(' '));
 
+  /* the chosen ball replaces the basketball emoji on every screen, the logo and the sticker chart */
+  const skin = await page.evaluate(() => {
+    const s = KL.core.store;
+    for (let i = 0; i < 40; i++) s.award('sk' + i, 3);
+    s.buy('b_soccer', 8);
+    s.equip('ball', 'b_soccer');
+    KL.ui.applyTheme();
+    const L = KL.data.levels[0];
+    const out = {};
+    const texts = { packMenu: () => KL.nav.go('packMenu', L, L.packs[0]), game: () => KL.nav.go('game', L, L.packs[0]), home: () => KL.nav.go('home'), trophies: () => KL.nav.go('trophies'), grammar: () => KL.nav.go('grammar', KL.data.levels[1], KL.data.grammar.find((g) => g.level === 2)) };
+    Object.keys(texts).forEach((k) => { texts[k](); const t = document.getElementById('app').textContent; out[k] = { has: t.indexOf('🏀') >= 0, soccer: t.indexOf('⚽') >= 0 }; });
+    out.logo = document.getElementById('logoball').textContent;
+    KL.nav.go('shop');
+    out.shopKeeps = document.querySelector('[data-keep-ball]').textContent.indexOf('🏀') >= 0;
+    s.equip('ball', '');
+    KL.ui.applyTheme();
+    KL.nav.go('packMenu', L, L.packs[0]);
+    out.back = document.getElementById('app').textContent.indexOf('🏀') >= 0 && document.getElementById('logoball').textContent === '🏀';
+    return out;
+  });
+  const skinBad = ['packMenu', 'game'].filter((k) => skin[k].has || !skin[k].soccer);
+  if (skinBad.length || skin.logo !== '⚽' || !skin.shopKeeps || !skin.back || skin.home.has) errors.push('ball skin: ' + JSON.stringify(skin));
+  await page.goto('file://' + path.resolve(__dirname, '..', 'stickers.html'));
+  const passBall = await page.textContent('#passball');
+  console.log('ball everywhere ok', JSON.stringify({ logo: skin.logo, pass: passBall }));
+  await page.goto('file://' + path.resolve(__dirname, '..', 'index.html'));
+
   /* word album: unseen at first, a practised word is collected and shown in the detail panel */
   await page.evaluate(() => { window.localStorage.clear(); });
   await page.reload();
