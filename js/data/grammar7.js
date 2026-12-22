@@ -8,7 +8,7 @@
       intro: 'Sometimes it is not important WHO does it, only WHAT happens: The hall is being cleaned. German uses werden + the ge-word.',
       table: { head: ['Time', 'Form', 'Example'], rows: [['now', 'wird + ge-word', 'Das Haus wird gebaut.'], ['past', 'wurde + ge-word', 'Das Haus wurde gebaut.'], ['has been', 'ist … worden', 'Das Haus ist gebaut worden.'], ['must be', 'muss … werden', 'Das Haus muss gebaut werden.']] },
       rule: 'wird / werden (now), wurde / wurden (past), ge-word at the end.',
-      trap: 'If you want to say who does it, use "von": Der Korb wird von Mia geworfen.',
+      trap: 'If you want to say who does it, use "von": Der Ball wird von Mia geworfen.',
       examples: [['Hier wird Deutsch gesprochen.', 'German is spoken here.'], ['Die Halle wird jeden Tag geputzt.', 'The hall is cleaned every day.'], ['Das Tor wurde in der letzten Minute geschossen.', 'The goal was scored in the last minute.'], ['Die Hausaufgaben müssen gemacht werden.', 'The homework has to be done.']],
       quiz: [['Die Halle ___ gerade geputzt.', 'wird', 'ist', 'hat'], ['Das Spiel ___ gestern verschoben.', 'wurde', 'wird', 'hatte'], ['Der Müll muss getrennt ___.', 'werden', 'worden', 'sein'],
         T('In Österreich ___ Deutsch gesprochen. (now)', 'wird', 'German is spoken in Austria.'), T('Die Briefe ___ gestern geschrieben. (past)', 'wurden', 'The letters were written yesterday.'), O('Das Auto wird in der Werkstatt repariert.', 'The car is being repaired in the garage.'),
@@ -71,7 +71,7 @@
       trap: '"weder … noch" is already negative: no extra "nicht" or "kein".',
       examples: [['Wir spielen entweder am Samstag oder am Sonntag.', 'We are playing either on Saturday or on Sunday.'], ['Er mag weder Fisch noch Fleisch.', 'He likes neither fish nor meat.'], ['Sie spricht sowohl Deutsch als auch Englisch.', 'She speaks both German and English.'], ['Er ist zwar klein, aber sehr schnell.', 'He may be small, but he is very fast.']],
       quiz: [['Entweder du kommst jetzt, ___ ich gehe allein.', 'oder', 'noch', 'aber'], ['Ich habe weder Zeit ___ Lust.', 'noch', 'oder', 'und'], ['Sie ist nicht nur schnell, ___ auch stark.', 'sondern', 'aber', 'als'],
-        T('Er spricht ___ Deutsch als auch Türkisch.', 'sowohl', 'He speaks both German and Turkish.'), T('Das Trikot ist ___ teuer, aber schön.', 'zwar', 'The jersey is expensive, but beautiful.'), O('Ich mag weder Kaffee noch Tee.', 'I like neither coffee nor tea.'),
+        T('Er spricht ___ Deutsch als auch Türkisch.', 'sowohl', 'He speaks both German and Turkish.'), T('Das Trikot ist ___ teuer, aber schön. (it is true)', 'zwar', 'The jersey is expensive, but beautiful.'), O('Ich mag weder Kaffee noch Tee.', 'I like neither coffee nor tea.'),
         ['Which sentence is WRONG?', 'Ich habe weder keine Zeit noch Lust.', 'Ich habe weder Zeit noch Lust.', 'Ich habe keine Zeit und keine Lust.']] },
 
     { id: 'ndekl', level: 25, emoji: '🦁', title: 'den Löwen, dem Jungen',

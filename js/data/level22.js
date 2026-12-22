@@ -163,7 +163,7 @@ der Monitor | the monitor | 📺 | Many: die Monitore.
 die Tastatur | the keyboard | ⌨️ | Many: die Tastaturen.
 tippen | to type; to tap | 👆 | Sie tippt sehr schnell.
 die Datei | the file (on a computer) | 📁 | Many: die Dateien.
-speichern | to save (data) | 💾 | Speicher die Datei!
+speichern | to save (data) | 💾 | Speichere die Datei!
 löschen | to delete; to put out (fire) | 🗑️ | Die Feuerwehr löscht das Feuer.
 die Festplatte | the hard disk | 💽 | fest + die Platte
 das Laufwerk | the drive (computer) | 💿 | Many: die Laufwerke.

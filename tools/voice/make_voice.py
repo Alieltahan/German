@@ -37,15 +37,23 @@ def spoken(text):
 
 def start():
     global voice, ears
+    import onnxruntime
     import sherpa_onnx
-    from piper import PiperVoice
+    from piper_tts import PiperVoice
+    options = onnxruntime.SessionOptions
+
+    def one_thread():  # four workers already use four cores
+        o = options()
+        o.intra_op_num_threads = 1
+        return o
+    onnxruntime.SessionOptions = one_thread
     voice = PiperVoice.load(VOICE, config_path=VOICE + '.json')
     f = lambda n: glob.glob(os.path.join(WHISPER, '*' + n))[0]
     ears = sherpa_onnx.OfflineRecognizer.from_whisper(encoder=f('encoder.int8.onnx'), decoder=f('decoder.int8.onnx'), tokens=f('tokens.txt'), language='de', num_threads=1)
 
 
 def record(text, take):
-    from piper import SynthesisConfig
+    from piper_tts import SynthesisConfig
     a, b, c = take
     parts = list(voice.synthesize(spoken(text), syn_config=SynthesisConfig(length_scale=a, noise_scale=b, noise_w_scale=c)))
     x = np.concatenate([p.audio_float_array for p in parts])

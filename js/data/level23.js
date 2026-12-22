@@ -190,7 +190,7 @@ die Versammlung | the gathering, the meeting | 👥 | Many: die Versammlungen.
 der Besuch | the visit | 🚪 | Wir haben Besuch.
 besuchen | to visit | 🏡 | Ich besuche Oma.
 begleiten | to accompany | 🐕 | Ich begleite dich nach Hause.
-die Rede halten | to give a speech | 🎤 | Der Bürgermeister hält eine Rede.`,
+eine Rede halten | to give a speech | 🎤 | Der Bürgermeister hält eine Rede.`,
   D('Christmas Eve 🎄', [['👦', 'Welche Tradition habt ihr an Weihnachten?', 'What tradition do you have at Christmas?']], 'Wir dekorieren den Baum und singen zusammen.', 'We decorate the tree and sing together.', ['Wir gießen den Bürgermeister.', 'Die Rose fährt nach Köln.'])),
  { id: 'hoer23', title: 'Hören: Das letzte Viertel', sub: 'Listening story 19 · A tense game', emoji: '🏀',
   story: { title: 'Das letzte Viertel', listen: true, lines: [

@@ -70,7 +70,7 @@
       rule: 'wo + word or da + word. If it starts with a vowel, put an "r" between: wo-r-auf.',
       trap: 'Only for things! For people say: Auf wen wartest du? Auf ihn.',
       examples: [['Worauf wartest du?', 'What are you waiting for?'], ['Ich freue mich darauf.', 'I am looking forward to it.'], ['Worüber lacht ihr?', 'What are you laughing about?'], ['Womit spielst du?', 'What are you playing with?']],
-      quiz: [['___ wartest du? Auf den Bus.', 'Worauf', 'Auf was', 'Wofür'], ['___ denkst du? An die Ferien.', 'Woran', 'Worauf', 'Wovon'], ['___ wartest du? Auf Mia.', 'Auf wen', 'Worauf', 'Wen auf'],
+      quiz: [['___ wartest du? Auf den Bus.', 'Worauf', 'Woran', 'Wofür'], ['___ denkst du? An die Ferien.', 'Woran', 'Worauf', 'Wovon'], ['___ wartest du? Auf Mia.', 'Auf wen', 'Worauf', 'Wen auf'],
         T('Morgen ist das Finale. Ich freue mich ___!', 'darauf', 'Tomorrow is the final. I am looking forward to it!'), T('___ schreibst du? Mit einem Stift.', 'Womit', 'What are you writing with? With a pen.'), O('Worüber habt ihr gestern gesprochen?', 'What did you talk about yesterday?'),
         ['Which sentence is WRONG?', 'Das ist Tom. Ich warte darauf.', 'Das ist Tom. Ich warte auf ihn.', 'Der Bus kommt. Ich warte darauf.']] },
 
