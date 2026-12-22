@@ -10,7 +10,8 @@
       mastered: boxes.filter((b) => b >= 5).length,
       best: store.bestStreak(),
       days: store.practiceDays(),
-      blitz: store.blitzCount()
+      blitz: store.blitzCount(),
+      echo: store.echoCount()
     };
   }
 
@@ -19,13 +20,13 @@
     const s = stats();
     const out = [];
     KL.data.levels.forEach((L) => out.push({
-      id: 'lv' + L.n, emoji: L.emoji, title: 'Level ' + L.n + ': ' + L.name,
-      how: 'Win a star in every pack of level ' + L.n + '.',
+      id: 'lv' + L.n, emoji: L.emoji, title: 'Stage ' + L.n + ': ' + L.name,
+      how: 'Win a star in every pack of stage ' + L.n + '.',
       have: store.levelDone(L), need: L.packs.length
     }));
     KL.data.levels.forEach((L) => out.push({
-      id: 'boss' + L.n, emoji: '👑', title: 'Boss of level ' + L.n,
-      how: 'Win a star in the Boss round of level ' + L.n + '.',
+      id: 'boss' + L.n, emoji: '👑', title: 'Boss of stage ' + L.n,
+      how: 'Win a star in the Boss round of stage ' + L.n + '.',
       have: store.stars('boss' + L.n) >= 1 ? 1 : 0, need: 1
     }));
     out.push(
@@ -37,6 +38,7 @@
       { id: 'd5', emoji: '📆', title: 'Regular', how: 'Practise on 5 different days.', have: s.days, need: 5 },
       { id: 's3', emoji: '🔥', title: 'On fire', how: 'Finish the daily mission 3 days in a row.', have: s.best, need: 3 },
       { id: 's7', emoji: '☄️', title: 'Unstoppable', how: 'Finish the daily mission 7 days in a row.', have: s.best, need: 7 },
+      { id: 'ec', emoji: '🗣️', title: 'Echo champion', how: 'Repeat 20 words out loud in Repeat after me.', have: s.echo, need: 20 },
       { id: 'bz', emoji: '⏱️', title: 'Speedster', how: 'Play Blitz in 3 different packs.', have: s.blitz, need: 3 }
     );
     out.forEach((b) => { b.have = Math.min(b.have, b.need); b.earned = b.have >= b.need; });

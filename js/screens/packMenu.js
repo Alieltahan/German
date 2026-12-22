@@ -4,7 +4,7 @@
 
   KL.screens.packMenu = function (L, p) {
     const $app = KL.nav.mount();
-    $app.innerHTML = `${KL.ui.backButton('Level ' + L.n)}
+    $app.innerHTML = `${KL.ui.backButton('Stage ' + L.n)}
   <h1>${p.emoji} ${esc(p.title)}</h1><p class="sub">${esc(p.sub)}</p>
   <div class="col">
     ${p.story ? '<button class="btn alt" id="read">📖 Lesen: read the story</button>' : ''}
@@ -14,6 +14,7 @@
     <button class="btn" id="memory">🃏 Memory: match the pairs</button>
     <button class="btn" id="listen">👂 Hören: listen and understand</button>
     ${KL.core.scrambleCount(p) >= 3 ? '<button class="btn" id="scramble">🔤 Buchstabensalat: spell the word</button>' : ''}
+    <button class="btn" id="echo">🗣️ Nachsprechen: repeat after me</button>
     <button class="btn" id="practice">✍️ Üben: type and build sentences</button>
     ${p.dialogs ? '<button class="btn" id="talk">💬 Gespräch: finish the conversation</button>' : ''}
   </div>`;
@@ -25,6 +26,7 @@
     document.getElementById('listen').onclick = () => KL.nav.go('listen', L, p);
     const sc = document.getElementById('scramble');
     if (sc) sc.onclick = () => KL.nav.go('scramble', L, p);
+    document.getElementById('echo').onclick = () => KL.nav.go('echo', L, p, 0);
     document.getElementById('practice').onclick = () => KL.nav.go('practice', L, p);
     if (p.dialogs) document.getElementById('talk').onclick = () => KL.nav.go('talk', L, p);
     if (p.story) document.getElementById('read').onclick = () => KL.nav.go('readStory', L, p);

@@ -7,21 +7,22 @@
 
   const clean = (text) => text.replace(/[!?…„“]/g, '');
 
-  function utterance(text) {
+  function utterance(text, slow) {
     const u = new SpeechSynthesisUtterance(clean(text));
     u.lang = 'de-DE';
-    u.rate = KL.core.store && KL.core.store.slowVoice() ? 0.55 : 0.8;
+    u.rate = slow || (KL.core.store && KL.core.store.slowVoice()) ? 0.55 : 0.8;
     const v = hasGerman();
     if (v) u.voice = v;
     return u;
   }
 
-  function say(text) {
+  /* slow = true reads this one text slowly, whatever the slow-voice switch says */
+  function say(text, slow) {
     try {
       const s = window.speechSynthesis;
       if (!s) return;
       s.cancel();
-      s.speak(utterance(text));
+      s.speak(utterance(text, slow === true));
     } catch (e) { /* speech is optional */ }
   }
 

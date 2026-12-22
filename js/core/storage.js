@@ -126,6 +126,9 @@
       saved._bl = saved._bl || {};
       if (n > (saved._bl[id] || 0)) { saved._bl[id] = n; persist(); }
     },
+    /* words repeated out loud in Repeat after me */
+    echoCount: () => saved._e || 0,
+    addEcho() { saved._e = (saved._e || 0) + 1; store.touchDay(); persist(); },
     blitzCount: () => Object.keys(saved._bl || {}).length,
 
     /* settings: slow voice for the spoken German */
