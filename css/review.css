@@ -1,0 +1,4 @@
+.review-page h3{margin:18px 0 6px}
+table.rv td.fix{min-width:140px;background:#fffdf5}
+table.rv small{color:#6b6252}
+@media print{.review-page h3{break-after:avoid}table.rv tr{break-inside:avoid}table.rv td.fix{min-width:120px}}

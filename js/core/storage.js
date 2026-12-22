@@ -52,7 +52,37 @@
       const srs = (saved._s = saved._s || {});
       const box = ok ? Math.min((srs[de] ? srs[de].b : 0) + 1, INTERVALS.length - 1) : 0;
       srs[de] = { b: box, d: addDays(today(), INTERVALS[box]) };
+      /* answers per day, for the weekly report */
+      const rec = (saved._r = saved._r || {});
+      const day = (rec[today()] = rec[today()] || [0, 0]);
+      day[0]++;
+      if (ok) day[1]++;
+      const keys = Object.keys(rec).sort();
+      keys.slice(0, Math.max(0, keys.length - 60)).forEach((k) => { delete rec[k]; });
       store.touchDay();
+      persist();
+    },
+
+    /* the last n days, oldest first: [{ date, n: answers, ok: right }] */
+    dayStats(n) {
+      const rec = saved._r || {};
+      const out = [];
+      for (let i = n - 1; i >= 0; i--) {
+        const d = addDays(today(), -i);
+        out.push({ date: d, n: rec[d] ? rec[d][0] : 0, ok: rec[d] ? rec[d][1] : 0 });
+      }
+      return out;
+    },
+
+    /* player profile: name, jersey number and colour */
+    profile: () => Object.assign({ name: '', num: 7, color: '#f08a24' }, saved._p || {}),
+    setProfile(p) {
+      const cur = store.profile();
+      saved._p = {
+        name: String(p.name === undefined ? cur.name : p.name).slice(0, 14),
+        num: Math.max(0, Math.min(99, parseInt(p.num === undefined ? cur.num : p.num, 10) || 0)),
+        color: p.color || cur.color
+      };
       persist();
     },
 
@@ -89,6 +119,40 @@
       return st.last === t || st.last === addDays(t, -1) ? st.n : 0;
     },
     bestStreak: () => (saved._st ? saved._st.best : 0),
+
+    /* best number of right answers in a Blitz round, per pack */
+    blitz: (id) => (saved._bl && saved._bl[id]) || 0,
+    setBlitz(id, n) {
+      saved._bl = saved._bl || {};
+      if (n > (saved._bl[id] || 0)) { saved._bl[id] = n; persist(); }
+    },
+    /* words repeated out loud in Repeat after me */
+    echoCount: () => saved._e || 0,
+    addEcho() { saved._e = (saved._e || 0) + 1; store.touchDay(); persist(); },
+    blitzCount: () => Object.keys(saved._bl || {}).length,
+
+    /* settings: slow voice for the spoken German */
+    slowVoice: () => !!(saved._cfg && saved._cfg.slow),
+    setSlowVoice(on) { saved._cfg = Object.assign(saved._cfg || {}, { slow: !!on }); persist(); },
+
+    /* shop: every star ever won can be spent once; items are kept in saved._shop */
+    earnedStars: () => Object.keys(saved).filter((k) => k.charAt(0) !== '_' && typeof saved[k] === 'number').reduce((s, k) => s + saved[k], 0),
+    shop: () => saved._shop || { own: [], ball: '', court: '', spent: 0 },
+    balance: () => store.earnedStars() - store.shop().spent,
+    buy(id, cost) {
+      const sh = store.shop();
+      if (sh.own.indexOf(id) >= 0 || store.balance() < cost) return false;
+      saved._shop = Object.assign({}, sh, { own: sh.own.concat(id), spent: sh.spent + cost });
+      persist();
+      return true;
+    },
+    equip(kind, id) {
+      const sh = store.shop();
+      if (id && sh.own.indexOf(id) < 0) return false;
+      saved._shop = Object.assign({}, sh, { [kind]: id });
+      persist();
+      return true;
+    },
 
     resetAll() { saved = {}; persist(); }
   };

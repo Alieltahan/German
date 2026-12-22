@@ -1,0 +1,5 @@
+.shopgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.shopitem{background:#fff;border:3px solid #e3d5bd;border-radius:16px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--navy);text-align:center}
+.shopitem .e{font-size:34px}
+.shopitem.on{border-color:#1f8c58;background:#e5f7ec}
+.shopitem .btn[aria-disabled="true"]{opacity:.55}

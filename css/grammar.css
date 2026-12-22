@@ -1,0 +1,18 @@
+/* Grammar lessons */
+.lesson-intro{background:#fff;border-radius:18px;padding:14px 16px;font-size:18px;line-height:1.45;color:var(--navy);box-shadow:0 3px 0 #e6d9c3;margin-bottom:14px}
+.grammar-q{font-size:24px}
+.section-title{font-size:19px;color:var(--navy);margin:22px 0 8px}
+.lesson-table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 3px 0 #e6d9c3;margin-bottom:12px;font-size:16px;color:var(--navy)}
+.lesson-table th,.lesson-table td{padding:9px 10px;text-align:left;border-bottom:1px solid #f0e6d3;vertical-align:top}
+.lesson-table thead th{background:#fff1e3;font-size:15px}
+.lesson-table .rowlabel{background:#fff1e3;font-size:14px;width:1%;white-space:nowrap}
+.lesson-table .g-m{background:#dbe9ff}
+.lesson-table .g-f{background:#ffdede}
+.lesson-table .g-n{background:#dff5e3}
+.lesson-table thead .g-m{background:#b9d3ff}
+.lesson-table thead .g-f{background:#ffbcbc}
+.lesson-table thead .g-n{background:#b7e8c1}
+.lesson-rule,.lesson-trap{border-radius:14px;padding:10px 14px;margin-bottom:12px;color:var(--navy);font-size:16px;line-height:1.4}
+.lesson-rule{background:#fff3cd}
+.lesson-trap{background:#ffe3e3}
+.lesson-rule p,.lesson-trap p{margin:4px 0 0}

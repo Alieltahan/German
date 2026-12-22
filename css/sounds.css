@@ -1,0 +1,9 @@
+.sound{display:flex;gap:12px;background:#fff;border:3px solid #e3d5bd;border-radius:16px;padding:10px;margin:10px 0}
+.sound .sym{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:64px;color:var(--navy)}
+.sound .sym span{font-size:28px}
+.sound .sym b{font-size:22px}
+.sound p{margin:2px 0 8px;font-size:14px}
+.sw{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:#fff6e8;border:2px solid #f2d9b0;border-radius:12px;padding:6px 8px;margin-top:6px;font:inherit;color:var(--navy);cursor:pointer}
+.sw small{display:block;color:#6b6252}
+.sw .sp{font-size:18px}
+.sw .wp{font-size:28px;line-height:1}

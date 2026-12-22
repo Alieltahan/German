@@ -1,0 +1,13 @@
+.jersey{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 6px;border-radius:10px;color:#fff;font-weight:800;font-size:18px;border:3px solid var(--navy);vertical-align:middle;margin-right:6px}
+.profile-preview{display:flex;align-items:center;justify-content:center;gap:8px;font-size:26px;color:var(--navy);margin:8px 0 14px}
+.profile-preview .jersey{min-width:52px;height:52px;font-size:28px;border-radius:14px}
+.plabel{display:block;font-weight:800;color:var(--navy);margin:12px 0 4px}
+.pinput{width:100%;box-sizing:border-box;font:inherit;font-size:20px;padding:10px 12px;border:3px solid #e3d5bd;border-radius:12px;background:#fff;color:var(--navy)}
+.pcolors{display:flex;gap:10px;flex-wrap:wrap}
+.pc{width:44px;height:44px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 3px #e3d5bd;cursor:pointer}
+.pc.on{box-shadow:0 0 0 4px var(--navy)}
+.more{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
+.week{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;height:110px;margin:8px 0}
+.week .d{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;height:100%;font-size:12px;color:var(--navy)}
+.week .bar{width:100%;max-width:34px;background:var(--orange);border-radius:6px 6px 0 0;min-height:3px}
+.week .bar.zero{background:#e3d5bd}

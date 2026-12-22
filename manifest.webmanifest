@@ -1,0 +1,11 @@
+{
+  "name": "Korb-Liga: Basketball Deutsch",
+  "short_name": "Korb-Liga",
+  "description": "A basketball-themed German game for children.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff4e3",
+  "theme_color": "#14213d",
+  "icons": [{ "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

@@ -98,7 +98,17 @@
    ['das Spiel','game','🎲','shpeel','"sp" at the start = "shp"; "ie" = "ee".'],
    ['der Drache','dragon','🐉','DRAH-kheh','"ch" after "a" = the gargling dragon 🐉.']].map(W),
   dialogs:[
-   D('Favorite toy 🧸',[['🧒','Was spielst du gern?','What do you like to play?']],'Ich spiele gern mit meinem Roboter.','I like playing with my robot.',['Ich bin sieben.','Gute Nacht!'])]}
+   D('Favorite toy 🧸',[['🧒','Was spielst du gern?','What do you like to play?']],'Ich spiele gern mit meinem Roboter.','I like playing with my robot.',['Ich bin sieben.','Gute Nacht!'])]},
+ {id:'st2',title:'Lesen: Meine Familie',sub:'A short story',emoji:'📖',
+  story:{title:'Meine Familie',lines:[
+   ['Das ist meine Familie.','This is my family.'],
+   ['Das ist meine Mama. Sie ist nett.','This is my mum. She is nice.'],
+   ['Das ist mein Papa. Er ist groß.','This is my dad. He is tall.'],
+   ['Ich habe eine Schwester.','I have a sister.'],
+   ['Wir spielen zusammen.','We play together.']],
+   qs:[['Wer ist groß?','Der Papa','Die Mama','Die Schwester'],
+       ['Was hat das Kind?','Eine Schwester','Einen Bruder','Einen Hund'],
+       ['Was machen sie?','Sie spielen zusammen.','Sie schlafen.','Sie essen Pizza.']]}}
 ]}
   );
 })(window.KL);

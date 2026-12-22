@@ -17,9 +17,9 @@
         <span class="dots">${[0, 1, 2].map((i) => circle(i < n)).join('')}</span></div>`;
       }).join('');
       return `<section class="level-box">
-      <h2>${L.emoji} Level ${L.n}: ${esc(L.name)} <small>${esc(L.en)}</small></h2>
+      <h2>${L.emoji} Stage ${L.n}: ${esc(L.name)} <small>${esc(L.en)}</small></h2>
       <div class="level-body"><div class="packs">${rows}</div>
-        <div class="badge-box" aria-label="Badge box for level ${L.n}"><span>Level ${L.n}</span><b>🎽</b><small>badge</small></div>
+        <div class="badge-box" aria-label="Badge box for level ${L.n}"><span>Stage ${L.n}</span><b>🎽</b><small>badge</small></div>
       </div></section>`;
     }).join('');
   }
@@ -27,4 +27,14 @@
   document.getElementById('prefill').onchange = render;
   document.getElementById('print').onclick = () => { try { window.print(); } catch (e) { /* ignore */ } };
   render();
+})(window.KL);
+
+/* the sticker chart title shows the ball he chose in the shop */
+(function (KL) {
+  try {
+    const sh = KL.core.store.shop();
+    const b = KL.data.shop.balls.find((x) => x.id === sh.ball);
+    const el = document.getElementById('passball');
+    if (b && el) el.textContent = b.emoji;
+  } catch (e) { /* keep the basketball */ }
 })(window.KL);

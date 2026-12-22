@@ -19,8 +19,22 @@
 
   const scoreBar = (left, right) => `<div class="scorebar"><span>${left}</span><span>${right}</span></div>`;
 
+  /* English hints are always hidden when a screen is drawn; the button only shows them on this screen. */
+  const hintButton = () => '<button class="btn ghost small hint-btn" id="hintbtn" aria-pressed="false">👁️ Show English</button>';
+  function bindHints() {
+    const app = document.getElementById('app');
+    const btn = document.getElementById('hintbtn');
+    app.classList.remove('hints-on');
+    if (!btn) return;
+    btn.onclick = () => {
+      const on = app.classList.toggle('hints-on');
+      btn.textContent = on ? '🙈 Hide English' : '👁️ Show English';
+      btn.setAttribute('aria-pressed', on);
+    };
+  }
+
   const bubble = (who, de, en, me) => `<div class="bub ${me ? 'me' : ''}"><span class="av">${who}</span>` +
-    `<div class="t">${esc(de)}<small>${esc(en)}</small></div></div>`;
+    `<div class="t">${esc(de)}<small class="hint-en">${esc(en)}</small></div></div>`;
 
   /* labels: array of strings -> list of answer buttons */
   const optionsHtml = (labels) => '<div class="opts">' +
@@ -48,8 +62,12 @@
   const bad = (t) => `<span style="color:#b6343a">${t}</span>`;
 
   /* basketball court with a ball that flies to the hoop (right answer) or misses (wrong answer) */
-  const courtHtml = () => '<div class="court" id="court" aria-hidden="true"><div class="board"></div>' +
-    '<div class="net"></div><div class="hoop"></div><div class="ball" id="ball">🏀</div></div>';
+  const courtHtml = () => {
+    const sport = KL.ui.currentSport ? KL.ui.currentSport() : 'basketball';
+    const scene = KL.ui.sports ? KL.ui.sports[sport].html : '';
+    return '<div class="court sport-' + sport + '" id="court" aria-hidden="true">' + scene +
+      '<div class="ball" id="ball">' + (KL.ui.ballEmoji ? KL.ui.ballEmoji() : '🏀') + '</div></div>';
+  };
 
   function shoot(ok) {
     const ball = document.getElementById('ball');
@@ -57,9 +75,9 @@
     if (!ball || !court || !ball.animate) return;
     const cr = court.getBoundingClientRect();
     const br = ball.getBoundingClientRect();
-    const dx = (cr.right - cr.left) - 70 - (br.left - cr.left) - 20;
-    const dy = -(br.top - cr.top) + 68;
-    const frames = ok ? [
+    const dx = (cr.right - cr.left) - 64 - (br.left - cr.left);
+    const dy = -(br.top - cr.top) + 56;
+    let frames = ok ? [
       { transform: 'translate(0,0)' },
       { transform: `translate(${dx * 0.55}px,${dy - 60}px)`, offset: 0.5 },
       { transform: `translate(${dx}px,${dy}px)`, offset: 0.78 },
@@ -70,11 +88,13 @@
       { transform: `translate(${dx - 16}px,${dy - 8}px)`, offset: 0.7 },
       { transform: `translate(${dx * 0.55}px,0px)`, offset: 1 }
     ];
+    const sp = KL.ui.sports && KL.ui.sports[KL.ui.currentSport()];
+    if (sp && sp.flight) frames = sp.flight(ok, cr.width);
     ball.animate(frames, { duration: 1200, easing: 'ease-in-out', fill: 'forwards' });
   }
 
   KL.ui = Object.assign(KL.ui, {
-    stars, updateTotal, picture, backButton, scoreBar, bubble, optionsHtml, bindOptions,
+    stars, updateTotal, picture, backButton, scoreBar, bubble, hintButton, bindHints, optionsHtml, bindOptions,
     feedback, good, bad, courtHtml, shoot
   });
 })(window.KL);

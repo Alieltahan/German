@@ -12,6 +12,7 @@
   KL.data.W = W;
   KL.data.D = D;
   KL.data.addLevel = function (level) {
+    level.course = level.course || 1;
     KL.data.levels.push(level);
     KL.data.levels.sort((a, b) => a.n - b.n);
   };

@@ -8,17 +8,36 @@
     KL.nav.mount().innerHTML = `${KL.ui.backButton(p.title)}
   <h1>📖 ${esc(s.title)}</h1>
   <p class="sub">Tap 🔊 to hear each line.</p>
-  <div id="lines" class="eng">${s.lines.map((l, i) => `<div class="line"><button class="speak" data-i="${i}" aria-label="Hear line ${i + 1}">🔊</button>
-    <div class="tx">${esc(l[0])}<small>${esc(l[1])}</small></div></div>`).join('')}</div>
+  <div id="lines">${s.lines.map((l, i) => `<div class="line"><button class="speak" data-i="${i}" aria-label="Hear line ${i + 1}">🔊</button>
+    <div class="tx">${esc(l[0])}<small class="hint-en">${esc(l[1])}</small></div></div>`).join('')}</div>
   <div class="row">
-    <button class="btn ghost" id="en">🇬🇧 Show English</button>
+    <span id="hintslot"></span>
     <button class="btn alt" id="all">▶️ Read all</button>
     <button class="btn" id="quiz">Questions →</button>
   </div>`;
     document.getElementById('b').onclick = () => KL.nav.go('packMenu', L, p);
     document.querySelectorAll('#lines .speak').forEach((b) => { b.onclick = () => say(s.lines[+b.dataset.i][0]); });
-    document.getElementById('en').onclick = () => document.getElementById('lines').classList.toggle('on');
-    document.getElementById('all').onclick = () => say(s.lines.map((l) => l[0]).join(' '));
+    document.getElementById('hintslot').outerHTML = KL.ui.hintButton();
+    KL.ui.bindHints();
+    /* read the whole story, highlighting the line that is being read */
+    let stopReading = null;
+    const allBtn = document.getElementById('all');
+    const lineEls = [...document.querySelectorAll('#lines .line')];
+    const reset = () => { stopReading = null; allBtn.textContent = '▶️ Read all'; lineEls.forEach((el) => el.classList.remove('now')); };
+    allBtn.onclick = () => {
+      if (stopReading) { stopReading(); return; }
+      allBtn.textContent = '⏹️ Stop';
+      stopReading = KL.core.speech.sayLines(s.lines.map((l) => l[0]), {
+        onLine(i) {
+          lineEls.forEach((el, k) => el.classList.toggle('now', k === i));
+          if (lineEls[i].scrollIntoView) lineEls[i].scrollIntoView({ block: 'nearest' });
+        },
+        onDone: reset,
+        onStop: reset
+      });
+    };
+    document.getElementById('b').addEventListener('click', () => { if (stopReading) stopReading(); });
+    document.getElementById('quiz').addEventListener('click', () => { if (stopReading) stopReading(); });
     document.getElementById('quiz').onclick = () => KL.nav.go('storyQuiz', L, p);
   };
 
