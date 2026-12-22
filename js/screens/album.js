@@ -55,7 +55,7 @@
         return;
       }
       detail.innerHTML = `<div class="big-e">${KL.ui.picture(w)}</div>
-      <div><b>${esc(w.de)}</b> · ${esc(w.en)}<br><small>${esc(w.ph)}</small><br><small>${s.icon} ${s.label}</small></div>
+      <div><b>${esc(w.de)}</b> · ${esc(w.en)}<br><small>${esc(w.ph || w.tip)}</small><br><small>${s.icon} ${s.label}</small></div>
       <button class="speak" id="hear" aria-label="Hear ${esc(w.de)}">🔊</button>`;
       document.getElementById('hear').onclick = () => KL.core.speech.say(w.de);
       KL.core.speech.say(w.de);
