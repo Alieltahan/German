@@ -73,6 +73,7 @@ const parts = {
           if (p.story) { KL.screens.readStory(L, p); KL.screens.storyQuiz(L, p); }
           if (p.w.length < 3) bad.push(p.id + ': fewer than 3 words');
           if (!p.story) p.w.forEach((w) => { if (!w.ph || !w.en || !w.emoji) bad.push(p.id + ': incomplete card ' + w.de); });
+          if (!p.story && L.course === 2) ['en', 'emoji'].forEach((k) => { if (new Set(p.w.map((w) => w[k])).size !== p.w.length) bad.push(p.id + ': same ' + k + ' twice'); });
           (p.dialogs || []).forEach((d) => {
             const all = [d.ans, ...d.bad];
             if (d.bad.length !== 2 || new Set(all).size !== 3) bad.push(p.id + ': dialogue options ' + d.ctx);

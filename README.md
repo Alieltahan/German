@@ -1,6 +1,6 @@
 # Korb-Liga: Basketball Deutsch 🏀
 
-A small, free German-learning game for children (made for a 7-year-old), with a basketball theme. 66 packs in two levels: Level 1 (stages 1 to 5, the basics) and Level 2 (stages 6 to 8, going deeper).
+A small, free German-learning game for children (made for a 7-year-old), with a basketball theme. 78 packs in two levels: Level 1 (stages 1 to 5, the basics) and Level 2 (stages 6 to 8, going deeper).
 It is plain HTML, CSS and JavaScript. No installs, no server, no account.
 
 ## What is inside
@@ -12,9 +12,9 @@ It is plain HTML, CSS and JavaScript. No installs, no server, no account.
 | 3 | Liga (League) | Weekdays, months, seasons, daily routine, question words, clothes, shopping, hobbies |
 | 4 | Profi (Pro) | Past tense basics, basketball words, directions, opinions, weather, jobs, restaurant, telling time, a short story |
 | 5 | Nationalmannschaft (National Team) | Connecting words, plans, talking about yourself, travel, writing a card, phone calls, two short stories |
-| 6 | Jugendliga (Youth League) | School subjects, at the bakery, my day, birthdays, two articles (school, basketball in Germany) |
-| 7 | Bundesliga (Pro League) | In the city, at the doctor, making plans, phones and messages, two articles (Germany, festivals) |
-| 8 | Champions League | Opinions, healthy living, describing people, holidays, an article on health and a longer story |
+| 6 | Jugendliga (Youth League) | School subjects, at the bakery, my day, birthdays, at the table, more food, school things, more family, two articles (school, basketball in Germany) |
+| 7 | Bundesliga (Pro League) | In the city, at the doctor, making plans, phones and messages, places, nature, more body words, opposites, two articles (Germany, festivals) |
+| 8 | Champions League | Opinions, healthy living, describing people, holidays, useful verbs, how often, describing things, an article on health and a longer story |
 
 Each pack has up to four modes:
 
@@ -91,7 +91,7 @@ css/
   screens.css         level map, flashcards, court, conversation, story
 js/
   namespace.js        creates the single global object KL
-  data/               schema.js (helpers), courses.js (Level 1 and 2), level1.js ... level8.js (one file per stage), grammar*.js (lessons), videos.js
+  data/               schema.js (helpers), courses.js (Level 1 and 2), level1.js ... level8.js (one file per stage), words2.js (12 extra A2 word packs for stages 6 to 8), grammar*.js (lessons), videos.js
   core/               utils, storage (progress), speech (German voice), router, progress reports, textmatch (answer checking)
   components/         ui.js (stars, answer buttons, court animation, chat bubbles), typing.js, tiles.js
   screens/            home, levelMenu, packMenu, learn, game, talk, read, result
