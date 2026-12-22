@@ -1,6 +1,6 @@
 /* Grammar mini-lessons: a short explanation with examples, then a 3-question shooting quiz. */
 (function (KL) {
-  const { shuffle, esc } = KL.core.utils;
+  const { shuffle, esc, quizSpeech } = KL.core.utils;
   const say = (t) => KL.core.speech.say(t);
   const ROUND = 6; /* questions in one practice round */
 
@@ -74,7 +74,7 @@
     ${KL.ui.optionsHtml(opts)}
     <div class="fb" id="fb" role="status"></div>`;
         document.getElementById('b').onclick = () => KL.nav.go('grammar', L, g);
-        KL.ui.bindOptions(opts, (o) => o === q[1], (ok) => next(ok, q[1], q[0].indexOf('___') >= 0 ? q[0].replace('___', q[1]) : q[1]));
+        KL.ui.bindOptions(opts, (o) => o === q[1], (ok) => next(ok, q[1], quizSpeech(q)));
         return;
       }
       if (kind === 'order') {
@@ -83,7 +83,7 @@
     <div id="ex"></div>
     <div class="fb" id="fb" role="status"></div>`;
         document.getElementById('b').onclick = () => KL.nav.go('grammar', L, g);
-        KL.ui.mountTiles(document.getElementById('ex'), { de: q.de }, (ok) => next(ok, q.de, q.de));
+        KL.ui.mountTiles(document.getElementById('ex'), { de: q.de }, (ok) => next(ok, q.de, quizSpeech(q)));
         return;
       }
       KL.nav.mount().innerHTML = `${head}
@@ -93,7 +93,7 @@
     <div class="fb" id="fb" role="status"></div>`;
       KL.ui.bindHints();
       document.getElementById('b').onclick = () => KL.nav.go('grammar', L, g);
-      KL.ui.mountTyping(document.getElementById('ex'), { de: q.answer }, (ok) => next(ok, q.answer, q.prompt.indexOf('___') >= 0 ? q.prompt.replace('___', q.answer) : q.answer));
+      KL.ui.mountTyping(document.getElementById('ex'), { de: q.answer }, (ok) => next(ok, q.answer, quizSpeech(q)));
     }
     ask();
   };
