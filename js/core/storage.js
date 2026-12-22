@@ -52,7 +52,37 @@
       const srs = (saved._s = saved._s || {});
       const box = ok ? Math.min((srs[de] ? srs[de].b : 0) + 1, INTERVALS.length - 1) : 0;
       srs[de] = { b: box, d: addDays(today(), INTERVALS[box]) };
+      /* answers per day, for the weekly report */
+      const rec = (saved._r = saved._r || {});
+      const day = (rec[today()] = rec[today()] || [0, 0]);
+      day[0]++;
+      if (ok) day[1]++;
+      const keys = Object.keys(rec).sort();
+      keys.slice(0, Math.max(0, keys.length - 60)).forEach((k) => { delete rec[k]; });
       store.touchDay();
+      persist();
+    },
+
+    /* the last n days, oldest first: [{ date, n: answers, ok: right }] */
+    dayStats(n) {
+      const rec = saved._r || {};
+      const out = [];
+      for (let i = n - 1; i >= 0; i--) {
+        const d = addDays(today(), -i);
+        out.push({ date: d, n: rec[d] ? rec[d][0] : 0, ok: rec[d] ? rec[d][1] : 0 });
+      }
+      return out;
+    },
+
+    /* player profile: name, jersey number and colour */
+    profile: () => Object.assign({ name: '', num: 7, color: '#f08a24' }, saved._p || {}),
+    setProfile(p) {
+      const cur = store.profile();
+      saved._p = {
+        name: String(p.name === undefined ? cur.name : p.name).slice(0, 14),
+        num: Math.max(0, Math.min(99, parseInt(p.num === undefined ? cur.num : p.num, 10) || 0)),
+        color: p.color || cur.color
+      };
       persist();
     },
 
