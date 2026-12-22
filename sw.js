@@ -1,6 +1,8 @@
 /* Offline support: cache the whole game the first time it is opened, then serve it without internet.
    Bump CACHE when files change so devices fetch the new version. */
-const CACHE = 'korb-liga-v10';
+const CACHE = 'korb-liga-v11';
+/* the recorded voice has its own cache, so game updates don't download it again. Bump it when audio/ changes. */
+const AUDIO = 'korb-liga-audio-v1';
 const ASSETS = [
   './',
   'index.html',
@@ -36,6 +38,8 @@ const ASSETS = [
   'js/data/grammar3.js',
   'js/core/utils.js',
   'js/core/storage.js',
+  'js/data/voice-index.js',
+  'js/core/voice.js',
   'js/core/speech.js',
   'js/core/router.js',
   'js/core/textmatch.js',
@@ -101,12 +105,27 @@ self.addEventListener('install', (e) => {
 });
 
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== AUDIO).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return; /* fonts etc. fall back to the browser */
-  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request)));
+  const audio = /\/audio\/[^/]+\.js$/.test(url.pathname);
+  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request).then((res) => {
+    if (audio && res.ok) { const copy = res.clone(); e.waitUntil(caches.open(AUDIO).then((c) => c.put(e.request, copy))); }
+    return res;
+  })));
+});
+
+/* The page sends the list of voice bundles once it is running; fetch the missing ones one at a time. */
+self.addEventListener('message', (e) => {
+  const list = e.data && e.data.audio;
+  if (!Array.isArray(list)) return;
+  e.waitUntil(caches.open(AUDIO).then(async (c) => {
+    for (const u of list) {
+      try { if (!(await c.match(u))) await c.add(u); } catch (err) { /* offline: try again next time */ }
+    }
+  }));
 });
