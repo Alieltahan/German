@@ -43,10 +43,12 @@
     if (g.rule) add('Grammar ' + g.title, 'rule', g.rule, '');
     if (g.trap) add('Grammar ' + g.title, 'watch out', g.trap, '');
     g.examples.forEach((e) => add('Grammar ' + g.title, 'example', e[0], e[1]));
-    g.quiz.forEach((q) => add('Grammar ' + g.title, 'quiz', q[0], '(right: ' + q[1] + ')'));
+    g.quiz.forEach((q) => (Array.isArray(q) ? add('Grammar ' + g.title, 'quiz', q[0], '(right: ' + q[1] + ')') : q.type === 'order' ? add('Grammar ' + g.title, 'order', q.de, q.en) : add('Grammar ' + g.title, 'type', q.prompt, '(right: ' + q.answer + ') ' + q.en)));
     html += `<h3>${g.emoji} ${esc(g.title)}</h3><p>${esc(g.intro)}</p>` + table(['German', 'English'], [
       ...g.examples.map((e) => tr([esc(e[0]), esc(e[1])])),
-      ...g.quiz.map((q) => tr([esc(q[0]) + ' → <b>' + esc(q[1]) + '</b><br><small>wrong: ' + esc(q[2]) + ', ' + esc(q[3]) + '</small>', 'quiz']))
+      ...g.quiz.map((q) => (Array.isArray(q)
+        ? tr([esc(q[0]) + ' → <b>' + esc(q[1]) + '</b><br><small>wrong: ' + esc(q[2]) + ', ' + esc(q[3]) + '</small>', 'quiz'])
+        : q.type === 'order' ? tr([esc(q.de), esc(q.en) + ' (word order)']) : tr([esc(q.prompt) + ' → <b>' + esc(q.answer) + '</b>', esc(q.en) + ' (typing)'])))
     ]);
   });
 
