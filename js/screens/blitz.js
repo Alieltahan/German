@@ -35,7 +35,7 @@
         locked = true;
         if (ok) score++;
         store.recordWord(w.de, ok);
-        document.getElementById('bs').textContent = '🏀 ' + score;
+        document.getElementById('bs').textContent = KL.ui.ballEmoji() + ' ' + score;
         KL.ui.feedback(ok ? KL.ui.good('✓') : KL.ui.bad('It is <b>' + esc(w.de) + '</b>'));
         setTimeout(() => { if (document.getElementById('bq') && left > 0) ask(); }, ok ? 350 : 1000);
       });

@@ -14,11 +14,29 @@
     r.setProperty('--court-a', c.a);
     r.setProperty('--court-b', c.b);
     r.setProperty('--court-c', c.c);
+    const logo = document.getElementById('logoball');
+    if (logo) logo.textContent = KL.ui.ballEmoji();
   };
   KL.ui.ballEmoji = () => {
     const sh = store.shop();
     const b = KL.data.shop.balls.find((x) => x.id === sh.ball);
     return b ? b.emoji : '🏀';
+  };
+
+  /* the equipped ball replaces the basketball emoji in the text of the current screen
+     (anything marked data-keep-ball stays a basketball, e.g. the basketball card in the shop) */
+  KL.ui.skinBalls = function () {
+    const e = KL.ui.ballEmoji();
+    const logo = document.getElementById('logoball');
+    if (logo) logo.textContent = e;
+    if (e === '🏀') return;
+    const walker = document.createTreeWalker(document.getElementById('app'), NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) if (walker.currentNode.nodeValue.indexOf('🏀') >= 0) nodes.push(walker.currentNode);
+    nodes.forEach((n) => {
+      if (n.parentElement && n.parentElement.closest('[data-keep-ball]')) return;
+      n.nodeValue = n.nodeValue.split('🏀').join(e);
+    });
   };
 
   KL.screens.shop = function () {
@@ -34,8 +52,8 @@
     KL.nav.mount().innerHTML = `${KL.ui.backButton('Map')}
   <h1>🛍️ Reward shop</h1>
   <p class="sub">Spend the stars you win. You have <b>⭐ ${store.balance()}</b> to spend.</p>
-  <h2 class="section-title">🏀 Balls</h2>
-  <div class="shopgrid"><div class="shopitem ${!sh.ball ? 'on' : ''}"><span class="e">🏀</span><b>Basketball</b>
+  <h2 class="section-title" data-keep-ball>🏀 Balls</h2>
+  <div class="shopgrid"><div class="shopitem ${!sh.ball ? 'on' : ''}"><span class="e" data-keep-ball>🏀</span><b>Basketball</b>
     <button class="btn small ${!sh.ball ? '' : 'ghost'}" data-act="equip" data-kind="ball" data-id="">${!sh.ball ? '✅ In use' : 'Use'}</button></div>
     ${KL.data.shop.balls.map((x) => item('ball', x)).join('')}</div>
   <h2 class="section-title">🎨 Courts</h2>
