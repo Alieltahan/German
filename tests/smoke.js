@@ -474,7 +474,7 @@ const parts = {
   if (bd.cards !== bd.all || bd.all !== 42 || bd.earned.indexOf('st1') < 0 && bd.earned.length > 0) errors.push('badges wrong: ' + JSON.stringify(bd));
   console.log('badges ok', JSON.stringify(bd));
 
-  /* sound lab: every sound has a how-to and words; the slow-voice switch is stored and changes the rate */
+  /* sound lab: every sound has a how-to and words; the voice speed is stored and stays between 50 and 120 */
   const snd = await page.evaluate(() => {
     const bad = KL.data.sounds.filter((s) => !s.how || s.words.length < 3 || s.words.some((w) => w.length !== 4 || !w[2] || !w[3])).map((s) => s.id);
     const ids = KL.data.sounds.map((s) => s.id);
@@ -482,9 +482,24 @@ const parts = {
     return { n: ids.length, uniq: new Set(ids).size, bad, cards: document.querySelectorAll('.sound').length, words: document.querySelectorAll('.sw').length };
   });
   if (snd.bad.length || snd.uniq !== snd.n || snd.cards !== snd.n) errors.push('sound lab: ' + JSON.stringify(snd));
-  await page.click('#slow');
-  const slowOn = await page.evaluate(() => KL.core.store.slowVoice());
-  if (!slowOn) errors.push('slow voice switch did not turn on');
+  const speed = () => page.evaluate(() => KL.core.store.voiceSpeed());
+  await page.evaluate(() => { window.__sp = []; KL.core.speech.speedChanged = (t) => window.__sp.push(t); });
+  for (let i = 0; i < 3; i++) await page.click('#slower');
+  if (await speed() !== 70 || !/🐢 70%/.test(await page.textContent('#speedval'))) errors.push('speed after 3 x slower: ' + await speed());
+  await page.click('#slower'); await page.click('#slower');
+  if (await speed() !== 50 || !await page.isDisabled('#slower')) errors.push('slowest speed: ' + await speed());
+  for (let i = 0; i < 7; i++) await page.click('#faster');
+  if (await speed() !== 120 || !await page.isDisabled('#faster')) errors.push('fastest speed: ' + await speed());
+  const spoken = await page.evaluate(() => {
+    const L = KL.data.levels[0]; const p = L.packs[0]; const st = KL.data.allPacks.find((x) => x.story);
+    const out = [window.__sp.length === 12 && window.__sp.every((t) => t === 'Guten Morgen!')];
+    [['learn', L, p, 0, p.w[0].de], ['echo', L, p, 0, p.w[0].de], ['readStory', L, st, 0, st.story.lines[0][0]], ['voice', L, p, 0, 'Guten Tag! Ich heiße Max und ich spiele gern Basketball.']].forEach(([s, a, b, c, t]) => {
+      KL.nav.go(s, a, b, c); document.getElementById('slower').click(); out.push(window.__sp[window.__sp.length - 1] === t);
+    });
+    KL.core.store.setVoiceSpeed(100);
+    return out;
+  });
+  if (spoken.includes(false)) errors.push('speed sample: ' + spoken);
   console.log('sound lab ok', JSON.stringify(snd));
   },
 
@@ -762,7 +777,7 @@ const parts = {
     console.log('repeat after me ok', JSON.stringify(end));
   },
 
-  /* The recorded voice: every phrase has a clip, it plays without a tap on that very word, slow mode slows it down,
+  /* The recorded voice: every phrase has a clip, it plays without a tap on that very word, the speed setting changes it (also in the middle of a story),
      a newer word silences an older one, and the device voice steps in when a recording is missing */
   async voice(page, errors) {
     const phrases = require('../tools/voice/texts.js');
@@ -796,11 +811,21 @@ const parts = {
     await page.click('h1');
     await page.evaluate(() => KL.nav.go('learn', KL.data.levels[0], KL.data.levels[0].packs[0], 0));
     await page.waitForFunction(() => window.__ended === 1, null, { timeout: 8000 });
-    await page.evaluate(() => { KL.core.store.setSlowVoice(true); KL.core.speech.say('der Hund'); KL.core.speech.say('Guten Morgen!'); });
+    await page.evaluate(() => { KL.core.store.setVoiceSpeed(70); KL.core.speech.say('der Hund'); KL.core.speech.say('Guten Morgen!'); });
     await page.waitForFunction(() => window.__log.length === 2, null, { timeout: 5000 });
     await page.waitForTimeout(300);
     const log = await page.evaluate(() => window.__log);
-    if (log.length !== 2 || log[0].rate !== 1 || log[1].rate !== 0.75 || log.some((x) => x.err)) errors.push('playback: ' + JSON.stringify(log));
+    if (log.length !== 2 || log[0].rate !== 1 || log[1].rate !== 0.7 || log.some((x) => x.err)) errors.push('playback: ' + JSON.stringify(log));
+    const mid = await page.evaluate(async () => {
+      const seen = []; const set = KL.core.voice.setRate; KL.core.voice.setRate = (r) => { seen.push(r); set(r); };
+      const lines = []; const n = window.__log.length;
+      const stop = KL.core.speech.sayLines(KL.data.findPack('hoer9a').story.lines.map((l) => l[0]), { onLine: (i) => lines.push(i) });
+      while (window.__log.length === n) await new Promise((r) => setTimeout(r, 50));
+      KL.core.store.setVoiceSpeed(120); KL.core.speech.speedChanged('Guten Morgen!');
+      await new Promise((r) => setTimeout(r, 200));
+      const res = { seen: seen.join(), lines: lines.join(), started: window.__log.length - n }; stop(); KL.core.voice.setRate = set; return res;
+    });
+    if (mid.lines !== '0' || mid.started !== 1 || !mid.seen.endsWith('1.2')) errors.push('speed in a story: ' + JSON.stringify(mid));
     await page.evaluate(() => KL.core.speech.say('Das hier ist neu!'));
     await page.waitForFunction(() => window.__device.length > 0, null, { timeout: 3000 });
     const dev = await page.evaluate(() => window.__device);

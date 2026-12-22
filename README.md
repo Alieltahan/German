@@ -43,7 +43,7 @@ Each pack has up to four modes:
 
 **Trophies**: 26 badges (one per stage, one per boss, stars, words met and mastered, practice days, mission streaks, Blitz) worked out from saved progress, with progress bars for the ones not yet earned.
 
-**Sound lab** (Aussprache): 17 German sounds (ä ö ü, both ch sounds, sch, st/sp, ei/ie/eu, z, w, v, s, ß, r, j) with a how-to and three words each to hear. A **slow voice** switch slows all spoken German; it is saved on the device.
+**Sound lab** (Aussprache): 17 German sounds (ä ö ü, both ch sounds, sch, st/sp, ei/ie/eu, z, w, v, s, ß, r, j) with a how-to and three words each to hear. **Voice speed** (− and +, 50% to 120%, on word cards, Repeat after me, stories, the sound lab and the voice check) changes all spoken German; it is saved on the device.
 
 **English hints** are hidden by default (flashcard translation, conversation lines and scene, story lines, grammar examples). A 👁️ Show English button reveals them on that screen only; every new card or question starts hidden again.
 
