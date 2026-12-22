@@ -1,0 +1,32 @@
+/* One scene per sport. The court colours come from --court-a/b/c (the sport's own, or a court from the shop). */
+.court:not(.sport-basketball):before{display:none}
+.ball{z-index:2}
+.shopitem small{font-size:12px;color:#6b6252}
+
+/* volleyball: a net across the court */
+.vpost{position:absolute;left:58%;bottom:14px;width:6px;height:104px;background:#fff;border:2px solid var(--navy);border-radius:3px;z-index:1}
+.vmesh{position:absolute;left:calc(58% + 6px);bottom:60px;width:34px;height:58px;background:linear-gradient(var(--navy),var(--navy)) top/100% 4px no-repeat,repeating-linear-gradient(0deg,transparent 0 7px,rgba(255,255,255,.9) 7px 9px),repeating-linear-gradient(90deg,transparent 0 7px,rgba(255,255,255,.9) 7px 9px);z-index:1}
+.vline{position:absolute;left:8%;right:6%;bottom:12px;height:3px;background:rgba(255,255,255,.85)}
+
+/* soccer: a goal with a net on the right */
+.sbox{position:absolute;right:0;top:46px;width:120px;height:130px;border:3px solid rgba(255,255,255,.85);border-right:none}
+.sspot{position:absolute;left:-60px;bottom:-60px;width:150px;height:150px;border:3px solid rgba(255,255,255,.7);border-radius:50%}
+.goal{position:absolute;right:2px;top:66px;width:60px;height:116px;border:5px solid #fff;border-right:none;border-radius:6px 0 0 6px;background:repeating-linear-gradient(0deg,transparent 0 8px,rgba(255,255,255,.7) 8px 10px),repeating-linear-gradient(90deg,transparent 0 8px,rgba(255,255,255,.7) 8px 10px);z-index:3}
+
+/* tennis: a low net in the middle and court lines */
+.tlines{position:absolute;left:16px;right:16px;top:20px;bottom:14px;border:3px solid rgba(255,255,255,.85)}
+.tlines:after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;background:rgba(255,255,255,.7)}
+.tpost{position:absolute;left:50%;bottom:14px;width:5px;height:50px;background:#fff;border:2px solid var(--navy);border-radius:3px;z-index:1}
+.tmesh{position:absolute;left:calc(50% + 5px);bottom:14px;width:26px;height:44px;background:linear-gradient(#fff,#fff) top/100% 4px no-repeat,repeating-linear-gradient(0deg,transparent 0 6px,rgba(255,255,255,.9) 6px 8px),repeating-linear-gradient(90deg,transparent 0 6px,rgba(255,255,255,.9) 6px 8px);z-index:1}
+
+/* softball: a glove to catch the ball */
+.dirt{position:absolute;left:0;right:0;bottom:0;height:46px;background:#d0a15f;opacity:.55}
+.mitt{position:absolute;right:12px;top:78px;font-size:58px;line-height:1;z-index:3;transform:scaleX(-1)}
+
+/* space ball: fly the ball through a glowing portal */
+.sport-globe:after{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.6px);background-size:38px 31px;opacity:.5}
+.portal{position:absolute;right:14px;top:36px;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,#05071f 38%,#7b5cff 52%,#ff7bd5 70%,transparent 72%);box-shadow:0 0 22px #b18cff;z-index:1}
+
+/* star ball: drop the star into the bucket */
+.bucket{position:absolute;right:26px;bottom:14px;width:66px;height:58px;background:linear-gradient(90deg,#a86a35,#8b5a2b 60%,#74481f);clip-path:polygon(0 0,100% 0,86% 100%,14% 100%);z-index:3}
+.bucket:before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:#c98a4a}
