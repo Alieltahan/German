@@ -12,10 +12,10 @@
     },
     volley: {
       name: 'Volleyball', cheer: 'Punkt!', colors: ['#fbeac0', '#f1cf85', '#c9a048'],
-      html: '<div class="vpost"></div><div class="vmesh"></div><div class="vline"></div>',
+      html: '<div class="vnet"><i class="p l"></i><i class="p r"></i><i class="mesh"></i></div><div class="vline"></div>',
       flight: (ok, W) => f(ok
-        ? [[T(22, 142), 0], [T(W * 0.3, 44), 0.35], [T(W * 0.58 - 10, 40), 0.55], [T(W - 110, 142), 1]]
-        : [[T(22, 142), 0], [T(W * 0.3, 60), 0.4], [T(W * 0.58 - 50, 100), 0.65], [T(W * 0.58 - 100, 142), 1]])
+        ? [[T(22, 142), 0], [T(W * 0.3, 36), 0.35], [T(W * 0.54 + 20, 22), 0.55], [T(W * 0.54 + 100, 60), 0.75], [T(W - 90, 142), 1]]
+        : [[T(22, 142), 0], [T(W * 0.3, 70), 0.4], [T(W * 0.54 - 46, 100), 0.65], [T(W * 0.54 - 96, 142), 1]])
     },
     soccer: {
       name: 'Soccer', cheer: 'Tor!', colors: ['#c9efae', '#7fcb62', '#4f9a3c'],
@@ -26,10 +26,10 @@
     },
     tennis: {
       name: 'Tennis', cheer: 'Punkt!', colors: ['#bfe0ff', '#6fb0e8', '#3f82bd'],
-      html: '<div class="tlines"></div><div class="tpost"></div><div class="tmesh"></div>',
+      html: '<div class="tlines"></div><div class="tnet"><i class="p l"></i><i class="p r"></i><i class="mesh"></i></div>',
       flight: (ok, W) => f(ok
-        ? [[T(22, 142), 0], [T(W * 0.25, 70), 0.3], [T(W * 0.5 - 20, 80), 0.55], [T(W - 100, 142), 1]]
-        : [[T(22, 142), 0], [T(W * 0.3, 100), 0.4], [T(W * 0.5 - 50, 122), 0.62], [T(W * 0.5 - 110, 142), 1]])
+        ? [[T(22, 142), 0], [T(W * 0.25, 70), 0.3], [T(W * 0.5 - 10, 78), 0.5], [T(W * 0.5 + 90, 84), 0.7], [T(W - 90, 142), 1]]
+        : [[T(22, 142), 0], [T(W * 0.3, 100), 0.4], [T(W * 0.5 - 46, 126), 0.62], [T(W * 0.5 - 106, 142), 1]])
     },
     softball: {
       name: 'Softball', cheer: 'Treffer!', colors: ['#d8efb4', '#93d072', '#5f9c46'],

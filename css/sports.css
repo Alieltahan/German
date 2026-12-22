@@ -4,8 +4,16 @@
 .shopitem small{font-size:12px;color:#6b6252}
 
 /* volleyball: a net across the court */
-.vpost{position:absolute;left:58%;bottom:14px;width:6px;height:104px;background:#fff;border:2px solid var(--navy);border-radius:3px;z-index:1}
-.vmesh{position:absolute;left:calc(58% + 6px);bottom:60px;width:34px;height:58px;background:linear-gradient(var(--navy),var(--navy)) top/100% 4px no-repeat,repeating-linear-gradient(0deg,transparent 0 7px,rgba(255,255,255,.9) 7px 9px),repeating-linear-gradient(90deg,transparent 0 7px,rgba(255,255,255,.9) 7px 9px);z-index:1}
+/* the net is drawn from a slight angle: two posts, a white top tape and mesh between them */
+.vnet,.tnet{position:absolute;bottom:14px;z-index:1}
+.vnet{left:54%;width:92px;height:112px}
+.tnet{left:50%;width:80px;height:54px}
+.vnet .p,.tnet .p{position:absolute;bottom:0;top:0;width:7px;background:#fff;border:2px solid var(--navy);border-radius:3px;box-sizing:border-box}
+.vnet .l,.tnet .l{left:0}
+.vnet .r,.tnet .r{right:0}
+.vnet .mesh,.tnet .mesh{position:absolute;left:7px;right:7px;top:4px;background:linear-gradient(#fff,#fff) top/100% 6px no-repeat,repeating-linear-gradient(0deg,transparent 0 8px,rgba(255,255,255,.95) 8px 10px),repeating-linear-gradient(90deg,transparent 0 8px,rgba(255,255,255,.95) 8px 10px);background-color:rgba(20,33,61,.14);border-bottom:3px solid #fff}
+.vnet .mesh{height:64px}
+.tnet .mesh{height:34px}
 .vline{position:absolute;left:8%;right:6%;bottom:12px;height:3px;background:rgba(255,255,255,.85)}
 
 /* soccer: a goal with a net on the right */
@@ -16,8 +24,6 @@
 /* tennis: a low net in the middle and court lines */
 .tlines{position:absolute;left:16px;right:16px;top:20px;bottom:14px;border:3px solid rgba(255,255,255,.85)}
 .tlines:after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;background:rgba(255,255,255,.7)}
-.tpost{position:absolute;left:50%;bottom:14px;width:5px;height:50px;background:#fff;border:2px solid var(--navy);border-radius:3px;z-index:1}
-.tmesh{position:absolute;left:calc(50% + 5px);bottom:14px;width:26px;height:44px;background:linear-gradient(#fff,#fff) top/100% 4px no-repeat,repeating-linear-gradient(0deg,transparent 0 6px,rgba(255,255,255,.9) 6px 8px),repeating-linear-gradient(90deg,transparent 0 6px,rgba(255,255,255,.9) 6px 8px);z-index:1}
 
 /* softball: a glove to catch the ball */
 .dirt{position:absolute;left:0;right:0;bottom:0;height:46px;background:#d0a15f;opacity:.55}
