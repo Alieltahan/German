@@ -27,7 +27,7 @@ Each pack has up to four modes:
 
 **Where Level 2 comes from**: topics and grammar were chosen from the Goethe-Institut's public A2 exam description for young people (*Fit in Deutsch 2*, topic, word and grammar lists). All sentences and articles are original. It is a first part of A2, not a full exam course, and not connected to the Goethe-Institut.
 
-**Repeat after me** (Nachsprechen): listen to a word (normal or slow), say it, record yourself for 4 seconds and compare. Recordings are never uploaded or saved. Without a microphone the child simply says the word out loud. On the map (8 mixed words) and in every pack.
+**Repeat after me** (Nachsprechen): the voice says a word, the child says it out loud, then taps Next. Play repeats the word. On the map (8 mixed words) and in every pack.
 
 **YouTube practice / Songs**: every stage page links to three YouTube searches that match its topic. They are searches, not fixed videos, so a grown-up should pick the video. The list is in `js/data/videos.js`.
 

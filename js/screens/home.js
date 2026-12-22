@@ -12,7 +12,7 @@
     <span><b>Daily mission</b><span class="d">${store.missionDoneToday() ? 'Done for today ✅' : 'A few new words and a review · ~10 min'}</span></span>
     <span class="tag">🔥 ${store.streak()}</span></button>
   <button class="mission echo" id="echo"><span class="ic">🗣️</span>
-    <span><b>Repeat after me</b><span class="d">Listen, say it out loud, hear yourself · ~5 min</span></span>
+    <span><b>Repeat after me</b><span class="d">Listen and say it out loud · ~5 min</span></span>
     <span class="tag">${store.echoCount()} said</span></button>
   ${KL.data.courses.map((C) => `<h2 class="section-title course" data-course="${C.n}">${C.emoji} Level ${C.n}: ${esc(C.name)} <small>${esc(C.en)}</small></h2>
   <p class="sub">${esc(C.desc)}</p>

@@ -1,8 +1,4 @@
-.echo-steps{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
-.echo-steps li{background:#fff;border-radius:16px;padding:12px;box-shadow:0 2px 0 #e6dcc6;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
-.echo-say,.echo-q{font-weight:800;font-size:18px;width:100%;text-align:center}
-.echo-steps .row{width:100%;justify-content:center}
-.echo-steps + .fb{font-size:15px;font-weight:600}
+.echo-say{font-weight:800;font-size:18px;text-align:center;margin:14px 0}
 .section-title.course{margin-top:22px}
 .section-title.course small{font-weight:600;color:#7a6f58;font-size:.7em}
 .pack.yt{text-decoration:none;color:inherit}
