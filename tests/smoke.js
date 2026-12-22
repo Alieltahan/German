@@ -577,6 +577,34 @@ const { chromium } = require('playwright');
   if (wk.stats.length !== 7 || todayStat.n !== 3 || todayStat.ok !== 2 || !/1 of 7 days practiced · 3 answers · 67% right/.test(wk.text)) errors.push('weekly report: ' + JSON.stringify(wk));
   console.log('profile and weekly report ok', wk.text);
 
+  /* sports: every ball is its own game with its own scene, cheer word and ball flight */
+  const sportsRes = await page.evaluate(() => {
+    const out = [];
+    const s = KL.core.store;
+    for (let i = 0; i < 40; i++) s.award('sp' + i, 3);
+    const balls = [{ id: '', emoji: '🏀', sport: 'basketball' }].concat(KL.data.shop.balls);
+    balls.forEach((b) => {
+      if (b.id) s.buy(b.id, b.cost);
+      s.equip('ball', b.id);
+      KL.ui.applyTheme();
+      KL.nav.go('game', KL.data.levels[0], KL.data.levels[0].packs[0]);
+      const court = document.getElementById('court');
+      const ball = document.getElementById('ball');
+      KL.ui.shoot(true);
+      const okAnim = ball.getAnimations().length;
+      ball.getAnimations().forEach((a) => a.cancel());
+      KL.ui.shoot(false);
+      const missAnim = ball.getAnimations().length;
+      out.push({ sport: b.sport, cls: court.className, ball: ball.textContent, anim: okAnim + missAnim, cheer: KL.ui.cheer(), bg: getComputedStyle(document.documentElement).getPropertyValue('--court-a').trim() });
+    });
+    s.equip('ball', '');
+    KL.ui.applyTheme();
+    return out;
+  });
+  const sportBad = sportsRes.filter((r) => r.cls.indexOf('sport-' + r.sport) < 0 || r.anim !== 2 || !r.cheer || !r.bg);
+  if (sportsRes.length !== 7 || sportBad.length || new Set(sportsRes.map((r) => r.bg)).size < 6) errors.push('sports: ' + JSON.stringify(sportsRes));
+  console.log('sports ok', sportsRes.map((r) => r.sport + ':' + r.cheer).join(' '));
+
   /* word album: unseen at first, a practised word is collected and shown in the detail panel */
   await page.evaluate(() => { window.localStorage.clear(); });
   await page.reload();
