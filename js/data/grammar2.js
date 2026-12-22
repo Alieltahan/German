@@ -133,7 +133,7 @@
       trap: '"denn" and "weil" both mean "because", but after "denn" the verb stays second (denn wir haben gewonnen), while after "weil" it goes to the end (weil wir gewonnen haben).',
       examples: [['Ich bin müde, aber ich spiele weiter.', 'I am tired, but I keep playing.'], ['Spielst du Basketball oder Fußball?', 'Do you play basketball or soccer?'], ['Ich bleibe zu Hause, denn es regnet.', 'I stay at home because it rains.']],
       quiz: [['Ich bin müde, ___ ich spiele noch.', 'aber', 'denn', 'oder'], ['Ich bleibe zu Hause, ___ es regnet.', 'denn', 'aber', 'oder'], ['Spielst du Basketball ___ Fußball?', 'oder', 'aber', 'denn'], ['Which sentence is right?', 'Ich lache, denn es ist lustig.', 'Ich lache, denn es lustig ist.', 'Ich lache, denn ist es lustig.'],
-        O('Ich bin müde, aber ich spiele weiter.', 'I am tired, but I keep playing.'), T('Ich esse Pizza, ___ ich Hunger habe. (use denn)', 'denn', 'I eat pizza because I am hungry.')] },
+        O('Ich bin müde, aber ich spiele weiter.', 'I am tired, but I keep playing.'), T('Ich esse Pizza, ___ ich habe Hunger. (because)', 'denn', 'I eat pizza because I am hungry.')] },
 
     { id: 'reflexiv', level: 5, emoji: '🪞', title: 'Mirror verbs: sich freuen',
       intro: 'Some German verbs need a little "mirror word" because the action is about yourself: sich freuen (to be happy / to look forward), sich treffen (to meet), sich waschen (to wash). English often leaves it out.',
