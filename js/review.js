@@ -40,6 +40,8 @@
   html += '<h2>📐 Grammar lessons</h2>';
   KL.data.grammar.forEach((g) => {
     add('Grammar ' + g.title, 'intro', g.intro, '');
+    if (g.rule) add('Grammar ' + g.title, 'rule', g.rule, '');
+    if (g.trap) add('Grammar ' + g.title, 'watch out', g.trap, '');
     g.examples.forEach((e) => add('Grammar ' + g.title, 'example', e[0], e[1]));
     g.quiz.forEach((q) => add('Grammar ' + g.title, 'quiz', q[0], '(right: ' + q[1] + ')'));
     html += `<h3>${g.emoji} ${esc(g.title)}</h3><p>${esc(g.intro)}</p>` + table(['German', 'English'], [

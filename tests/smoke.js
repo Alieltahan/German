@@ -283,6 +283,16 @@ const { chromium } = require('playwright');
     return { lessons: ids.length, bad };
   });
   if (gcheck.bad.length || gcheck.lessons !== 9) errors.push('grammar data: ' + JSON.stringify(gcheck));
+  /* every lesson has a table and a remember box; the gender lessons have three coloured columns */
+  const lessonView = await page.evaluate(() => KL.data.grammar.map((g) => {
+    const L = KL.data.levels.find((x) => x.n === g.level);
+    KL.screens.grammar(L, g);
+    return { id: g.id, table: document.querySelectorAll('.lesson-table tbody tr').length, rule: !!document.querySelector('.lesson-rule'), g: ['m', 'f', 'n'].map((c) => document.querySelectorAll('.lesson-table thead .g-' + c).length).join(''), tds: document.querySelectorAll('.lesson-table td.g-m').length };
+  }));
+  const lessonBad = lessonView.filter((v) => !v.table || !v.rule);
+  const gen = (id) => lessonView.find((v) => v.id === id);
+  if (lessonBad.length || gen('artikel').g !== '111' || gen('mein').g !== '111' || gen('mein').table !== 2 || !gen('mein').tds) errors.push('grammar view: ' + JSON.stringify(lessonView));
+  console.log('grammar lessons readable', lessonView.map((v) => v.id + ':' + v.table).join(' '));
   await page.evaluate(() => { KL.core.store.toggleUnlockAll(); KL.nav.go('home'); });
   await page.click('.level[data-n="1"]');
   await page.click('.pack.lesson');
