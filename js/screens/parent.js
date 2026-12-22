@@ -22,6 +22,17 @@
   </div>
   ${s.lastDay ? `<p class="sub">Last practice: ${esc(s.lastDay)}</p>` : '<p class="sub">No practice yet. Start with Level 1!</p>'}
 
+  <h2>Last 7 days</h2>
+  ${(() => {
+    const days = store.dayStats(7);
+    const max = Math.max(1, ...days.map((d) => d.n));
+    const n = days.reduce((a, d) => a + d.n, 0);
+    const ok = days.reduce((a, d) => a + d.ok, 0);
+    const act = days.filter((d) => d.n > 0).length;
+    return `<div class="week" role="img" aria-label="Answers per day over the last 7 days">${days.map((d) => `<div class="d"><span>${d.n || ''}</span><div class="bar ${d.n ? '' : 'zero'}" style="height:${Math.round(d.n / max * 70)}px"></div><span>${esc(d.date.slice(5))}</span></div>`).join('')}</div>
+    <p class="sub">${act} of 7 days practiced · ${n} answers · ${n ? Math.round(ok / n * 100) + '% right' : 'no answers yet'}</p>`;
+  })()}
+
   <h2>Levels</h2>
   ${s.levels.map((l) => `<div class="lv"><div class="lvtop"><span>${l.L.emoji} Level ${l.L.n}: ${esc(l.L.name)}</span>
     <span>${l.stars} / ${l.maxStars} ⭐</span></div>
