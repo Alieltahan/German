@@ -2,12 +2,12 @@
 (function (KL) {
   KL.data.shop = {
     balls: [
-      { id: 'b_volley', emoji: '🏐', name: 'Volleyball', cost: 4 },
-      { id: 'b_soccer', emoji: '⚽', name: 'Soccer ball', cost: 8 },
-      { id: 'b_tennis', emoji: '🎾', name: 'Tennis ball', cost: 12 },
-      { id: 'b_softball', emoji: '🥎', name: 'Softball', cost: 16 },
-      { id: 'b_globe', emoji: '🌍', name: 'Globe ball', cost: 24 },
-      { id: 'b_star', emoji: '🌟', name: 'Star ball', cost: 30 }
+      { id: 'b_volley', sport: 'volley', note: 'a volleyball game', emoji: '🏐', name: 'Volleyball', cost: 4 },
+      { id: 'b_soccer', sport: 'soccer', note: 'a soccer game with goals', emoji: '⚽', name: 'Soccer ball', cost: 8 },
+      { id: 'b_tennis', sport: 'tennis', note: 'a tennis game', emoji: '🎾', name: 'Tennis ball', cost: 12 },
+      { id: 'b_softball', sport: 'softball', note: 'a softball game', emoji: '🥎', name: 'Softball', cost: 16 },
+      { id: 'b_globe', sport: 'globe', note: 'a space game', emoji: '🌍', name: 'Globe ball', cost: 24 },
+      { id: 'b_star', sport: 'star', note: 'a star-catching game', emoji: '🌟', name: 'Star ball', cost: 30 }
     ],
     courts: [
       { id: 'c_sky', emoji: '🧊', name: 'Ice court', cost: 6, a: '#dff2ff', b: '#8cc7ee', c: '#5a9cc8' },

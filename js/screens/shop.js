@@ -6,7 +6,10 @@
   /* put the chosen court colours on the page (called at start and after a change) */
   KL.ui.applyTheme = function () {
     const sh = store.shop();
-    const c = KL.data.shop.courts.find((x) => x.id === sh.court) || KL.data.shop.defaults;
+    const own = KL.data.shop.courts.find((x) => x.id === sh.court);
+    const sc = KL.ui.sports[KL.ui.currentSport()].colors;
+    const def = KL.data.shop.defaults;
+    const c = own || (sc ? { a: sc[0], b: sc[1], c: sc[2] } : def);
     const r = document.documentElement.style;
     r.setProperty('--court-a', c.a);
     r.setProperty('--court-b', c.b);
@@ -24,7 +27,7 @@
       const own = sh.own.indexOf(it.id) >= 0;
       const on = sh[kind] === it.id;
       const can = store.balance() >= it.cost;
-      return `<div class="shopitem ${on ? 'on' : ''}"><span class="e">${it.emoji}</span><b>${esc(it.name)}</b>
+      return `<div class="shopitem ${on ? 'on' : ''}"><span class="e">${it.emoji}</span><b>${esc(it.name)}</b>${it.note ? `<small>${esc(it.note)}</small>` : ''}
         ${own ? `<button class="btn small ${on ? '' : 'ghost'}" data-act="equip" data-kind="${kind}" data-id="${it.id}">${on ? '✅ In use' : 'Use'}</button>`
     : `<button class="btn small ${can ? 'alt' : 'ghost'}" data-act="buy" data-kind="${kind}" data-id="${it.id}" data-cost="${it.cost}" ${can ? '' : 'aria-disabled="true"'}>⭐ ${it.cost}</button>`}</div>`;
     };
@@ -39,7 +42,9 @@
   <div class="shopgrid"><div class="shopitem ${!sh.court ? 'on' : ''}"><span class="e">🟠</span><b>Street court</b>
     <button class="btn small ${!sh.court ? '' : 'ghost'}" data-act="equip" data-kind="court" data-id="">${!sh.court ? '✅ In use' : 'Use'}</button></div>
     ${KL.data.shop.courts.map((x) => item('court', x)).join('')}</div>
-  <div class="court" id="court" aria-hidden="true"><div class="board"></div><div class="net"></div><div class="hoop"></div><div class="ball" id="ball">${KL.ui.ballEmoji()}</div></div>`;
+  ${KL.ui.courtHtml()}
+  <div class="row"><button class="btn ghost small" id="try">🏀 Try a shot</button></div>`;
+    document.getElementById('try').onclick = () => { const b = document.getElementById('ball'); b.getAnimations().forEach((a) => a.cancel()); KL.ui.shoot(true); };
     document.getElementById('b').onclick = () => KL.nav.go('home');
     document.querySelectorAll('.shopitem .btn').forEach((b) => {
       b.onclick = () => {
