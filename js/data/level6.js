@@ -3,7 +3,7 @@
   const { W, D } = KL.data;
 
   KL.data.addLevel(
-{n:6,course:2,name:'Jugendliga',en:'Youth League',emoji:'🧢',desc:'School subjects, the bakery, my day, 2 articles',packs:[
+{n:6,course:2,name:'Jugendliga',en:'Youth League',emoji:'🧢',desc:'School subjects, the bakery, my day, birthdays, 2 articles',packs:[
  {id:'sch2',title:'Schulfächer',sub:'Subjects and school things',emoji:'🎒',
   w:[
    ['Mathe','maths','➗','MAH-teh','"th" is just a "t".'],
@@ -34,6 +34,16 @@
    ['Am Wochenende schlafe ich lange.','At the weekend I sleep late.','😴','ahm VOKH-en-en-deh SHLAH-feh ikh LAHNG-eh','"sch" = "sh".']].map(W),
   dialogs:[
    D('Your day 🌤️',[['🧒','Wann stehst du auf?','When do you get up?']],'Ich stehe um sieben Uhr auf.','I get up at seven.',['Ich bin sieben Jahre alt.','Ich habe Hunger.'])]},
+ {id:'feier',title:'Geburtstag feiern',sub:'Parties and presents',emoji:'🎂',
+  w:[
+   ['Ich habe heute Geburtstag.','Today is my birthday.','🎂','ikh HAH-beh HOY-teh geh-BOORTS-tahk','"eu" = "oy"; "g" at the end = "k".'],
+   ['Herzlichen Glückwunsch!','Congratulations!','🎉','HERTS-likh-en GLÜK-voonsh','"z" = "ts"; "w" = "v".'],
+   ['das Geschenk','the present','🎁','dahs geh-SHENK','"sch" = "sh".'],
+   ['Ich lade dich ein.','I am inviting you.','✉️','ikh LAH-deh dikh ine','"einladen" splits: the "ein" goes to the end.'],
+   ['Wir feiern am Samstag.','We are celebrating on Saturday.','🎈','veer FY-ern ahm ZAHMS-tahk','"ei" = "eye"; "s" at the start = "z".'],
+   ['Vielen Dank für das Geschenk!','Thank you very much for the present!','🙏','FEE-len dahnk für dahs geh-SHENK','"v" in "vielen" = "f".']].map(W),
+  dialogs:[
+   D('An invitation 🎈',[['🧒','Kommst du zu meiner Party?','Are you coming to my party?']],'Ja, gern! Danke für die Einladung.','Yes, gladly! Thanks for the invitation.',['Das macht zwei Euro.','Die Ampel ist rot.'])]},
  {id:'art6a',title:'Artikel: Der Schulweg',sub:'Article 1 · School in Germany',emoji:'🏫',
   story:{title:'Der Schulweg',lines:[
    ['In Deutschland gehen viele Kinder zu Fuß zur Schule.','In Germany many children walk to school.'],

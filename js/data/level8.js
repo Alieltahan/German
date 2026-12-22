@@ -3,7 +3,7 @@
   const { W, D } = KL.data;
 
   KL.data.addLevel(
-{n:8,course:2,name:'Champions League',en:'Champions League',emoji:'🏆',desc:'Opinions, healthy life, describing people, 2 articles',packs:[
+{n:8,course:2,name:'Champions League',en:'Champions League',emoji:'🏆',desc:'Opinions, healthy life, describing people, holidays, 2 texts to read',packs:[
  {id:'meinung2',title:'Meinung sagen',sub:'Say what you think',emoji:'🗣️',
   w:[
    ['Ich finde das toll.','I think that is great.','👍','ikh FIN-deh dahs tol','"o" is short.'],
@@ -34,6 +34,16 @@
    ['Wie sieht dein Freund aus?','What does your friend look like?','🧑','vee zeet dine froynt ows','"ie" = "ee"; "au" = "ow".']].map(W),
   dialogs:[
    D('Describe someone 🧑',[['🧒','Wie sieht dein Trainer aus?','What does your coach look like?']],'Er ist groß und hat eine Brille.','He is tall and wears glasses.',['Ich bin sieben Jahre alt.','Danke, gut!'])]},
+ {id:'ferien',title:'In den Ferien',sub:'Holidays and trips',emoji:'🏖️',
+  w:[
+   ['Wir fahren ans Meer.','We are going to the seaside.','🌊','veer FAH-ren ahns mayr','"ee" in "Meer" = "ay".'],
+   ['Ich packe meinen Koffer.','I am packing my suitcase.','🧳','ikh PAHK-eh MY-nen KOF-er','"ei" = "eye".'],
+   ['Wir schlafen in einem Hotel.','We are sleeping in a hotel.','🏨','veer SHLAH-fen in EYE-nem hoh-TEL','The stress is on the last part of "Hotel".'],
+   ['Ich fotografiere die Berge.','I am taking photos of the mountains.','📸','ikh foh-toh-grah-FEE-reh dee BER-geh','"ie" = "ee".'],
+   ['Wie lange dauert die Reise?','How long does the journey take?','⏳','vee LAHNG-eh DOW-ert dee RY-zeh','"au" = "ow"; "ei" = "eye".'],
+   ['Es war wunderbar!','It was wonderful!','✨','es vahr VOON-der-bar','"w" = "v".']].map(W),
+  dialogs:[
+   D('After the holidays 🏖️',[['🧑‍🏫','Wo warst du in den Ferien?','Where were you in the holidays?']],'Ich war mit meiner Familie am Meer.','I was at the seaside with my family.',['Ich hätte gern ein Brötchen.','Ich habe morgen Training.'])]},
  {id:'art8a',title:'Artikel: Gesund bleiben',sub:'Article 5 · Health',emoji:'🥦',
   story:{title:'Gesund bleiben',lines:[
    ['Gesund zu leben ist gar nicht schwer.','Living healthily is not hard at all.'],

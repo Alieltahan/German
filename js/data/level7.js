@@ -3,7 +3,7 @@
   const { W, D } = KL.data;
 
   KL.data.addLevel(
-{n:7,course:2,name:'Bundesliga',en:'Pro League',emoji:'🏟️',desc:'In the city, at the doctor, making plans, 2 articles',packs:[
+{n:7,course:2,name:'Bundesliga',en:'Pro League',emoji:'🏟️',desc:'In the city, at the doctor, making plans, messages, 2 articles',packs:[
  {id:'stadt2',title:'In der Stadt',sub:'Getting around',emoji:'🚉',
   w:[
    ['die U-Bahn','the underground','🚇','dee OO-bahn','The "h" is silent. It only makes the "a" long.'],
@@ -34,6 +34,16 @@
    ['Bis später!','See you later!','👋','biss SHPAY-ter','"sp" = "shp"; "ä" = "ay".']].map(W),
   dialogs:[
    D('Making plans 🤝',[['🧒','Hast du morgen Zeit?','Do you have time tomorrow?']],'Ja, gern! Wann denn?','Yes, gladly! When?',['Ich heiße Tim.','Das Wetter ist schön.'])]},
+ {id:'handy',title:'Handy & Nachrichten',sub:'Phones and messages',emoji:'📱',
+  w:[
+   ['das Handy','the mobile phone','📱','dahs HEN-dee','It looks English, but only Germans call a phone a "Handy".'],
+   ['die Nachricht','the message','💬','dee NAHKH-rikht','Two different "ch" sounds: throat first, then the soft one.'],
+   ['Ich schreibe dir eine Nachricht.','I am writing you a message.','✍️','ikh SHRY-beh deer EYE-neh NAHKH-rikht','"sch" = "sh"; "ei" = "eye".'],
+   ['Ruf mich bitte an!','Please call me!','📞','roof mikh BIT-teh ahn','"anrufen" splits: the "an" goes to the end.'],
+   ['Kannst du mir helfen?','Can you help me?','🤲','kahnst doo meer HEL-fen','"mir" sounds like "meer".'],
+   ['Mein Handy ist kaputt.','My phone is broken.','🔧','mine HEN-dee ist kah-POOT','The stress is on the second part of "kaputt".']].map(W),
+  dialogs:[
+   D('Keeping in touch 📱',[['🧒','Schreibst du mir heute Abend?','Will you write to me tonight?']],'Ja, ich schreibe dir um sechs Uhr.','Yes, I will write to you at six.',['Ich esse einen Apfel.','Das ist mein Hund.'])]},
  {id:'art7a',title:'Artikel: Deutschland',sub:'Article 3 · Geography',emoji:'🗺️',
   story:{title:'Deutschland',lines:[
    ['Deutschland liegt in Europa.','Germany is in Europe.'],
