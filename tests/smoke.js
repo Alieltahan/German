@@ -1,18 +1,61 @@
-/* Smoke test: opens index.html in headless Chromium, renders every screen of every pack
-   and plays one real quiz round by clicking. Run:  node tests/smoke.js
+/* Smoke test: opens the game in headless Chromium, renders every screen of every pack and plays real rounds by clicking.
+   Run all:   node tests/smoke.js          Run some:   node tests/smoke.js echo boss
+   Each part has its own browser context (its own empty storage), so the parts run side by side and never affect each other.
    Needs Playwright (npm i -D playwright). Exits with code 1 on any page error. */
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 
-(async () => {
-  const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 390, height: 800 } });
-  const errors = [];
-  page.on('pageerror', (e) => errors.push(e.message));
-  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-  await page.goto('file://' + path.resolve(__dirname, '..', 'index.html'));
+const AT_ONCE = 4;
 
+/* play whole practice rounds like a child: choose, build the sentence, type the word */
+async function solveRound(page, id) {
+  await page.evaluate((lid) => { const g = KL.data.grammar.find((x) => x.id === lid); KL.nav.go('grammar', KL.data.levels.find((l) => l.n === g.level), g); }, id);
+  await page.click('#quiz');
+  const kinds = new Set();
+  const total = await page.evaluate((lid) => Math.min(6, KL.data.grammar.find((x) => x.id === lid).quiz.length), id);
+  for (let i = 0; i < total; i++) {
+    await page.waitForFunction((n) => document.querySelector('.scorebar span').textContent.includes('Frage ' + n + ' /'), i + 1, { timeout: 8000 });
+    const step = await page.evaluate((lid) => {
+      const g = KL.data.grammar.find((x) => x.id === lid);
+      const opts = [...document.querySelectorAll('.opt')].map((b) => b.textContent.trim());
+      if (opts.length) {
+        const prompt = document.querySelector('.grammar-q').textContent.trim();
+        const q = g.quiz.find((x) => Array.isArray(x) && x[0] === prompt && x.slice(1).every((o) => opts.includes(o)));
+        return { kind: 'choice', value: q[1] };
+      }
+      if (document.getElementById('answer')) {
+        const prompt = document.querySelector('.grammar-q').textContent.trim();
+        return { kind: 'type', value: g.quiz.find((x) => !Array.isArray(x) && x.prompt === prompt).answer };
+      }
+      const en = document.querySelector('.q .en').textContent;
+      return { kind: 'order', value: g.quiz.find((x) => x.type === 'order' && x.en === en).de };
+    }, id);
+    kinds.add(step.kind);
+    if (step.kind === 'choice') await page.click(`.opt:text-is("${step.value.replace(/"/g, '\\"')}")`);
+    else if (step.kind === 'type') { await page.fill('#answer', step.value); await page.click('#check'); }
+    else {
+      for (const tok of step.value.split(' ')) {
+        await page.evaluate((t) => { [...document.querySelectorAll('#bank .tile')].find((b) => b.textContent === t).click(); }, tok);
+      }
+      await page.click('#check');
+    }
+    await page.waitForTimeout(150);
+  }
+  await page.waitForSelector('.res', { timeout: 8000 });
+  return { kinds: [...kinds], stars: await page.evaluate((lid) => KL.core.store.stars('g_' + lid), id) };
+}
+async function playRounds(page, errors, ids) {
+  const rounds = {};
+  for (const id of ids) rounds[id] = await solveRound(page, id);
+  const badRound = Object.keys(rounds).filter((k) => rounds[k].stars !== 3);
+  /* each lesson has at most 4 choice items, so a round of 6 always mixes kinds */
+  if (badRound.length || !Object.keys(rounds).some((k) => rounds[k].kinds.length >= 2)) errors.push('grammar rounds: ' + JSON.stringify(rounds));
+  console.log('grammar rounds ok', JSON.stringify(rounds));
+}
+
+const parts = {
+  async data(page, errors) {
   const report = await page.evaluate(() => {
     const bad = [];
     let packs = 0;
@@ -45,6 +88,7 @@ const { chromium } = require('playwright');
     Object.entries(seen).forEach(([de, packsWith]) => { if (packsWith.length > 1) bad.push('word in several packs: ' + de + ' ' + packsWith); });
     return { levels: KL.data.levels.length, packs, bad };
   });
+  errors.push(...report.bad);
   console.log(JSON.stringify(report));
 
   /* every drawn picture used by a word exists and really loads on a flashcard */
@@ -61,7 +105,9 @@ const { chromium } = require('playwright');
     if (!ok) errors.push('picture did not load: ' + x.img);
   }
   console.log('pictures ok:', imgWords.length);
+  },
 
+  async parent(page, errors) {
   /* real click-through: map -> level 1 -> first pack -> quiz round */
   await page.evaluate(() => { KL.nav.go('home'); });
   await page.click('.level[data-n="1"]');
@@ -108,11 +154,13 @@ const { chromium } = require('playwright');
     badges: document.querySelectorAll('.badge-box').length,
     packs: KL.data.allPacks.length
   }));
-  if (chart.rows !== chart.packs || chart.dots !== chart.packs * 3 || chart.badges !== 5 || chart.won !== 3) {
+  if (chart.rows !== chart.packs || chart.dots !== chart.packs * 3 || chart.badges !== 8 || chart.won !== 3) {
     errors.push('sticker chart wrong: ' + JSON.stringify(chart));
   }
   console.log('sticker chart ok', JSON.stringify(chart));
+  },
 
+  async mission(page, errors) {
   /* daily mission: first mission = 3 new words, then a quiz, then "done"; streak and review days */
   await page.goto('file://' + path.resolve(__dirname, '..', 'index.html'));
   await page.evaluate(() => { window.localStorage.clear(); });
@@ -264,7 +312,9 @@ const { chromium } = require('playwright');
   const expectedRows = await page.evaluate(() => KL.data.levels.reduce((n, L) => n + Math.ceil(L.packs.length / 2), 0));
   if (guide.rows !== expectedRows || guide.sections !== 6 || !guide.packsListed) errors.push('guide wrong: ' + JSON.stringify(guide));
   console.log('parent guide ok', JSON.stringify(guide));
+  },
 
+  async grammarData(page, errors) {
   /* grammar lessons: data is sound, a lesson renders, its quiz can be won and awards stars */
   await page.goto('file://' + path.resolve(__dirname, '..', 'index.html'));
   await page.evaluate(() => { window.localStorage.clear(); });
@@ -302,10 +352,10 @@ const { chromium } = require('playwright');
       KL.screens.grammar(L, g); KL.screens.grammarQuiz(L, g);
     });
     const perLevel = KL.data.levels.map((L) => KL.data.grammar.filter((g) => g.level === L.n).length);
-    if (perLevel.some((n) => n < 3)) bad.push('every level needs at least 3 lessons: ' + perLevel);
+    if (perLevel.some((n, i) => n < (i < 5 ? 3 : 1))) bad.push('too few lessons in a stage: ' + perLevel);
     return { lessons: ids.length, perLevel, bad };
   });
-  if (gcheck.bad.length || gcheck.lessons !== 22) errors.push('grammar data: ' + JSON.stringify(gcheck));
+  if (gcheck.bad.length || gcheck.lessons !== 26) errors.push('grammar data: ' + JSON.stringify(gcheck));
   /* every lesson has a table and a remember box; the gender lessons have three coloured columns */
   const lessonView = await page.evaluate(() => KL.data.grammar.map((g) => {
     const L = KL.data.levels.find((x) => x.n === g.level);
@@ -316,53 +366,10 @@ const { chromium } = require('playwright');
   const gen = (id) => lessonView.find((v) => v.id === id);
   if (lessonBad.length || gen('artikel').g !== '111' || gen('mein').g !== '111' || gen('mein').table !== 2 || !gen('mein').tds) errors.push('grammar view: ' + JSON.stringify(lessonView));
   console.log('grammar lessons readable', lessonView.map((v) => v.id + ':' + v.table).join(' '));
-  await page.evaluate(() => { KL.core.store.toggleUnlockAll(); KL.nav.go('home'); });
-  await page.click('.level[data-n="1"]');
-  /* play whole practice rounds like a child: choose, build the sentence, type the word */
-  async function solveRound(id) {
-    await page.evaluate((lid) => { const g = KL.data.grammar.find((x) => x.id === lid); KL.nav.go('grammar', KL.data.levels.find((l) => l.n === g.level), g); }, id);
-    await page.click('#quiz');
-    const kinds = new Set();
-    const total = await page.evaluate((lid) => Math.min(6, KL.data.grammar.find((x) => x.id === lid).quiz.length), id);
-    for (let i = 0; i < total; i++) {
-      await page.waitForFunction((n) => document.querySelector('.scorebar span').textContent.includes('Frage ' + n + ' /'), i + 1, { timeout: 8000 });
-      const step = await page.evaluate((lid) => {
-        const g = KL.data.grammar.find((x) => x.id === lid);
-        const opts = [...document.querySelectorAll('.opt')].map((b) => b.textContent.trim());
-        if (opts.length) {
-          const prompt = document.querySelector('.grammar-q').textContent.trim();
-          const q = g.quiz.find((x) => Array.isArray(x) && x[0] === prompt && x.slice(1).every((o) => opts.includes(o)));
-          return { kind: 'choice', value: q[1] };
-        }
-        if (document.getElementById('answer')) {
-          const prompt = document.querySelector('.grammar-q').textContent.trim();
-          return { kind: 'type', value: g.quiz.find((x) => !Array.isArray(x) && x.prompt === prompt).answer };
-        }
-        const en = document.querySelector('.q .en').textContent;
-        return { kind: 'order', value: g.quiz.find((x) => x.type === 'order' && x.en === en).de };
-      }, id);
-      kinds.add(step.kind);
-      if (step.kind === 'choice') await page.click(`.opt:text-is("${step.value.replace(/"/g, '\\"')}")`);
-      else if (step.kind === 'type') { await page.fill('#answer', step.value); await page.click('#check'); }
-      else {
-        for (const tok of step.value.split(' ')) {
-          await page.evaluate((t) => { [...document.querySelectorAll('#bank .tile')].find((b) => b.textContent === t).click(); }, tok);
-        }
-        await page.click('#check');
-      }
-      await page.waitForTimeout(150);
-    }
-    await page.waitForSelector('.res', { timeout: 8000 });
-    return { kinds: [...kinds], stars: await page.evaluate((lid) => KL.core.store.stars('g_' + lid), id) };
-  }
-  const rounds = {};
-  for (const id of ['sein', 'fragen', 'trennbar', 'modal', 'adjektive']) rounds[id] = await solveRound(id);
-  const gstars = rounds.sein.stars;
-  const badRound = Object.keys(rounds).filter((k) => rounds[k].stars !== 3);
-  const mixed = Object.keys(rounds).filter((k) => rounds[k].kinds.length >= 2);
-  if (badRound.length || mixed.length < 3) errors.push('grammar rounds: ' + JSON.stringify(rounds));
-  console.log('grammar ok', JSON.stringify(gcheck), 'rounds', JSON.stringify(rounds));
+  console.log('grammar data ok', JSON.stringify(gcheck));
+  },
 
+  async listen(page, errors) {
   /* listening quiz: stub the voice, answer by the spoken word, check it is recorded */
   await page.evaluate(() => {
     window.__said = [];
@@ -462,7 +469,7 @@ const { chromium } = require('playwright');
 
   /* badges and trophy room */
   const bd = await page.evaluate(() => { KL.nav.go('trophies'); return { all: KL.core.badges.list().length, earned: KL.core.badges.list().filter((b) => b.earned).map((b) => b.id), cards: document.querySelectorAll('.bdg').length }; });
-  if (bd.cards !== bd.all || bd.all !== 19 || bd.earned.indexOf('st1') < 0 && bd.earned.length > 0) errors.push('badges wrong: ' + JSON.stringify(bd));
+  if (bd.cards !== bd.all || bd.all !== 26 || bd.earned.indexOf('st1') < 0 && bd.earned.length > 0) errors.push('badges wrong: ' + JSON.stringify(bd));
   console.log('badges ok', JSON.stringify(bd));
 
   /* sound lab: every sound has a how-to and words; the slow-voice switch is stored and changes the rate */
@@ -477,9 +484,11 @@ const { chromium } = require('playwright');
   const slowOn = await page.evaluate(() => KL.core.store.slowVoice());
   if (!slowOn) errors.push('slow voice switch did not turn on');
   console.log('sound lab ok', JSON.stringify(snd));
+  },
 
-  /* English hints stay hidden on every new screen and question, even after pressing Show English */
+  async hints(page, errors) {
   const vis = (sel) => page.evaluate((q) => { const e = document.querySelector(q); return !!e && getComputedStyle(e).display !== 'none'; }, sel);
+  /* English hints stay hidden on every new screen and question, even after pressing Show English */
   await page.evaluate(() => { const L = KL.data.levels[0]; const p = L.packs.find((x) => !x.story && x.w.length >= 3); window.__hp = p; KL.nav.go('learn', L, p, 0); });
   if (await vis('.fc .en')) errors.push('learn: English visible at start');
   await page.click('#hintbtn');
@@ -523,7 +532,9 @@ const { chromium } = require('playwright');
   const sleft = await page.evaluate(() => document.querySelectorAll('#lines .line.now').length);
   if (sleft !== 0) errors.push('song: stop did not clear highlight');
   console.log('songs ok', JSON.stringify(sg));
+  },
 
+  async boss(page, errors) {
   /* boss round: locked until the level is done, then ten questions; answering all right gives 3 stars and the badge */
   await page.evaluate(() => { window.localStorage.clear(); });
   await page.reload();
@@ -555,9 +566,11 @@ const { chromium } = require('playwright');
   const bossStars = await page.evaluate(() => KL.core.store.stars('boss1'));
   const bossBadge = await page.evaluate(() => KL.core.badges.list().find((b) => b.id === 'boss1').earned);
   const bossBtn = await page.evaluate(() => document.getElementById('mn').textContent);
-  if (bossStars !== 3 || !bossBadge || !/Level 1/.test(bossBtn)) errors.push('boss: stars ' + bossStars + ' badge ' + bossBadge + ' button ' + bossBtn);
+  if (bossStars !== 3 || !bossBadge || !/Stage 1/.test(bossBtn)) errors.push('boss: stars ' + bossStars + ' badge ' + bossBadge + ' button ' + bossBtn);
   console.log('boss round ok', bossStars, bossBadge, bossBtn);
+  },
 
+  async shop(page, errors) {
   /* reward shop: cannot buy without stars; buying spends stars, equips, and changes ball and court */
   await page.evaluate(() => { window.localStorage.clear(); });
   await page.reload();
@@ -592,7 +605,9 @@ const { chromium } = require('playwright');
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
   if (missingFromCache.length || missingOnDisk.length || imgsOnDisk.length || !manifest.icons.length) errors.push('offline: ' + JSON.stringify({ missingFromCache, missingOnDisk, imgsOnDisk }));
   console.log('offline files ok', cached.length);
+  },
 
+  async scramble(page, errors) {
   /* Buchstabensalat: eligible words only, a round can be won by spelling each word right */
   const scr = await page.evaluate(() => {
     const L = KL.data.levels[0];
@@ -622,7 +637,9 @@ const { chromium } = require('playwright');
   const scrRes = await page.evaluate(() => document.querySelector('.res .sub').textContent);
   if (!new RegExp('^' + scr.total + ' of ' + scr.total).test(scrRes)) errors.push('scramble round expected all right, got: ' + scrRes);
   console.log('scramble ok', scrRes);
+  },
 
+  async profile(page, errors) {
   /* profile on the map, and the 7-day report counts answers */
   await page.evaluate(() => { window.localStorage.clear(); });
   await page.reload();
@@ -706,7 +723,91 @@ const { chromium } = require('playwright');
   if (a1.nw !== 1 || a1.unseen !== a0.cards - 1 || !a1.detail.includes(firstDe)) errors.push('album after one word: ' + JSON.stringify(a1));
   await page.click('#b');
   console.log('album ok', JSON.stringify({ cards: a0.cards, after: a1.nw }));
+  },
 
+  /* Level 1 / Level 2 wrapper on the map, and the YouTube searches of every stage */
+  async courses(page, errors) {
+    const c = await page.evaluate(() => ({
+      heads: [...document.querySelectorAll('.course')].map((h) => h.textContent.trim()),
+      stages: document.querySelectorAll('.level').length,
+      noCourse: KL.data.levels.filter((L) => !KL.data.courses.some((x) => x.n === L.course)).length,
+      gated: !KL.core.store.isOpen(KL.data.levels[5])
+    }));
+    if (c.heads.length !== 2 || c.stages !== 8 || c.noCourse || !c.gated) errors.push('courses: ' + JSON.stringify(c));
+    await page.evaluate(() => { KL.data.levels[4].packs.forEach((p) => KL.core.store.award(p.id, 1)); KL.nav.go('home'); });
+    await page.click('.level[data-n="6"]');
+    if (!/Stage 6/.test(await page.textContent('h1'))) errors.push('stage 6 should open after stage 5 is done');
+    const v = await page.evaluate(() => KL.data.levels.map((L) => {
+      KL.nav.go('levelMenu', L);
+      const a = [...document.querySelectorAll('a.yt')];
+      return a.length === 3 && a.every((x) => x.href.startsWith('https://www.youtube.com/results?search_query=') && x.target === '_blank' && /noopener/.test(x.rel));
+    }));
+    if (v.length !== 8 || v.includes(false)) errors.push('youtube links: ' + JSON.stringify(v));
+    console.log('courses and videos ok', JSON.stringify(c.heads));
+  },
+
+  /* Repeat after me: record with a fake microphone, hear it back, finish a round; then without a microphone */
+  async echo(page, errors) {
+    await page.evaluate(() => { window.__said = []; KL.core.speech.say = (t, slow) => window.__said.push([t, !!slow]); });
+    await page.click('#echo');
+    await page.click('#hear');
+    await page.click('#slow');
+    const said = await page.evaluate(() => window.__said);
+    if (said.length !== 2 || said[0][1] || !said[1][1] || said[0][0] !== said[1][0]) errors.push('echo voice: ' + JSON.stringify(said));
+    if (await page.evaluate(() => getComputedStyle(document.querySelector('.fc .en')).display) !== 'none') errors.push('echo: English visible at start');
+    await page.click('#rec');
+    await page.waitForSelector('#mine:not([disabled])', { timeout: 9000 });
+    for (let i = 0; i < 8; i++) await page.click('#good');
+    await page.waitForSelector('.res');
+    const n = await page.evaluate(() => KL.core.store.echoCount());
+    if (n !== 8) errors.push('echo count should be 8, got ' + n);
+    const noMic = await page.evaluate(() => {
+      const keep = window.MediaRecorder;
+      window.MediaRecorder = undefined;
+      const L = KL.data.levels[0];
+      KL.nav.go('echo', L, L.packs[0], 0);
+      const r = { rec: !!document.getElementById('rec'), say: !!document.querySelector('.echo-say') };
+      window.MediaRecorder = keep;
+      return r;
+    });
+    if (noMic.rec || !noMic.say) errors.push('echo without microphone: ' + JSON.stringify(noMic));
+    console.log('repeat after me ok', n);
+  },
+
+  async rounds1(page, errors) { await playRounds(page, errors, ['sein', 'fragen']); },
+
+  async rounds2(page, errors) { await playRounds(page, errors, ['trennbar', 'modal']); },
+
+  async rounds3(page, errors) { await playRounds(page, errors, ['adjektive', 'akk']); },
+
+  async rounds4(page, errors) { await playRounds(page, errors, ['dass']); },
+};
+
+(async () => {
+  const wanted = process.argv.slice(2);
+  const unknown = wanted.filter((n) => !parts[n]);
+  if (unknown.length) { console.error('Unknown part:', unknown.join(', '), '\nParts:', Object.keys(parts).join(' ')); process.exit(1); }
+  const queue = wanted.length ? wanted : Object.keys(parts);
+  const browser = await chromium.launch({ args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] });
+  const failed = [];
+  async function run(name) {
+    const errors = [];
+    const context = await browser.newContext({ viewport: { width: 390, height: 800 } });
+    const page = await context.newPage();
+    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    const t0 = Date.now();
+    try {
+      await page.goto('file://' + path.resolve(__dirname, '..', 'index.html'));
+      await parts[name](page, errors);
+    } catch (e) { errors.push(String(e.stack || e)); }
+    await context.close();
+    console.log((errors.length ? 'FAIL ' : 'PASS ') + name + ' ' + Math.round((Date.now() - t0) / 1000) + 's');
+    if (errors.length) failed.push({ name, errors });
+  }
+  const todo = queue.slice();
+  await Promise.all(Array.from({ length: AT_ONCE }, async () => { while (todo.length) await run(todo.shift()); }));
   await browser.close();
-  if (errors.length || report.bad.length) { console.error(errors, report.bad); process.exit(1); }
+  if (failed.length) { failed.forEach((f) => console.error('\n' + f.name, f.errors)); process.exit(1); }
+  console.log('all ' + queue.length + ' parts passed');
 })();
