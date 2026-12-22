@@ -52,7 +52,7 @@
   <h2>Settings</h2>
   <div class="col">
     <button class="btn ghost small" id="unl">${store.unlockAll() ? '🔒 Lock stages again' : '🔓 Open all stages (free pace)'}</button>
-    <button class="btn ghost small" id="voicecheck">🔊 Voice check: is German speech available?</button>
+    <button class="btn ghost small" id="voicecheck">🔊 Voice check</button>
     <div id="resetbox"><button class="btn ghost small" id="reset">🗑️ Reset all progress</button></div>
   </div>`;
 

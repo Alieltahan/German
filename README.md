@@ -47,7 +47,7 @@ Each pack has up to four modes:
 
 **English hints** are hidden by default (flashcard translation, conversation lines and scene, story lines, grammar examples). A 👁️ Show English button reveals them on that screen only; every new card or question starts hidden again.
 
-**Review sheet** (`review.html`): every German text in the game (words, dialogues, stories, grammar, sounds) in tables with a correction column, printable or as a CSV, so a native speaker can check it. **Voice check** (Parents' corner): shows whether the device has a German voice and plays a test sentence.
+**Review sheet** (`review.html`): every German text in the game (words, dialogues, stories, grammar, sounds) in tables with a correction column, printable or as a CSV, so a native speaker can check it. **Voice check** (Parents' corner): checks that the recorded voice loads, shows the device's backup voice and plays a test sentence.
 
 **Songs** (Reime & Lieder): five short chants (counting, good morning, basketball, colours, and the traditional *Alle meine Entchen*) with a sing-along that highlights each line. The chants are original; no copyrighted lyrics.
 
@@ -92,13 +92,15 @@ css/
 js/
   namespace.js        creates the single global object KL
   data/               schema.js (helpers), courses.js (Level 1 and 2), level1.js ... level8.js (one file per stage), words2.js (12 extra A2 word packs for stages 6 to 8), grammar*.js (lessons), videos.js
-  core/               utils, storage (progress), speech (German voice), router, progress reports, textmatch (answer checking)
+  core/               utils, storage (progress), voice (recorded German), speech (recorded voice with the device voice as backup), router, progress reports, textmatch (answer checking)
   components/         ui.js (stars, answer buttons, court animation, chat bubbles), typing.js, tiles.js
   screens/            home, levelMenu, packMenu, learn, game, talk, read, result
   app.js              start-up
+audio/                the recorded voice, one bundle per pack (made by tools/voice)
 assets/img/           drawn SVG pictures used instead of emoji where emoji fit poorly
 stickers.html         printable sticker chart (uses js/stickers.js, css/stickers.css)
 guide.html            printable parent guide: session plan, pace table, offline activities, pronunciation cheat sheet
+tools/voice/          lists every spoken phrase and records it
 tests/smoke.js        headless browser check (node tests/smoke.js, needs Playwright)
 ```
 
@@ -114,7 +116,8 @@ A story pack has `story: { title, lines: [[german, english]], qs: [[question, ri
 ## Good to know
 
 - **The German text has not been reviewed by a native speaker.** Vocabulary, sentences and pronunciation guides were written by an AI and checked carefully, but a German teacher or tutor should skim them before the child relies on them.
-- **Sound** uses the browser's built-in German text-to-speech. If a device has no German voice, the speaker button may sound English and the game shows a notice.
+- **Sound** is a recorded German voice: "Thorsten", a free AI voice (CC0, [Thorsten-Voice](https://github.com/thorstenMueller/Thorsten-Voice), made with Piper). Every phrase is an MP3 inside `audio/<bundle>.js`, loaded when first needed. If one can't load, the browser's own German voice is used instead.
+- **After changing German text**, run the two commands at the top of `tools/voice/make_voice.py` and bump `AUDIO` in `sw.js`. `tools/voice/sounds.json` corrects words the voice says wrong. The smoke test fails if a phrase has no recording.
 - **Pronunciation guides** ("say it like...") are written for English speakers and are only approximations.
 - **Progress** (stars) is saved in the browser's local storage on that one device. Clearing browser data resets it.
 - There is no microphone or speech-recognition feature.
