@@ -28,3 +28,13 @@
   document.getElementById('print').onclick = () => { try { window.print(); } catch (e) { /* ignore */ } };
   render();
 })(window.KL);
+
+/* the sticker chart title shows the ball he chose in the shop */
+(function (KL) {
+  try {
+    const sh = KL.core.store.shop();
+    const b = KL.data.shop.balls.find((x) => x.id === sh.ball);
+    const el = document.getElementById('passball');
+    if (b && el) el.textContent = b.emoji;
+  } catch (e) { /* keep the basketball */ }
+})(window.KL);
