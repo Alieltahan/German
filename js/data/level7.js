@@ -3,7 +3,7 @@
   const { W, D } = KL.data;
 
   KL.data.addLevel(
-{n:7,course:2,name:'Bundesliga',en:'Pro League',emoji:'🏟️',desc:'In the city, at the doctor, making plans, messages, 2 articles',packs:[
+{n:7,course:2,name:'Bundesliga',en:'Pro League',emoji:'🏟️',desc:'City, nature, body, opposites, messages, 2 articles',packs:[
  {id:'stadt2',title:'In der Stadt',sub:'Getting around',emoji:'🚉',
   w:[
    ['die U-Bahn','the underground','🚇','dee OO-bahn','The "h" is silent. It only makes the "a" long.'],

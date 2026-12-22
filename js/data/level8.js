@@ -3,7 +3,7 @@
   const { W, D } = KL.data;
 
   KL.data.addLevel(
-{n:8,course:2,name:'Champions League',en:'Champions League',emoji:'🏆',desc:'Opinions, healthy life, describing people, holidays, 2 texts to read',packs:[
+{n:8,course:2,name:'Champions League',en:'Champions League',emoji:'🏆',desc:'Opinions, useful verbs, how often, holidays, 2 texts',packs:[
  {id:'meinung2',title:'Meinung sagen',sub:'Say what you think',emoji:'🗣️',
   w:[
    ['Ich finde das toll.','I think that is great.','👍','ikh FIN-deh dahs tol','"o" is short.'],

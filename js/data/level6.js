@@ -3,7 +3,7 @@
   const { W, D } = KL.data;
 
   KL.data.addLevel(
-{n:6,course:2,name:'Jugendliga',en:'Youth League',emoji:'🧢',desc:'School subjects, the bakery, my day, birthdays, 2 articles',packs:[
+{n:6,course:2,name:'Jugendliga',en:'Youth League',emoji:'🧢',desc:'School, food, family, birthdays, 2 articles',packs:[
  {id:'sch2',title:'Schulfächer',sub:'Subjects and school things',emoji:'🎒',
   w:[
    ['Mathe','maths','➗','MAH-teh','"th" is just a "t".'],
