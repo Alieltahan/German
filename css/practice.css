@@ -11,3 +11,9 @@
 .tile{background:#fff;color:var(--navy);font-weight:800;font-size:20px;padding:10px 14px;border-radius:12px;box-shadow:0 3px 0 #e0d3bb;border:2px solid transparent}
 .tile.placed{background:#fff1e3;border-color:var(--orange2)}
 .tile:disabled,.btn:disabled,.key:disabled{opacity:.6;cursor:default}
+.letters{margin:6px 0}
+.lslots,.lbank{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:52px;padding:8px;border-radius:14px}
+.lslots{background:#fff;border:3px dashed #e3d5bd;margin-bottom:10px}
+.lt{min-width:44px;height:48px;border-radius:12px;border:3px solid var(--navy);background:#fff;font:inherit;font-weight:800;font-size:24px;color:var(--navy);cursor:pointer;padding:0 8px;box-shadow:0 3px 0 #e6d9c3}
+.lt.placed{background:#fff1e3;border-color:var(--orange)}
+.lt:disabled{opacity:.8}
