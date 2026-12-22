@@ -1,6 +1,6 @@
 # Korb-Liga: Basketball Deutsch 🏀
 
-A small, free German-learning game for children (made for a 7-year-old), with a basketball theme. 78 packs in two levels: Level 1 (stages 1 to 5, the basics) and Level 2 (stages 6 to 8, going deeper).
+A small, free German-learning game for children (made for a 7-year-old), with a basketball theme. 168 packs in two levels: Level 1 (stages 1 to 5, the basics) and Level 2 (stages 6 to 16, the whole A2 word and grammar list of the Goethe-Institut).
 It is plain HTML, CSS and JavaScript. No installs, no server, no account.
 
 ## What is inside
@@ -25,15 +25,15 @@ Each pack has up to four modes:
 
 **Grammatik** (grammar): short lessons, each with a plain explanation, a colour-coded table (blue der, red die, green das), a Remember box and a Watch out note, at the bottom of the level pages (sein, haben, der/die/das, mein/meine, plural, verb in second place, ich möchte, past tense, weil). Each has a kid-friendly explanation with spoken examples and a short shooting quiz that earns stars.
 
-**Where Level 2 comes from**: topics and grammar were chosen from the Goethe-Institut's public A2 exam description for young people (*Fit in Deutsch 2*, topic, word and grammar lists). All sentences and articles are original. It is a first part of A2, not a full exam course, and not connected to the Goethe-Institut.
+**Where Level 2 comes from**: topics and grammar were chosen from the Goethe-Institut's public A2 exam description for young people (*Fit in Deutsch 2*, topic, word and grammar lists). All sentences and articles are original. Every word of the alphabetical A2 list and every topic of its grammar list appears in the game. It has no writing or speaking tasks like the real exam, and it is not connected to the Goethe-Institut.
 
 **Repeat after me** (Nachsprechen): the voice says a word, the child says it out loud, then taps Next. Play repeats the word. On the map (8 mixed words) and in every pack.
 
 **YouTube practice / Songs**: every stage page links to three YouTube searches that match its topic. They are searches, not fixed videos, so a grown-up should pick the video. The list is in `js/data/videos.js`.
 
-**More grammar practice**: 29 lessons across all eight stages. A practice round picks 6 random items from a lesson, mixing four kinds of exercise so it never feels repetitive: choose the word, build the sentence from tiles, type the missing word, and spot the wrong sentence. The extra exercises and new lessons live in `js/data/grammar2.js` and, for Level 2, `js/data/grammar3.js`.
+**More grammar practice**: 47 lessons across all sixteen stages. A practice round picks 6 random items from a lesson, mixing four kinds of exercise so it never feels repetitive: choose the word, build the sentence from tiles, type the missing word, and spot the wrong sentence. The extra exercises and new lessons live in `js/data/grammar2.js` and, for Level 2, `js/data/grammar3.js` to `grammar5.js`.
 
-**Hören** (listening): hear a German word or sentence and pick the English meaning; results feed the spaced review. In stories, **Read all** reads every line aloud and highlights the current one (tap again to stop).
+**Hören** (listening): hear a German word or sentence and pick the English meaning; results feed the spaced review. In stories, **Read all** reads every line aloud and highlights the current one (tap again to stop). **Listening stories** (12, from stage 9): the text stays hidden until **Show the text**, so he listens first. In a level file this is `listen: true` in the story.
 
 **Wortschatz-Album**: all words as collectible cards on one page, shaded by how well each is known (not met, new, learning, strong, mastered), with tap-to-hear details. Reached from the map.
 
@@ -91,7 +91,7 @@ css/
   screens.css         level map, flashcards, court, conversation, story
 js/
   namespace.js        creates the single global object KL
-  data/               schema.js (helpers), courses.js (Level 1 and 2), level1.js ... level8.js (one file per stage), words2.js (12 extra A2 word packs for stages 6 to 8), grammar*.js (lessons), videos.js
+  data/               schema.js (helpers), courses.js (Level 1 and 2), level1.js ... level16.js (one file per stage), words2.js (12 extra A2 word packs for stages 6 to 8), grammar*.js (lessons), videos.js
   core/               utils, storage (progress), voice (recorded German), speech (recorded voice with the device voice as backup), router, progress reports, textmatch (answer checking)
   components/         ui.js (stars, answer buttons, court animation, chat bubbles), typing.js, tiles.js
   screens/            home, levelMenu, packMenu, learn, game, talk, read, result
