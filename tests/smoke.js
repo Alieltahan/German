@@ -155,7 +155,7 @@ const parts = {
     badges: document.querySelectorAll('.badge-box').length,
     packs: KL.data.allPacks.length
   }));
-  if (chart.rows !== chart.packs || chart.dots !== chart.packs * 3 || chart.badges !== 8 || chart.won !== 3) {
+  if (chart.rows !== chart.packs || chart.dots !== chart.packs * 3 || chart.badges !== 16 || chart.won !== 3) {
     errors.push('sticker chart wrong: ' + JSON.stringify(chart));
   }
   console.log('sticker chart ok', JSON.stringify(chart));
@@ -471,7 +471,7 @@ const parts = {
 
   /* badges and trophy room */
   const bd = await page.evaluate(() => { KL.nav.go('trophies'); return { all: KL.core.badges.list().length, earned: KL.core.badges.list().filter((b) => b.earned).map((b) => b.id), cards: document.querySelectorAll('.bdg').length }; });
-  if (bd.cards !== bd.all || bd.all !== 26 || bd.earned.indexOf('st1') < 0 && bd.earned.length > 0) errors.push('badges wrong: ' + JSON.stringify(bd));
+  if (bd.cards !== bd.all || bd.all !== 42 || bd.earned.indexOf('st1') < 0 && bd.earned.length > 0) errors.push('badges wrong: ' + JSON.stringify(bd));
   console.log('badges ok', JSON.stringify(bd));
 
   /* sound lab: every sound has a how-to and words; the slow-voice switch is stored and changes the rate */
@@ -735,7 +735,7 @@ const parts = {
       noCourse: KL.data.levels.filter((L) => !KL.data.courses.some((x) => x.n === L.course)).length,
       gated: !KL.core.store.isOpen(KL.data.levels[5])
     }));
-    if (c.heads.length !== 2 || c.stages !== 8 || c.noCourse || !c.gated) errors.push('courses: ' + JSON.stringify(c));
+    if (c.heads.length !== 2 || c.stages !== 16 || c.noCourse || !c.gated) errors.push('courses: ' + JSON.stringify(c));
     await page.evaluate(() => { KL.data.levels[4].packs.forEach((p) => KL.core.store.award(p.id, 1)); KL.nav.go('home'); });
     await page.click('.level[data-n="6"]');
     if (!/Stage 6/.test(await page.textContent('h1'))) errors.push('stage 6 should open after stage 5 is done');
@@ -744,7 +744,7 @@ const parts = {
       const a = [...document.querySelectorAll('a.yt')];
       return a.length === 3 && a.every((x) => x.href.startsWith('https://www.youtube.com/results?search_query=') && x.target === '_blank' && /noopener/.test(x.rel));
     }));
-    if (v.length !== 8 || v.includes(false)) errors.push('youtube links: ' + JSON.stringify(v));
+    if (v.length !== 16 || v.includes(false)) errors.push('youtube links: ' + JSON.stringify(v));
     console.log('courses and videos ok', JSON.stringify(c.heads));
   },
 
@@ -834,6 +834,49 @@ const parts = {
     if (!ok) errors.push('the recorded voice does not load offline');
     console.log('offline voice ok');
   },
+
+  /* Listening stories: the text (and the English) is hidden until he asks for it; the questions still work */
+  async stories(page, errors) {
+    const n = await page.evaluate(() => KL.data.allPacks.filter((p) => p.story && p.story.listen).length);
+    if (n !== 12) errors.push('listening stories: ' + n);
+    await page.evaluate(() => {
+      window.__lines = 0; KL.core.speech.sayLines = (t) => { window.__lines = t.length; return () => {}; };
+      const L = KL.data.levels.find((l) => l.n === 9); const p = KL.data.findPack('hoer9a'); window.__p = p;
+      KL.nav.go('packMenu', L, p);
+    });
+    if (!/listen to the story/.test(await page.textContent('#read'))) errors.push('listening story button text');
+    await page.click('#read');
+    const seen = () => page.evaluate(() => [...document.querySelectorAll('#lines .de')].filter((e) => e.offsetParent).length + '|' + [...document.querySelectorAll('#lines .hint-en')].filter((e) => e.offsetParent).length);
+    if (await seen() !== '0|0') errors.push('listening text should start hidden: ' + await seen());
+    if (await page.isVisible('#hintbtn')) errors.push('Show English should wait for the text');
+    await page.click('#all');
+    if (await page.evaluate(() => window.__lines) !== 6) errors.push('listening story did not play');
+    await page.click('#showtext');
+    if (await seen() !== '6|0') errors.push('English should still be hidden: ' + await seen());
+    await page.click('#hintbtn');
+    if (await seen() !== '6|6') errors.push('text did not show: ' + await seen());
+    await page.click('#quiz');
+    for (let i = 0; i < 3; i++) {
+      await page.waitForFunction((k) => document.querySelector('.scorebar span').textContent.includes('Frage ' + k), i + 1);
+      const right = await page.evaluate((k) => window.__p.story.qs[k][1], i);
+      await page.click(`.opt:text-is("${right}")`);
+    }
+    await page.waitForSelector('.res', { timeout: 6000 });
+    if (await page.evaluate(() => KL.core.store.stars('hoer9a')) !== 3) errors.push('listening story stars');
+    console.log('listening stories ok', n);
+  },
+
+  async rounds6(page, errors) { await playRounds(page, errors, ['wechsel', 'konnte', 'annas']); },
+
+  async rounds7(page, errors) { await playRounds(page, errors, ['dieser', 'datum', 'perfekt2']); },
+
+  async rounds8(page, errors) { await playRounds(page, errors, ['ihm', 'zeitw', 'trotz']); },
+
+  async rounds9(page, errors) { await playRounds(page, errors, ['hoeflich', 'ortw', 'fuerohne']); },
+
+  async rounds10(page, errors) { await playRounds(page, errors, ['lieber', 'ihrform', 'euer']); },
+
+  async rounds11(page, errors) { await playRounds(page, errors, ['wem', 'wortbau', 'kam']); },
 
   async rounds1(page, errors) { await playRounds(page, errors, ['sein', 'fragen']); },
 

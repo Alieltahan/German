@@ -23,8 +23,11 @@
     KL.ui.bindHints();
     const show = document.getElementById('showtext');
     if (show) {
+      const hint = document.getElementById('hintbtn');
+      hint.hidden = true;
       show.onclick = () => {
         const hidden = document.getElementById('lines').classList.toggle('secret');
+        hint.hidden = hidden;
         show.textContent = hidden ? '👁️ Show the text' : '🙈 Hide the text';
       };
     }
