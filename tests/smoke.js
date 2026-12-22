@@ -274,6 +274,7 @@ const parts = {
   /* real click-through of a practice round: one noun, one word, one sentence */
   await page.evaluate(() => {
     window.__said = '';
+    KL.core.voice.ready = () => Promise.reject(new Error('use the device voice'));
     window.speechSynthesis.speak = (u) => { window.__said = u.text; };
     const W = KL.data.W;
     const pack = { id: '_t', title: 'Test', emoji: '🧪', review: true, w: [
@@ -759,6 +760,79 @@ const parts = {
     const end = await page.evaluate(() => ({ n: KL.core.store.echoCount(), said: window.__said.length }));
     if (end.n !== 8 || end.said !== 9) errors.push('echo round: ' + JSON.stringify(end));
     console.log('repeat after me ok', JSON.stringify(end));
+  },
+
+  /* The recorded voice: every phrase has a clip, it plays without a tap on that very word, slow mode slows it down,
+     a newer word silences an older one, and the device voice steps in when a recording is missing */
+  async voice(page, errors) {
+    const phrases = require('../tools/voice/texts.js');
+    const fsAudio = path.resolve(__dirname, '..', 'audio');
+    const index = await page.evaluate(() => KL.data.voiceIndex);
+    const want = Object.entries(phrases).flatMap(([b, list]) => list.map(([k, t]) => b + ' ' + k + ' ' + t));
+    const missing = want.filter((x) => { const [b, k] = x.split(' '); return !(index[b] || '').split(' ').includes(k); });
+    if (missing.length) errors.push('no recording for ' + missing.length + ' phrases, e.g. ' + missing.slice(0, 3).join(' | '));
+    const wrong = Object.keys(index).filter((b) => {
+      const f = path.join(fsAudio, b + '.js');
+      if (!fs.existsSync(f)) return true;
+      const clips = [...fs.readFileSync(f, 'utf8').matchAll(/^"([a-z0-9]+)":"([^"]+)"/gm)];
+      return clips.map((m) => m[1]).join(' ') !== index[b] || clips.some((m) => m[2].length < 2000);
+    });
+    if (wrong.length) errors.push('audio bundles do not match the index: ' + wrong.join(', '));
+    const extra = fs.readdirSync(fsAudio).filter((f) => !index[f.replace('.js', '')]);
+    if (extra.length) errors.push('unused audio files: ' + extra.join(', '));
+
+    await page.evaluate(() => {
+      window.__log = []; window.__device = [];
+      const play = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function () {
+        if (this.src.startsWith('data:audio/mpeg')) {
+          window.__log.push({ src: this.src.length, rate: this.playbackRate });
+          this.addEventListener('ended', () => { window.__ended = (window.__ended || 0) + 1; }, { once: true });
+        }
+        return play.call(this).catch((e) => { if (e.name !== 'AbortError') window.__log.push({ err: e.name }); throw e; });
+      };
+      speechSynthesis.speak = (u) => window.__device.push(u.text);
+    });
+    await page.click('h1');
+    await page.evaluate(() => KL.nav.go('learn', KL.data.levels[0], KL.data.levels[0].packs[0], 0));
+    await page.waitForFunction(() => window.__ended === 1, null, { timeout: 8000 });
+    await page.evaluate(() => { KL.core.store.setSlowVoice(true); KL.core.speech.say('der Hund'); KL.core.speech.say('Guten Morgen!'); });
+    await page.waitForFunction(() => window.__log.length === 2, null, { timeout: 5000 });
+    await page.waitForTimeout(300);
+    const log = await page.evaluate(() => window.__log);
+    if (log.length !== 2 || log[0].rate !== 1 || log[1].rate !== 0.75 || log.some((x) => x.err)) errors.push('playback: ' + JSON.stringify(log));
+    await page.evaluate(() => KL.core.speech.say('Das hier ist neu!'));
+    await page.waitForFunction(() => window.__device.length > 0, null, { timeout: 3000 });
+    const dev = await page.evaluate(() => window.__device);
+    if (dev.join() !== 'Das hier ist neu') errors.push('device backup: ' + JSON.stringify(dev));
+    console.log('recorded voice ok', want.length, 'phrases', JSON.stringify(log));
+  },
+
+  /* Served over http, the voice is saved in the background and still plays without internet */
+  async offline(page, errors) {
+    const root = path.resolve(__dirname, '..');
+    const types = { '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.html': 'text/html' };
+    const server = require('http').createServer((q, r) => {
+      const f = path.join(root, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html'));
+      if (!f.startsWith(root) || !fs.existsSync(f)) { r.writeHead(404); r.end(); return; }
+      r.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' });
+      fs.createReadStream(f).pipe(r);
+    });
+    await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
+    try {
+      await page.goto('http://127.0.0.1:' + server.address().port + '/');
+      const n = await page.evaluate(() => Object.keys(KL.data.voiceIndex).length);
+      let saved = 0;
+      for (let i = 0; i < 80 && saved < n; i++) {
+        await page.waitForTimeout(250);
+        saved = await page.evaluate(async () => { const k = (await caches.keys()).find((x) => x.includes('audio')); return k ? (await (await caches.open(k)).keys()).length : 0; });
+      }
+      if (saved !== n) errors.push('voice saved for offline: ' + saved + ' of ' + n);
+    } finally { server.closeAllConnections(); server.close(); }
+    await page.reload();
+    const ok = await page.evaluate(() => KL.core.voice.ready('der Hund').then(() => true, () => false));
+    if (!ok) errors.push('the recorded voice does not load offline');
+    console.log('offline voice ok');
   },
 
   async rounds1(page, errors) { await playRounds(page, errors, ['sein', 'fragen']); },
