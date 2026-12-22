@@ -42,7 +42,7 @@ Each pack has up to four modes:
 
 **Boss rounds**: at the top of each level page, 10 mixed questions from the whole level (picture to German, listening, conversation replies). It unlocks when every pack of the level has a star and earns its own stars plus a badge.
 
-**Reward shop**: stars can be spent once on ball emojis and court colours (stored on the device). Spending never lowers the pack stars that unlock levels or the sticker chart.
+**Reward shop**: stars can be spent once on balls and court colours (stored on the device). Each ball changes the whole game in every quiz: volleyball (net), soccer (goals), tennis (net and lines), softball (glove), space ball (portal) and star ball (bucket), each with its own field colours, its own ball flight and a German cheer (Korb!, Punkt!, Tor!, Treffer!). Spending never lowers the pack stars that unlock levels or the sticker chart.
 
 **Offline and install**: when served over https (for example GitHub Pages) or localhost, a service worker (`sw.js`) caches the whole game so it works without internet, and `manifest.webmanifest` lets it be added to a home screen. When you change any file, bump `CACHE` in `sw.js` so devices fetch the new version; the smoke test checks that every file the game loads is in the cache list.
 
