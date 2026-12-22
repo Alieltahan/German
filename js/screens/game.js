@@ -29,7 +29,7 @@
       KL.ui.bindOptions(opts, (o) => o === w, (ok) => {
         if (ok) score++;
         KL.core.store.recordWord(w.de, ok);
-        KL.ui.feedback(ok ? KL.ui.good('Korb! 🎉 Super!') : KL.ui.bad('Fast! It is <b>' + esc(w.de) + '</b>'));
+        KL.ui.feedback(ok ? KL.ui.good(KL.ui.cheer() + ' 🎉 Super!') : KL.ui.bad('Fast! It is <b>' + esc(w.de) + '</b>'));
         say(w.de);
         KL.ui.shoot(ok);
         setTimeout(() => {

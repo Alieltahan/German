@@ -32,7 +32,7 @@
       const done = (ok, info) => {
         if (ok) score++;
         store.recordWord(w.de, ok && !info.hint);
-        const shown = ok ? KL.ui.good('Korb! 🎉 ' + (info.note || 'Super!'))
+        const shown = ok ? KL.ui.good(KL.ui.cheer() + ' 🎉 ' + (info.note || 'Super!'))
           : KL.ui.bad('Fast! It is <b>' + esc(w.de) + '</b>');
         KL.ui.feedback(shown);
         say(w.de);

@@ -62,7 +62,7 @@
         document.querySelectorAll('.letters button, #lclear').forEach((b) => { b.disabled = true; });
         if (ok) score++;
         store.recordWord(w.de, ok);
-        KL.ui.feedback(ok ? KL.ui.good('Korb! 🎉 ' + esc(w.de)) : KL.ui.bad('Fast! It is <b>' + esc(w.de) + '</b>'));
+        KL.ui.feedback(ok ? KL.ui.good(KL.ui.cheer() + ' 🎉 ' + esc(w.de)) : KL.ui.bad('Fast! It is <b>' + esc(w.de) + '</b>'));
         KL.core.speech.say(w.de);
         KL.ui.shoot(ok);
         setTimeout(() => {

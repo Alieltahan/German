@@ -53,7 +53,7 @@
       KL.ui.bindOptions(q.opts, (o) => o === q.right, (ok) => {
         if (ok) score++;
         if (q.w) store.recordWord(q.w.de, ok);
-        KL.ui.feedback(ok ? KL.ui.good('Korb! 🎉') : KL.ui.bad('Right answer: <b>' + esc(q.right) + '</b>'));
+        KL.ui.feedback(ok ? KL.ui.good(KL.ui.cheer() + ' 🎉') : KL.ui.bad('Right answer: <b>' + esc(q.right) + '</b>'));
         KL.ui.shoot(ok);
         setTimeout(() => {
           idx++;
