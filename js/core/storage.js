@@ -131,9 +131,14 @@
     addEcho() { saved._e = (saved._e || 0) + 1; store.touchDay(); persist(); },
     blitzCount: () => Object.keys(saved._bl || {}).length,
 
-    /* settings: slow voice for the spoken German */
-    slowVoice: () => !!(saved._cfg && saved._cfg.slow),
-    setSlowVoice(on) { saved._cfg = Object.assign(saved._cfg || {}, { slow: !!on }); persist(); },
+    /* settings: voice speed in percent, 50 to 120. The old slow-voice switch (cfg.slow) counts as 70. */
+    voiceSpeed() { const c = saved._cfg || {}; return c.speed || (c.slow ? 70 : 100); },
+    setVoiceSpeed(n) {
+      const speed = Math.min(120, Math.max(50, Math.round(n / 10) * 10)) || 100;
+      saved._cfg = Object.assign(saved._cfg || {}, { speed });
+      delete saved._cfg.slow;
+      persist();
+    },
 
     /* shop: every star ever won can be spent once; items are kept in saved._shop */
     earnedStars: () => Object.keys(saved).filter((k) => k.charAt(0) !== '_' && typeof saved[k] === 'number').reduce((s, k) => s + saved[k], 0),
