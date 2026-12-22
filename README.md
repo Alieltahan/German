@@ -20,7 +20,9 @@ Each pack has up to four modes:
 - **Gespräch**: finish a short conversation by choosing the right reply
 - **Lesen**: read a short story line by line, then answer three questions
 
-**Grammatik** (grammar): nine short lessons, each with a plain explanation, a colour-coded table (blue der, red die, green das), a Remember box and a Watch out note, at the bottom of the level pages (sein, haben, der/die/das, mein/meine, plural, verb in second place, ich möchte, past tense, weil). Each has a kid-friendly explanation with spoken examples and a short shooting quiz that earns stars.
+**Grammatik** (grammar): short lessons, each with a plain explanation, a colour-coded table (blue der, red die, green das), a Remember box and a Watch out note, at the bottom of the level pages (sein, haben, der/die/das, mein/meine, plural, verb in second place, ich möchte, past tense, weil). Each has a kid-friendly explanation with spoken examples and a short shooting quiz that earns stars.
+
+**More grammar practice**: 22 lessons across all five levels (3 to 7 per level). A practice round picks 6 random items from a lesson, mixing four kinds of exercise so it never feels repetitive: choose the word, build the sentence from tiles, type the missing word, and spot the wrong sentence. The extra exercises and new lessons live in `js/data/grammar2.js`.
 
 **Hören** (listening): hear a German word or sentence and pick the English meaning; results feed the spaced review. In stories, **Read all** reads every line aloud and highlights the current one (tap again to stop).
 
