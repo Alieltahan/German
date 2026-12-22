@@ -3,10 +3,33 @@
   const { shuffle, esc } = KL.core.utils;
   const say = KL.core.speech.say;
 
+  /* head cells and body cells can be text or { t, c } where c is m, f or n for the gender colour */
+  const cell = (c, tag) => {
+    const t = typeof c === 'string' ? c : c.t;
+    const cls = typeof c === 'string' ? '' : ' class="g-' + c.c + '"';
+    return `<${tag}${cls}>${esc(t)}</${tag}>`;
+  };
+  function tableHtml(t) {
+    /* in a gender table the body column colours follow the head colours */
+    const colours = t.head.map((h) => (typeof h === 'string' ? '' : h.c));
+    return `<div class="table-wrap"><table class="lesson-table"><thead><tr>${t.rows[0].length > t.head.length ? '<th class="rowlabel"></th>' : ''}${t.head.map((h) => cell(h, 'th')).join('')}</tr></thead>
+    <tbody>${t.rows.map((r) => {
+    const offset = r.length - t.head.length; /* a row may start with a label cell */
+    return '<tr>' + r.map((c, i) => {
+      const col = i - offset >= 0 ? colours[i - offset] : '';
+      return offset > 0 && i === 0 ? `<th class="rowlabel">${esc(c)}</th>` : `<td${col ? ' class="g-' + col + '"' : ''}>${esc(c)}</td>`;
+    }).join('') + '</tr>';
+  }).join('')}</tbody></table></div>`;
+  }
+
   KL.screens.grammar = function (L, g) {
     KL.nav.mount().innerHTML = `${KL.ui.backButton('Level ' + L.n)}
   <h1>${g.emoji} ${esc(g.title)}</h1>
   <div class="lesson-intro">${esc(g.intro)}</div>
+  ${g.table ? tableHtml(g.table) : ''}
+  ${g.rule ? `<div class="lesson-rule"><b>💡 Remember</b><p>${esc(g.rule)}</p></div>` : ''}
+  ${g.trap ? `<div class="lesson-trap"><b>⚠️ Watch out</b><p>${esc(g.trap)}</p></div>` : ''}
+  <h2 class="section-title">Listen and repeat</h2>
   <div class="hint-row">${KL.ui.hintButton()}</div>
   <div id="ex">${g.examples.map((e, i) => `<div class="line"><button class="speak" data-i="${i}" aria-label="Hear example ${i + 1}">🔊</button>
     <div class="tx">${esc(e[0])}<small class="hint-en">${esc(e[1])}</small></div></div>`).join('')}</div>
