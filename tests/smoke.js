@@ -746,32 +746,18 @@ const parts = {
     console.log('courses and videos ok', JSON.stringify(c.heads));
   },
 
-  /* Repeat after me: record with a fake microphone, hear it back, finish a round; then without a microphone */
+  /* Repeat after me: every card speaks by itself, Play repeats it, Next moves on, a round has eight words */
   async echo(page, errors) {
-    await page.evaluate(() => { window.__said = []; KL.core.speech.say = (t, slow) => window.__said.push([t, !!slow]); });
+    await page.evaluate(() => { window.__said = []; KL.core.speech.say = (t) => window.__said.push(t); });
     await page.click('#echo');
     await page.click('#hear');
-    await page.click('#slow');
-    const said = await page.evaluate(() => window.__said);
-    if (said.length !== 2 || said[0][1] || !said[1][1] || said[0][0] !== said[1][0]) errors.push('echo voice: ' + JSON.stringify(said));
-    if (await page.evaluate(() => getComputedStyle(document.querySelector('.fc .en')).display) !== 'none') errors.push('echo: English visible at start');
-    await page.click('#rec');
-    await page.waitForSelector('#mine:not([disabled])', { timeout: 9000 });
-    for (let i = 0; i < 8; i++) await page.click('#good');
+    const first = await page.evaluate(() => ({ said: window.__said, de: document.querySelector('.fc .de').textContent, btns: document.querySelectorAll('#app .row .btn').length, en: getComputedStyle(document.querySelector('.fc .en')).display }));
+    if (first.said.length !== 2 || first.said.some((x) => x !== first.de) || first.btns !== 2 || first.en !== 'none') errors.push('echo card: ' + JSON.stringify(first));
+    for (let i = 0; i < 8; i++) await page.click('#nx');
     await page.waitForSelector('.res');
-    const n = await page.evaluate(() => KL.core.store.echoCount());
-    if (n !== 8) errors.push('echo count should be 8, got ' + n);
-    const noMic = await page.evaluate(() => {
-      const keep = window.MediaRecorder;
-      window.MediaRecorder = undefined;
-      const L = KL.data.levels[0];
-      KL.nav.go('echo', L, L.packs[0], 0);
-      const r = { rec: !!document.getElementById('rec'), say: !!document.querySelector('.echo-say') };
-      window.MediaRecorder = keep;
-      return r;
-    });
-    if (noMic.rec || !noMic.say) errors.push('echo without microphone: ' + JSON.stringify(noMic));
-    console.log('repeat after me ok', n);
+    const end = await page.evaluate(() => ({ n: KL.core.store.echoCount(), said: window.__said.length }));
+    if (end.n !== 8 || end.said !== 9) errors.push('echo round: ' + JSON.stringify(end));
+    console.log('repeat after me ok', JSON.stringify(end));
   },
 
   async rounds1(page, errors) { await playRounds(page, errors, ['sein', 'fragen']); },
@@ -790,7 +776,7 @@ const parts = {
   const unknown = wanted.filter((n) => !parts[n]);
   if (unknown.length) { console.error('Unknown part:', unknown.join(', '), '\nParts:', Object.keys(parts).join(' ')); process.exit(1); }
   const queue = wanted.length ? wanted : Object.keys(parts);
-  const browser = await chromium.launch({ args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] });
+  const browser = await chromium.launch();
   const failed = [];
   async function run(name) {
     const errors = [];
