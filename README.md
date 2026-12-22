@@ -20,7 +20,7 @@ Each pack has up to four modes:
 - **Gespräch**: finish a short conversation by choosing the right reply
 - **Lesen**: read a short story line by line, then answer three questions
 
-**Grammatik** (grammar): nine short lessons at the bottom of the level pages (sein, haben, der/die/das, mein/meine, plural, verb in second place, ich möchte, past tense, weil). Each has a kid-friendly explanation with spoken examples and a short shooting quiz that earns stars.
+**Grammatik** (grammar): nine short lessons, each with a plain explanation, a colour-coded table (blue der, red die, green das), a Remember box and a Watch out note, at the bottom of the level pages (sein, haben, der/die/das, mein/meine, plural, verb in second place, ich möchte, past tense, weil). Each has a kid-friendly explanation with spoken examples and a short shooting quiz that earns stars.
 
 **Hören** (listening): hear a German word or sentence and pick the English meaning; results feed the spaced review. In stories, **Read all** reads every line aloud and highlights the current one (tap again to stop).
 
