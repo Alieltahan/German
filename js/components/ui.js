@@ -62,8 +62,12 @@
   const bad = (t) => `<span style="color:#b6343a">${t}</span>`;
 
   /* basketball court with a ball that flies to the hoop (right answer) or misses (wrong answer) */
-  const courtHtml = () => '<div class="court" id="court" aria-hidden="true"><div class="board"></div>' +
-    '<div class="net"></div><div class="hoop"></div><div class="ball" id="ball">' + (KL.ui.ballEmoji ? KL.ui.ballEmoji() : '🏀') + '</div></div>';
+  const courtHtml = () => {
+    const sport = KL.ui.currentSport ? KL.ui.currentSport() : 'basketball';
+    const scene = KL.ui.sports ? KL.ui.sports[sport].html : '';
+    return '<div class="court sport-' + sport + '" id="court" aria-hidden="true">' + scene +
+      '<div class="ball" id="ball">' + (KL.ui.ballEmoji ? KL.ui.ballEmoji() : '🏀') + '</div></div>';
+  };
 
   function shoot(ok) {
     const ball = document.getElementById('ball');
@@ -73,7 +77,7 @@
     const br = ball.getBoundingClientRect();
     const dx = (cr.right - cr.left) - 64 - (br.left - cr.left);
     const dy = -(br.top - cr.top) + 56;
-    const frames = ok ? [
+    let frames = ok ? [
       { transform: 'translate(0,0)' },
       { transform: `translate(${dx * 0.55}px,${dy - 60}px)`, offset: 0.5 },
       { transform: `translate(${dx}px,${dy}px)`, offset: 0.78 },
@@ -84,6 +88,8 @@
       { transform: `translate(${dx - 16}px,${dy - 8}px)`, offset: 0.7 },
       { transform: `translate(${dx * 0.55}px,0px)`, offset: 1 }
     ];
+    const sp = KL.ui.sports && KL.ui.sports[KL.ui.currentSport()];
+    if (sp && sp.flight) frames = sp.flight(ok, cr.width);
     ball.animate(frames, { duration: 1200, easing: 'ease-in-out', fill: 'forwards' });
   }
 
