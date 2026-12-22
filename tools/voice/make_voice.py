@@ -21,7 +21,13 @@ TAKES = [(1.14, .4, .4), (1.14, .2, .2), (1.2, .55, .5), (1.26, .3, .3)]  # leng
 voice = ears = None
 
 
+def ordinal(n):
+    return {1: 'ersten', 3: 'dritten', 7: 'siebten', 8: 'achten'}.get(n) or number(n) + ('ten' if n < 20 else 'sten')
+
+
 def spoken(text):
+    text = re.sub(r'\b(1[1-9])(\d\d)\b', lambda m: number(int(m[1])) + 'hundert' + (number(int(m[2])) if int(m[2]) else ''), text)  # years
+    text = re.sub(r'\b([Aa]m) (\d\d?)\. (?=[A-Z])', lambda m: m[1] + ' ' + ordinal(int(m[2])) + ' ', text)  # dates
     def fix(m):
         sound = SOUNDS.get(m[0]) or SOUNDS.get(m[0].lower())
         return '[[%s]]' % unicodedata.normalize('NFD', sound) if sound else m[0]
