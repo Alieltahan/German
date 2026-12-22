@@ -357,7 +357,7 @@ const parts = {
     if (perLevel.some((n, i) => n < (i < 5 ? 3 : 1))) bad.push('too few lessons in a stage: ' + perLevel);
     return { lessons: ids.length, perLevel, bad };
   });
-  if (gcheck.bad.length || gcheck.lessons !== 29) errors.push('grammar data: ' + JSON.stringify(gcheck));
+  if (gcheck.bad.length || gcheck.lessons !== 47) errors.push('grammar data: ' + JSON.stringify(gcheck));
   /* every lesson has a table and a remember box; the gender lessons have three coloured columns */
   const lessonView = await page.evaluate(() => KL.data.grammar.map((g) => {
     const L = KL.data.levels.find((x) => x.n === g.level);
