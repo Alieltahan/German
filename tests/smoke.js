@@ -72,8 +72,8 @@ const parts = {
           if (p.dialogs) KL.screens.talk(L, p);
           if (p.story) { KL.screens.readStory(L, p); KL.screens.storyQuiz(L, p); }
           if (p.w.length < 3) bad.push(p.id + ': fewer than 3 words');
-          if (!p.story) p.w.forEach((w) => { if (!w.ph || !w.en || !w.emoji) bad.push(p.id + ': incomplete card ' + w.de); });
-          if (!p.story && L.course === 2) ['en', 'emoji'].forEach((k) => { if (new Set(p.w.map((w) => w[k])).size !== p.w.length) bad.push(p.id + ': same ' + k + ' twice'); });
+          if (!p.story) p.w.forEach((w) => { if (!(L.course === 3 ? w.tip : w.ph) || !w.en || !w.emoji) bad.push(p.id + ': incomplete card ' + w.de); });
+          if (!p.story && L.course >= 2) ['en', 'emoji'].forEach((k) => { if (new Set(p.w.map((w) => w[k])).size !== p.w.length) bad.push(p.id + ': same ' + k + ' twice'); });
           (p.dialogs || []).forEach((d) => {
             const all = [d.ans, ...d.bad];
             if (d.bad.length !== 2 || new Set(all).size !== 3) bad.push(p.id + ': dialogue options ' + d.ctx);
@@ -155,7 +155,7 @@ const parts = {
     badges: document.querySelectorAll('.badge-box').length,
     packs: KL.data.allPacks.length
   }));
-  if (chart.rows !== chart.packs || chart.dots !== chart.packs * 3 || chart.badges !== 16 || chart.won !== 3) {
+  if (chart.rows !== chart.packs || chart.dots !== chart.packs * 3 || chart.badges !== 27 || chart.won !== 3) {
     errors.push('sticker chart wrong: ' + JSON.stringify(chart));
   }
   console.log('sticker chart ok', JSON.stringify(chart));
@@ -357,7 +357,7 @@ const parts = {
     if (perLevel.some((n, i) => n < (i < 5 ? 3 : 1))) bad.push('too few lessons in a stage: ' + perLevel);
     return { lessons: ids.length, perLevel, bad };
   });
-  if (gcheck.bad.length || gcheck.lessons !== 47) errors.push('grammar data: ' + JSON.stringify(gcheck));
+  if (gcheck.bad.length || gcheck.lessons !== 75) errors.push('grammar data: ' + JSON.stringify(gcheck));
   /* every lesson has a table and a remember box; the gender lessons have three coloured columns */
   const lessonView = await page.evaluate(() => KL.data.grammar.map((g) => {
     const L = KL.data.levels.find((x) => x.n === g.level);
@@ -471,7 +471,7 @@ const parts = {
 
   /* badges and trophy room */
   const bd = await page.evaluate(() => { KL.nav.go('trophies'); return { all: KL.core.badges.list().length, earned: KL.core.badges.list().filter((b) => b.earned).map((b) => b.id), cards: document.querySelectorAll('.bdg').length }; });
-  if (bd.cards !== bd.all || bd.all !== 42 || bd.earned.indexOf('st1') < 0 && bd.earned.length > 0) errors.push('badges wrong: ' + JSON.stringify(bd));
+  if (bd.cards !== bd.all || bd.all !== 64 || bd.earned.indexOf('st1') < 0 && bd.earned.length > 0) errors.push('badges wrong: ' + JSON.stringify(bd));
   console.log('badges ok', JSON.stringify(bd));
 
   /* sound lab: every sound has a how-to and words; the voice speed is stored and stays between 50 and 120 */
@@ -750,7 +750,7 @@ const parts = {
       noCourse: KL.data.levels.filter((L) => !KL.data.courses.some((x) => x.n === L.course)).length,
       gated: !KL.core.store.isOpen(KL.data.levels[5])
     }));
-    if (c.heads.length !== 2 || c.stages !== 16 || c.noCourse || !c.gated) errors.push('courses: ' + JSON.stringify(c));
+    if (c.heads.length !== 3 || c.stages !== 27 || c.noCourse || !c.gated) errors.push('courses: ' + JSON.stringify(c));
     await page.evaluate(() => { KL.data.levels[4].packs.forEach((p) => KL.core.store.award(p.id, 1)); KL.nav.go('home'); });
     await page.click('.level[data-n="6"]');
     if (!/Stage 6/.test(await page.textContent('h1'))) errors.push('stage 6 should open after stage 5 is done');
@@ -759,7 +759,7 @@ const parts = {
       const a = [...document.querySelectorAll('a.yt')];
       return a.length === 3 && a.every((x) => x.href.startsWith('https://www.youtube.com/results?search_query=') && x.target === '_blank' && /noopener/.test(x.rel));
     }));
-    if (v.length !== 16 || v.includes(false)) errors.push('youtube links: ' + JSON.stringify(v));
+    if (v.length !== 27 || v.includes(false)) errors.push('youtube links: ' + JSON.stringify(v));
     console.log('courses and videos ok', JSON.stringify(c.heads));
   },
 
@@ -863,7 +863,7 @@ const parts = {
   /* Listening stories: the text (and the English) is hidden until he asks for it; the questions still work */
   async stories(page, errors) {
     const n = await page.evaluate(() => KL.data.allPacks.filter((p) => p.story && p.story.listen).length);
-    if (n !== 12) errors.push('listening stories: ' + n);
+    if (n !== 23) errors.push('listening stories: ' + n);
     await page.evaluate(() => {
       window.__lines = 0; KL.core.speech.sayLines = (t) => { window.__lines = t.length; return () => {}; };
       const L = KL.data.levels.find((l) => l.n === 9); const p = KL.data.findPack('hoer9a'); window.__p = p;
@@ -902,6 +902,24 @@ const parts = {
   async rounds10(page, errors) { await playRounds(page, errors, ['lieber', 'ihrform', 'euer']); },
 
   async rounds11(page, errors) { await playRounds(page, errors, ['wem', 'wortbau', 'kam']); },
+
+  async rounds12(page, errors) { await playRounds(page, errors, ['relativ', 'relativ2', 'zuinf']); },
+
+  async rounds13(page, errors) { await playRounds(page, errors, ['umzu', 'alswenn', 'verbpraep']); },
+
+  async rounds14(page, errors) { await playRounds(page, errors, ['worauf', 'obwohl', 'lassen']); },
+
+  async rounds15(page, errors) { await playRounds(page, errors, ['zeitsatz', 'plusq', 'genitiv']); },
+
+  async rounds16(page, errors) { await playRounds(page, errors, ['wegengen', 'reflex2', 'passiv']); },
+
+  async rounds17(page, errors) { await playRounds(page, errors, ['futur', 'konj2', 'konj2b']); },
+
+  async rounds18(page, errors) { await playRounds(page, errors, ['adjnull', 'jedesto', 'doppel']); },
+
+  async rounds19(page, errors) { await playRounds(page, errors, ['ndekl', 'nomadj', 'partizip']); },
+
+  async rounds20(page, errors) { await playRounds(page, errors, ['folge', 'tekamolo', 'vergleich2', 'alsob']); },
 
   async rounds1(page, errors) { await playRounds(page, errors, ['sein', 'fragen']); },
 
