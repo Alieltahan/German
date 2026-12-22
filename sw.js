@@ -1,6 +1,6 @@
 /* Offline support: cache the whole game the first time it is opened, then serve it without internet.
    Bump CACHE when files change so devices fetch the new version. */
-const CACHE = 'korb-liga-v5';
+const CACHE = 'korb-liga-v6';
 const ASSETS = [
   './',
   'index.html',
@@ -26,6 +26,7 @@ const ASSETS = [
   'js/data/level4.js',
   'js/data/level5.js',
   'js/data/grammar.js',
+  'js/data/grammar2.js',
   'js/core/utils.js',
   'js/core/storage.js',
   'js/core/speech.js',
